@@ -30,35 +30,43 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The agent works with this repository's own token, so its git can reach no other
+      # repository. GitHub's CLI and the network fetch tools are denied.
       - name: Work the issue
         id: claude
         uses: anthropics/claude-code-action@v1
-        env:
-          GH_TOKEN: ${{ github.token }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
           prompt: |
-            Implement issue #${{ github.event.issue.number }} of this repository.
-            Read it with `gh issue view ${{ github.event.issue.number }}`.
+            Implement issue #${{ github.event.issue.number }} of this repository. The issue:
+
+            # ${{ github.event.issue.title }}
+
+            ${{ github.event.issue.body }}
+
             Follow AGENTS.md.
             Work on a new branch named agent/issue-${{ github.event.issue.number }}, commit your work, and push the branch to origin.
             Do not open a pull request: the workflow opens it from your branch, with your commit messages as its description.
+            If a tool call is denied, carry on with the tools you have.
           claude_args: >-
             --model claude-sonnet-5-5
             --max-turns 80
             --permission-mode dontAsk
-            --disallowedTools "WebFetch,WebSearch"
-            --allowedTools "Read(./**),Edit(./**),Write(./**),Glob,Grep,Bash(gh issue view *),Bash(git *),Bash(python *),Bash(pip *),Bash(pytest *)"
+            --disallowedTools "WebFetch,WebSearch,Bash(gh *),Bash(curl *),Bash(wget *)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash"
 
-      # Opened with a token whose events start pull request workflows: the owner's PR_TOKEN
-      # secret if it is set, otherwise the Claude GitHub App's token. The description is the
-      # agent's own commit messages.
+      # Opened with the owner's PR_TOKEN, whose events start pull request workflows (a pull
+      # request opened with this workflow's own token would not). The agent never sees it.
+      # The description is the agent's own commit messages.
       - name: Open the pull request
         if: always() && steps.claude.outcome != 'skipped'
         env:
-          GH_TOKEN: ${{ secrets.PR_TOKEN || steps.claude.outputs.github_token }}
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          GIT_TOKEN: ${{ github.token }}
           TITLE: ${{ github.event.issue.title }}
         run: |
+          git remote set-url origin "https://x-access-token:${GIT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           branch="agent/issue-$ISSUE"
           if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
             git fetch -q origin "$branch"
