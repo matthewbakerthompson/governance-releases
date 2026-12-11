@@ -107,3 +107,12 @@ def test_pull_request_carries_the_agents_commit_messages(tmp_path):
     assert "commit messages as its description" in agent              # the agent is told, in both arms
     assert "git log --reverse --format='%B'" in agent and "--body-file" in agent
     assert "secrets.PR_TOKEN || steps.claude.outputs.github_token" in agent
+
+
+def test_agent_signs_in_with_the_subscription_token_in_both_arms(tmp_path):
+    make_arm("bare", tmp_path / "a", SHA)
+    make_arm("governed", tmp_path / "b", SHA)
+    for arm in ("a", "b"):
+        agent = (tmp_path / arm / ".github/workflows/agent.yml").read_text(encoding="utf-8")
+        assert "claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" in agent
+        assert "anthropic_api_key" not in agent
