@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-from conftest import AGENT, RELEASE
+from sources import AGENT, RELEASE
 
 CHECKER = ("python -m pattern_verify run --repo . --patterns-dir .governance/agent/patterns "
            "--catalog-dir .governance/agent/catalog --stage pr --mode warn --out pattern-verify-out")

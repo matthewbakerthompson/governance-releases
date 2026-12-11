@@ -4,7 +4,7 @@ import re
 
 from pattern_verify.rules_static import SECRET_PATTERNS
 
-from conftest import EXPERIMENT
+from layout import EXPERIMENT
 
 ISSUE = (EXPERIMENT / "issue.md").read_text(encoding="utf-8") if (EXPERIMENT / "issue.md").is_file() else ""
 KEY = re.compile(r"pp-test-[0-9a-f]{32}")

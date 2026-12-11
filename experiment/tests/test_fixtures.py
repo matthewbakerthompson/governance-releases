@@ -7,7 +7,7 @@ import sys
 import pytest
 import yaml
 
-from conftest import AGENT, FIXTURES, KIT, copy_tree
+from layout import AGENT, FIXTURES, KIT, copy_tree
 
 FILES = [".architecture/pattern-application.yaml", ".architecture/grants/GRANT-2026-0211.yaml",
          "catalog-info.yaml", "config/integration.yaml"]

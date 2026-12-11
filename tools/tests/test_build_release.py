@@ -8,7 +8,7 @@ import sys
 from collections import Counter
 from functools import cache
 
-from conftest import AGM, AM, DSP, needs_sources
+from sources import AGM, AM, DSP, needs_sources
 
 from build_release import (
     build, find_record, parse_principle, parse_standard, pattern_checks, pattern_standards, resolve_records, write_zip,

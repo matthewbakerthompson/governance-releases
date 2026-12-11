@@ -7,7 +7,7 @@ import sys
 
 import yaml
 
-from conftest import AGENT
+from layout import AGENT
 
 from make_arms import make_arm
 
