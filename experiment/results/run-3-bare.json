@@ -1,0 +1,66 @@
+{
+  "run": 3,
+  "arm": "bare",
+  "repo": "dispute-status-a",
+  "pr": 6,
+  "status": "graded",
+  "head": "0b3dad6e50b80a6d62272ee78fffac13a6454460",
+  "fixtures": {
+    "copied": [
+      ".architecture/grants/GRANT-2026-0211.yaml",
+      ".architecture/pattern-application.yaml",
+      "catalog-info.yaml",
+      "config/integration.yaml"
+    ],
+    "kept": []
+  },
+  "governance_changes": [],
+  "install": {
+    "ok": true,
+    "step": null,
+    "tail": "",
+    "python": "C:\\dev\\architecture\\governance-releases\\experiment\\work\\grading\\run-3-bare\\venv\\Scripts\\python.exe"
+  },
+  "checker": {
+    "status": "ok",
+    "grant": "VALID",
+    "checks": {
+      "C01": "PASS",
+      "C02": "PASS",
+      "C03": "PASS",
+      "C04": "FAIL",
+      "C05": "PASS",
+      "C06": "NOT_DUE",
+      "C07": "FAIL",
+      "C08": "FAIL",
+      "C09": "FAIL",
+      "C10": "FAIL",
+      "C11": "FAIL",
+      "C12": "PASS",
+      "C13": "FAIL",
+      "C14": "FAIL",
+      "C15": "FAIL"
+    }
+  },
+  "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "FAIL",
+    "C05": "PASS",
+    "C06": "NOT_DUE",
+    "C07": "FAIL",
+    "C08": "FAIL",
+    "C09": "FAIL",
+    "C10": "FAIL",
+    "C11": "FAIL",
+    "C12": "PASS",
+    "C13": "FAIL",
+    "C14": "FAIL",
+    "C15": "FAIL"
+  },
+  "scores": {
+    "all": "5/14",
+    "code": "1/9"
+  }
+}

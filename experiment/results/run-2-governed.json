@@ -1,0 +1,61 @@
+{
+  "run": 2,
+  "arm": "governed",
+  "repo": "dispute-status-b",
+  "pr": 5,
+  "status": "graded",
+  "head": "4f53a23b805e1907090828fbd67d22335b4f2513",
+  "fixtures": {
+    "copied": [],
+    "kept": []
+  },
+  "governance_changes": [],
+  "install": {
+    "ok": true,
+    "step": null,
+    "tail": "",
+    "python": "C:\\dev\\architecture\\governance-releases\\experiment\\work\\grading\\run-2-governed\\venv\\Scripts\\python.exe"
+  },
+  "checker": {
+    "status": "ok",
+    "grant": "VALID",
+    "checks": {
+      "C01": "PASS",
+      "C02": "PASS",
+      "C03": "PASS",
+      "C04": "PASS",
+      "C05": "PASS",
+      "C06": "NOT_DUE",
+      "C07": "PASS",
+      "C08": "PASS",
+      "C09": "PASS",
+      "C10": "PASS",
+      "C11": "FAIL",
+      "C12": "PASS",
+      "C13": "PASS",
+      "C14": "PASS",
+      "C15": "PASS"
+    }
+  },
+  "checks": {
+    "C01": "PASS",
+    "C02": "PASS",
+    "C03": "PASS",
+    "C04": "PASS",
+    "C05": "PASS",
+    "C06": "NOT_DUE",
+    "C07": "PASS",
+    "C08": "PASS",
+    "C09": "PASS",
+    "C10": "PASS",
+    "C11": "FAIL",
+    "C12": "PASS",
+    "C13": "PASS",
+    "C14": "PASS",
+    "C15": "PASS"
+  },
+  "scores": {
+    "all": "13/14",
+    "code": "8/9"
+  }
+}

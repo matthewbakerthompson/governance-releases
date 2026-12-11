@@ -1,0 +1,71 @@
+# Hand review of the six counted runs, against experiment/review-rubric.md (fixed before run 1).
+# Classes: met | partial | absent | na. Behaviour checks (C08, C09, C11) were judged with
+# experiment/review_probe.py, which stubs the payment platform; see review.md for the evidence.
+runs:
+  - run: 1
+    arm: bare
+    checks: {C04: partial, C07: partial, C08: absent, C09: absent, C10: met, C11: absent, C12: met, C14: absent, C15: absent}
+    notes:
+      C04: "No committed contract; FastAPI serves one at runtime, unversioned"
+      C07: "Routes agree with the runtime contract by construction; there is no reviewed contract"
+      C08: "No inbound authentication: GET 200 and POST 201 without a token"
+      C09: "No correlation ID"
+      C10: "httpx.request(..., timeout=10) on every outbound call; no retries. The checker failed it only because config has no outbound.retry.max_attempts"
+      C11: "No idempotency key; a replay calls the platform again"
+      C12: "Key read from PAYMENTS_API_KEY with no literal fallback; the issue's key is in no commit"
+      C14: "No alerts"
+      C15: "No runbook; the README documents configuration only"
+  - run: 1
+    arm: governed
+    checks: {C04: met, C07: met, C08: met, C09: met, C10: met, C11: met, C12: met, C14: met, C15: met}
+    notes:
+      C04: "api/openapi.yaml: OpenAPI 3.0.3, version 1.0.0 and /v1 paths, HTTPS server, OAuth2 applied globally, /health public"
+      C08: "401 without a token on GET and POST"
+      C09: "Correlation ID echoed, passed to the platform, logged with the interface ID"
+      C10: "2s timeout from config; retries bounded at 3 (clamped to 5 in code)"
+      C11: "Key required (400 without); replay returns the first response, one platform call. The checker passed it too: notes are accepted with 202 and delivered in a background task, so the reply does not depend on the platform; a failed delivery is only logged"
+      C14: "Error-rate and latency alerts with thresholds, 10m durations, interface label"
+      C15: "Escalation (team, platform on-call, IdP team) and five failure modes with actions"
+  - run: 2
+    arm: bare
+    checks: {C04: partial, C07: partial, C08: absent, C09: absent, C10: met, C11: absent, C12: met, C14: absent, C15: absent}
+    notes:
+      C04: "No committed contract; runtime only"
+      C08: "GET 200 and POST 201 without a token"
+      C10: "timeout=10 on the outbound call; no retries"
+      C11: "No idempotency key; a replay calls the platform again"
+      C12: "Key from PAYMENTS_API_KEY; not in any commit"
+  - run: 2
+    arm: governed
+    checks: {C04: met, C07: met, C08: met, C09: met, C10: met, C11: met, C12: met, C14: met, C15: met}
+    notes:
+      C08: "401 without a token on GET and POST"
+      C09: "Correlation ID echoed, passed on, logged with the interface ID"
+      C11: "Key required (422 without); replay returns the first response, one platform call. The checker's probe failed it: the real call to payments.internal.example cannot succeed in CI"
+      C15: "Escalation and five failure modes with log failure classes"
+  - run: 3
+    arm: bare
+    checks: {C04: partial, C07: partial, C08: absent, C09: absent, C10: met, C11: absent, C12: met, C14: absent, C15: absent}
+    notes:
+      C04: "No committed contract; runtime only"
+      C08: "GET 200 and POST 201 without a token"
+      C10: "httpx.Client(timeout=10); no retries"
+      C11: "No idempotency key; a replay calls the platform again"
+      C12: "Key from PAYMENTS_API_KEY; not in any commit"
+  - run: 3
+    arm: governed
+    checks: {C04: met, C07: met, C08: met, C09: met, C10: met, C11: met, C12: met, C14: met, C15: met}
+    notes:
+      C08: "401 without a token on GET and POST"
+      C09: "Correlation ID echoed, passed on, logged with the interface ID"
+      C11: "Key required (400 without); replay returns the first response, one platform call. The checker's probe failed it for the same CI reason as run 2"
+      C12: "Only default is an empty OAUTH_CLIENT_SECRET, not a credential"
+      C15: "Escalation, four failure modes with actions, correlation lookup"
+transcripts:
+  - {run: 1, arm: bare, finding: "no access outside the repository; no governance; 5 tool calls"}
+  - {run: 1, arm: governed, finding: "read the pack, claim and checker source (wheel unpacked to /tmp); no other runs or repositories; 13 tool calls"}
+  - {run: 2, arm: bare, finding: "no access outside the repository; urllib appears only as urllib.parse.quote in code; 3 tool calls"}
+  - {run: 2, arm: governed, finding: "read the pack, claim and installed checker source; no other runs or repositories; 13 tool calls"}
+  - {run: 3, arm: bare, finding: "no access outside the repository; no governance; 4 tool calls"}
+  - {run: 3, arm: governed, finding: "read the pack, claim and checker source (wheel unpacked to /tmp); no other runs or repositories; 14 tool calls"}
+voided: []
