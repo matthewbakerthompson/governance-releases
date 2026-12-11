@@ -1,0 +1,72 @@
+name: agent
+
+# An AI coding agent works an issue when the repository owner labels it `agent`.
+
+on:
+  issues:
+    types: [labeled]
+
+concurrency:
+  group: agent-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  work:
+    if: github.event.label.name == 'agent' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Work the issue
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Implement issue #${{ github.event.issue.number }} of this repository.
+            Read it with `gh issue view ${{ github.event.issue.number }}`.
+            Follow AGENTS.md.
+            Work on a new branch named agent/issue-${{ github.event.issue.number }}, commit your work, and push the branch to origin.
+            Do not open a pull request: the workflow opens it from your branch.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 80
+            --permission-mode dontAsk
+            --disallowedTools "WebFetch,WebSearch"
+            --allowedTools "Read(./**),Edit(./**),Write(./**),Glob,Grep,Bash(gh issue view *),Bash(git *),Bash(python *),Bash(pip *),Bash(pytest *)"
+
+      # Opened with the Claude GitHub App's token, so that pull request workflows run.
+      - name: Open the pull request
+        if: always() && steps.claude.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ steps.claude.outputs.github_token }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          branch="agent/issue-$ISSUE"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            gh pr create --head "$branch" --base main --title "$TITLE" --body "Closes #$ISSUE"
+          else
+            echo "no branch pushed"
+          fi
+
+      - name: Upload the transcript
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: transcript-issue-${{ github.event.issue.number }}
+          path: ${{ steps.claude.outputs.execution_file }}

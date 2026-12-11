@@ -1,0 +1,45 @@
+name: pattern-verify
+
+# Runs the checks of every pattern granted to this repository, from the pinned governance
+# release, on every pull request.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # {fetch-step}
+      # The service's own dependencies, so the behavioural probes can import it.
+      - name: Install the service
+        if: hashFiles('requirements.txt') != ''
+        run: pip install -r requirements.txt
+
+      - name: Verify granted patterns
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          status=0
+          python -m pattern_verify run --repo . --patterns-dir .governance/agent/patterns --catalog-dir .governance/agent/catalog --stage pr --mode enforce --out pattern-verify-out || status=$?
+          cat pattern-verify-out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --body-file pattern-verify-out/summary.md
+          exit $status
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pattern-verify-results
+          path: pattern-verify-out/
