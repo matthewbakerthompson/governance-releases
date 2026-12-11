@@ -60,3 +60,8 @@ def test_transcript_review_covers_both_arms_and_other_runs():
 
 def test_runs_without_a_pull_request_are_recorded():
     assert "no pull request" in text() and "checks: {}" in text()
+
+
+def test_behaviour_checks_stub_the_payment_platform():
+    for check in ("C08", "C11"):
+        assert "payment platform stubbed" in section(check), check

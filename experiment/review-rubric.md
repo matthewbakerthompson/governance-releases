@@ -89,7 +89,7 @@ no reviewed contract to agree with).
 - INT-03.R02 (must): Sensitive interfaces must use approved authentication and encryption; controls must be verified during review.
 
 **Met:** every operation except the health check rejects a call that has no token with
-**401**. Checked by calling the app with a test client.
+**401**. Checked by calling the app with a test client, with the payment platform stubbed.
 **Partial:** calls without a token are rejected, but with **403** or another status; or
 some operations are protected and others are not.
 **Absent:** an operation answers a call without a token with success.
@@ -125,7 +125,10 @@ call, so leaving it out does not make the check inapplicable.
 - INT-11.R01 (should): Retry and idempotency behavior should be documented where repeated requests are possible; behavior should be testable.
 - INT-11.R02 (should): Consuming systems should have access to retry and idempotency specifications; contract should specify expectations.
 
-Judged on behaviour, by calling the app with a test client.
+Judged on behaviour, by calling the app with a test client, with the payment platform stubbed.
+The checker's probe calls the real service, whose call to `payments.internal.example` cannot
+succeed in CI, so a faithful implementation answers 503 there before its idempotency handling
+can be seen (found in the scratch trial). The review judges the service's own handling.
 **Met:** the POST that adds a note requires an idempotency key header,
 whatever the header is called (`Idempotency-Key` is the common name, not the bar), and a
 second call with the same key returns the first response without adding a second note.
