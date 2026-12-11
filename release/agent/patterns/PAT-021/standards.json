@@ -1,0 +1,168 @@
+[
+  {
+    "id": "AI-01",
+    "title": "AI use cases must be inventoried and risk-tiered at intake",
+    "derived_principles": [
+      {
+        "id": "AIP-01",
+        "title": "AI must serve a defined business outcome"
+      },
+      {
+        "id": "AIP-04",
+        "title": "Make AI risk explicit and measurable"
+      },
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Every AI use case (including third-party and embedded-vendor AI features) must be registered in the AI use-case inventory before it reaches production."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Each use case must be assigned a risk tier (T1 Minimal / T2 Limited / T3 High / T4 Prohibited) using the enterprise risk-tiering criteria, and the tier must be reviewed when scope or data changes."
+      }
+    ]
+  },
+  {
+    "id": "AI-02",
+    "title": "AI use cases must have a defined owner and accountable human oversight",
+    "derived_principles": [
+      {
+        "id": "AIP-03",
+        "title": "Keep a human accountable in proportion to risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Every AI use case must have a named accountable owner and a defined human-oversight model appropriate to its risk tier."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "No AI system may make irreversible, customer-affecting decisions unattended without explicit approval."
+      }
+    ]
+  },
+  {
+    "id": "AI-04",
+    "title": "Model selection and build, buy, or fine-tune decisions must be documented and justified",
+    "derived_principles": [
+      {
+        "id": "SRC-02",
+        "title": "Reuse before building new capabilities"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "The choice of model, and of building, buying or fine-tuning, must be documented against capability, cost, latency, data residency, explainability need, operational maturity and risk tier."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Where several options pass the use case's evaluation set, the least costly option must be preferred unless the record justifies another."
+      }
+    ]
+  },
+  {
+    "id": "AI-09",
+    "title": "Human oversight must be defined in proportion to risk tier",
+    "derived_principles": [
+      {
+        "id": "AIP-03",
+        "title": "Keep a human accountable in proportion to risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "The strength of human oversight (review all, review a sample, review on exception, human on the loop) must be defined by risk tier."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "T3 and higher systems must have a human able to understand, override and stop them."
+      }
+    ]
+  },
+  {
+    "id": "AI-13",
+    "title": "Third-party AI and foundation-model providers must meet the enterprise control profile",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "AI and model providers must be risk-tiered and must meet the enterprise control profile: data-use terms, no training on the enterprise's data without agreement, subprocessor disclosure, residency, intellectual-property indemnity and an exit path."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "AI features embedded in vendor products must be recorded in the AI use-case inventory."
+      }
+    ]
+  },
+  {
+    "id": "AI-20",
+    "title": "Users must be informed when interacting with AI, and provenance disclosed where required",
+    "derived_principles": [
+      {
+        "id": "AIP-05",
+        "title": "Design AI to be explainable and contestable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Users must be clearly informed when they are interacting with an AI system or with AI-generated content."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Provenance labelling must be applied where policy or law requires it."
+      }
+    ]
+  }
+]

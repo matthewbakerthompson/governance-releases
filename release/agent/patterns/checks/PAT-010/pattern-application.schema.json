@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-010/pattern-application.schema.json",
+  "title": "PAT-010 pattern_application claim",
+  "description": "The section 7 capture fields of PAT-010 as a schema. Each $defs entry is one check: complete (C01), rotation (C05). schedule (C05) validates rotation/schedule.yaml.",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["pattern_id", "implementation_name", "change_reference", "implementation_owner_org_id", "application", "vault", "secrets", "access", "audit"],
+          "properties": {
+            "pattern_id": { "const": "PAT-010" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "application": {
+              "type": "object",
+              "required": ["component"],
+              "properties": { "component": { "$ref": "#/$defs/filled" } }
+            },
+            "vault": {
+              "type": "object",
+              "required": ["product", "name", "environments"],
+              "properties": {
+                "product": { "$ref": "#/$defs/filled" },
+                "name": { "$ref": "#/$defs/filled" },
+                "environments": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/filled" }, "contains": { "const": "prod" } }
+              }
+            },
+            "keys": { "type": "array" },
+            "secrets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["name", "critical"],
+                "properties": { "name": { "$ref": "#/$defs/filled" }, "critical": { "type": "boolean" } }
+              }
+            },
+            "access": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["identity", "role", "purpose"],
+                "properties": {
+                  "identity": { "$ref": "#/$defs/filled" },
+                  "role": { "$ref": "#/$defs/filled" },
+                  "purpose": { "$ref": "#/$defs/filled" }
+                }
+              }
+            },
+            "audit": {
+              "type": "object",
+              "required": ["siem_integration", "destination"],
+              "properties": {
+                "siem_integration": { "enum": ["enabled", "planned", "not supported"] },
+                "destination": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rotation": {
+      "description": "Every critical secret declares its rotation period and grace period.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["secrets"],
+          "properties": {
+            "secrets": {
+              "type": "array",
+              "items": {
+                "if": { "properties": { "critical": { "const": true } } },
+                "then": {
+                  "required": ["rotation_days", "grace_days"],
+                  "properties": {
+                    "rotation_days": { "type": "integer", "minimum": 1 },
+                    "grace_days": { "type": "integer", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schedule": {
+      "description": "The rotation controller's schedule: every secret has a rotation period, a grace period and a failure alert.",
+      "type": "object",
+      "required": ["secrets"],
+      "properties": {
+        "secrets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "rotation_days", "grace_days", "failure_alert"],
+            "properties": {
+              "name": { "$ref": "#/$defs/filled" },
+              "rotation_days": { "type": "integer", "minimum": 1 },
+              "grace_days": { "type": "integer", "minimum": 0 },
+              "failure_alert": { "$ref": "#/$defs/filled" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

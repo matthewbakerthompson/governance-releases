@@ -1,0 +1,283 @@
+[
+  {
+    "id": "SEC-01",
+    "title": "Identity and authentication must be defined for access paths",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Authentication mechanism must be documented for each access path; mechanism must be appropriate to risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Authentication methods must be reviewed when access paths or risk profiles change; review must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-02",
+    "title": "Least privilege must be enforced for privileged access",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Privileged access must be scoped to minimum required; grants must be documented and justified."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Privileged access must be reviewed on a defined cadence and revoked when no longer required; reviews must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-05",
+    "title": "Threat modeling or risk assessment must be performed for high-impact changes",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Risk assessment (and threat model where appropriate) must be performed for high-impact changes; output must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Assessment findings must be linked to remediation actions; remediation must be tracked to closure before release."
+      }
+    ]
+  },
+  {
+    "id": "SEC-06",
+    "title": "Data leakage prevention controls must exist for regulated flows",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "DLP or egress controls must be implemented for regulated data flows; controls must be documented and appropriate to risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "DLP rules must be reviewed on a defined cadence to reflect classification or regulatory changes; review must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-13",
+    "title": "Multi-factor authentication must be used for privileged access",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "MFA must be enforced for privileged access paths where supported by the platform; enforcement must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "MFA enforcement must be verified during access reviews and audit cycles; verification must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-15",
+    "title": "Identity lifecycle events must be governed and traceable",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Workforce, contractor, service, and privileged identities must have an authoritative source, accountable owner, and lifecycle process covering creation, modification, suspension, and removal."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Joiner, mover, leaver, and role-change events must trigger timely access updates; deprovisioning and high-risk access removal must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-16",
+    "title": "Access certifications must be performed for critical and regulated access",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Access to critical systems, regulated data, privileged roles, and high-risk entitlements must be certified on a defined cadence by accountable owners."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Certification outcomes must be evidenced, remediation must be tracked to closure, and access no longer required must be revoked within a defined timeframe."
+      }
+    ]
+  },
+  {
+    "id": "SEC-17",
+    "title": "Privileged access must use approved PAM and break-glass controls",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Privileged access to critical systems, production environments, security tools, regulated data stores, and identity platforms must use an approved PAM capability or documented equivalent control."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Break-glass access must be exceptional, time-bound, strongly authenticated, logged, reviewed after use, and periodically tested."
+      }
+    ]
+  },
+  {
+    "id": "APP-08",
+    "title": "Application logging must support operations and risk management",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Logging scope and retention must be documented and aligned with sensitivity and criticality."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Log artifacts must be available for monitoring, troubleshooting, and incident response within defined retention periods."
+      }
+    ]
+  }
+]

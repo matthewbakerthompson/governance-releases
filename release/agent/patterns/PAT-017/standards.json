@@ -1,0 +1,746 @@
+[
+  {
+    "id": "DATA-01",
+    "title": "Data ownership and stewardship must be defined",
+    "derived_principles": [
+      {
+        "id": "DEA-01",
+        "title": "Treat data as a shared enterprise asset"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "`data_owner_org_id` and `data_steward_org_id` must be populated in the data catalog for every data asset."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Owner and steward metadata must be discoverable and updated when responsibilities change."
+      }
+    ]
+  },
+  {
+    "id": "DATA-02",
+    "title": "Data must be classified and handled appropriately",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Classification must be recorded in the data catalog; handling controls must be documented per classification tier."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Classification and handling rules must be reviewed when regulatory or risk context changes."
+      }
+    ]
+  },
+  {
+    "id": "DATA-03",
+    "title": "Authoritative sources of data must be identified",
+    "derived_principles": [
+      {
+        "id": "DEA-01",
+        "title": "Treat data as a shared enterprise asset"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Authoritative sources must be recorded in the data catalog for key data elements."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Overrides by downstream systems must be documented with justification and approved by data owners."
+      }
+    ]
+  },
+  {
+    "id": "DATA-05",
+    "title": "Data duplication must be minimized and understood",
+    "derived_principles": [
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Duplication must be justified and documented; sync and reconciliation responsibilities must be assigned."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Duplicate instances must be inventoried with clear ownership and refresh cadence."
+      }
+    ]
+  },
+  {
+    "id": "DATA-06",
+    "title": "Data structures and definitions must be understandable",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data structures and key elements must have definitions in the data catalog or glossary."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Business meaning must be documented where naming or semantics are ambiguous; definitions must be maintained."
+      }
+    ]
+  },
+  {
+    "id": "DATA-09",
+    "title": "Analytical and operational data uses must be delineated",
+    "derived_principles": [
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Operational and analytical use cases must be documented and separated where scale, performance, or risk requires."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Analytical workloads must have isolation controls to prevent adverse impact on operational systems; controls must be verified."
+      }
+    ]
+  },
+  {
+    "id": "DATA-10",
+    "title": "Data lineage and traceability must be supported where required",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Lineage must be documented for critical data assets and support audit, investigation, and impact analysis."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Lineage documentation must be maintained when data flows change and accessible to authorized stakeholders."
+      }
+    ]
+  },
+  {
+    "id": "DATA-11",
+    "title": "Data quality expectations should be defined for critical datasets",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Quality expectations (e.g., completeness, accuracy, timeliness) should be defined and monitored for critical datasets."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Breaches should be reported to data owners with assigned remediation owners and tracked to closure."
+      }
+    ]
+  },
+  {
+    "id": "APP-04",
+    "title": "Configuration must be externalized from application code",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Configuration sources (environment, secrets manager, config service) must be documented and exclude hardcoded values."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Sensitive configuration must use approved secrets management; access and rotation must be auditable."
+      }
+    ]
+  },
+  {
+    "id": "APP-05",
+    "title": "Applications must be designed to support change",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Modular boundaries and interfaces must be documented for major changes to enable independent evolution."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Change impact narratives must be produced when changes affect multiple components or consumers."
+      }
+    ]
+  },
+  {
+    "id": "APP-08",
+    "title": "Application logging must support operations and risk management",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Logging scope and retention must be documented and aligned with sensitivity and criticality."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Log artifacts must be available for monitoring, troubleshooting, and incident response within defined retention periods."
+      }
+    ]
+  },
+  {
+    "id": "APP-09",
+    "title": "Application lifecycle states must be managed",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Lifecycle status must be recorded in `systems.status`; `systems.last_reviewed` must be maintained."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Retirement and maintenance decisions must document operational, risk, and business impact assessments."
+      }
+    ]
+  },
+  {
+    "id": "OPS-02",
+    "title": "Critical systems must have monitoring alerting and log retention",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Monitoring and alerting must be configured for critical systems; log retention must support audit and incident response."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Alert thresholds and log retention periods must be documented and reviewed on a defined cadence."
+      }
+    ]
+  },
+  {
+    "id": "OPS-05",
+    "title": "Operational changes must be automated and traceable",
+    "derived_principles": [
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Deployments and configuration changes must be traceable (e.g., change ticket, pipeline run); automation is preferred for critical services."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Manual changes must be documented with justification and approver; records must be retained for audit."
+      }
+    ]
+  },
+  {
+    "id": "OPS-11",
+    "title": "Release and operational change procedures should support safe rollback",
+    "derived_principles": [
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Release and change procedures should include rollback capability for critical systems; procedures should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Rollback procedures should be tested for high-risk releases; test outcomes should be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-07",
+    "title": "Security logging and audit trails must support investigation for critical assets",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Security-relevant logs and audit trails must be produced for critical assets; scope must support investigation and response."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Audit trail integrity must be protected against tampering or deletion; retention must meet regulatory and operational requirements."
+      }
+    ]
+  },
+  {
+    "id": "SEC-11",
+    "title": "Regulated data should not be used in non-production without controls",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Use of regulated data in non-production should be justified and documented; masking, synthetic data, or equivalent controls should be applied."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Non-production environments should apply access controls equivalent to production; controls should be verified."
+      }
+    ]
+  },
+  {
+    "id": "GOV-04",
+    "title": "Governance evidence must be retained for auditability",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Governance and compliance evidence must be retained per defined retention periods for audit and learning."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Evidence must be indexed and retrievable within the required timeframe; retrieval capability must be verified periodically."
+      }
+    ]
+  },
+  {
+    "id": "GOV-08",
+    "title": "Significant decisions should be recorded and discoverable",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Significant architecture decisions should be recorded with decision, rationale, trade-offs, and impacted systems."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Decision records should be discoverable and linked to the systems and standards they affect."
+      }
+    ]
+  },
+  {
+    "id": "AI-05",
+    "title": "AI systems must be evaluated before release and monitored in production",
+    "derived_principles": [
+      {
+        "id": "AIP-04",
+        "title": "Make AI risk explicit and measurable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Release of an AI system must be gated by a versioned offline evaluation set, and T3 and higher systems must be red-teamed before release."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Production monitoring must track quality, groundedness, drift, latency and cost."
+      }
+    ]
+  },
+  {
+    "id": "AI-10",
+    "title": "Customer-affecting AI decisions must be explainable and contestable",
+    "derived_principles": [
+      {
+        "id": "AIP-05",
+        "title": "Design AI to be explainable and contestable"
+      },
+      {
+        "id": "AIP-03",
+        "title": "Keep a human accountable in proportion to risk"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "AI systems that materially affect a customer (credit, account, servicing or collections decisions) must produce a specific, accurate, human-understandable reason for the decision and provide a path to human review."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Where the decision is subject to adverse-action requirements (ECOA and Regulation B), the system must support specific principal reasons that accurately reflect the model's actual basis; generic or inaccurate reason codes are not acceptable."
+      }
+    ]
+  },
+  {
+    "id": "AI-11",
+    "title": "Consequential AI models must be validated under model risk management",
+    "derived_principles": [
+      {
+        "id": "AIP-04",
+        "title": "Make AI risk explicit and measurable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "AI/ML systems that meet the definition of a model and are used in consequential decisions must be entered into the enterprise model inventory and validated under the model risk management program (SR 26-2), proportionate to their materiality."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Validation must address conceptual soundness, ongoing monitoring and outcomes analysis, and must be performed with effective challenge, independent of development."
+      }
+    ]
+  },
+  {
+    "id": "AI-17",
+    "title": "Fairness and bias must be assessed for consequential use cases",
+    "derived_principles": [
+      {
+        "id": "AIP-04",
+        "title": "Make AI risk explicit and measurable"
+      },
+      {
+        "id": "AIP-05",
+        "title": "Design AI to be explainable and contestable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "T3 and higher use cases that affect customers must be tested for disparate impact across protected classes before release and on a defined cadence."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Fairness metrics and mitigations must be documented."
+      }
+    ]
+  },
+  {
+    "id": "AI-18",
+    "title": "AI incidents must have response, rollback, and post-incident review",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "AIP-03",
+        "title": "Keep a human accountable in proportion to risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Each AI system must have a defined incident response, including rollback or a kill switch."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "High-impact AI incidents must receive a post-incident review whose findings feed back into standards and patterns."
+      }
+    ]
+  },
+  {
+    "id": "AI-19",
+    "title": "AI systems must maintain model or system cards and intended-use documentation",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Each AI system must maintain a model or system card stating intended use, data, limitations, evaluation results, owners and guardrails."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "The card must be kept current and discoverable in the AI registry."
+      }
+    ]
+  }
+]

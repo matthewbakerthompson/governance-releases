@@ -1,0 +1,199 @@
+[
+  {
+    "id": "AI-06",
+    "title": "Generative outputs must be grounded and hallucination risk controlled",
+    "derived_principles": [
+      {
+        "id": "AIP-02",
+        "title": "Ground AI in governed enterprise data"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Generative outputs in T2 and higher use cases must be grounded in authoritative sources, with citation and groundedness scoring."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Where accuracy is material, confidence thresholds and human review must apply before output is relied on."
+      }
+    ]
+  },
+  {
+    "id": "AI-07",
+    "title": "AI systems must enforce input and output safety controls",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "AIP-06",
+        "title": "Reuse one governed path for AI"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "AI systems must apply input guardrails (prompt-injection and jailbreak detection, PII detection) and output guardrails (groundedness checks, content safety, PII redaction, output validation) appropriate to their risk tier, enforced at a controlled point (the AI gateway)."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Model output must be treated as untrusted and validated before it is used by downstream systems or triggers actions."
+      }
+    ]
+  },
+  {
+    "id": "AI-08",
+    "title": "Regulated and sensitive data must be protected across the AI lifecycle",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Personal, regulated and card data must be minimized, masked or tokenized before use in prompts, training or retrieval."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Leakage prevention must apply to prompt and response paths, and non-production AI work must use masked or synthetic data."
+      }
+    ]
+  },
+  {
+    "id": "AI-12",
+    "title": "AI systems must be observable and auditable",
+    "derived_principles": [
+      {
+        "id": "AIP-04",
+        "title": "Make AI risk explicit and measurable"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Prompts, responses, tokens, tool calls, model version, decisions and guardrail events must be logged, with retention sufficient for audit and lineage inquiries."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Each AI system must have a live view of its quality and cost."
+      }
+    ]
+  },
+  {
+    "id": "AI-14",
+    "title": "Agentic AI must operate within least-privilege, bounded, and auditable limits",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "AIP-03",
+        "title": "Keep a human accountable in proportion to risk"
+      },
+      {
+        "id": "AIP-06",
+        "title": "Reuse one governed path for AI"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "AI agents must be granted the minimum set of tools and permissions required; every tool invocation must be authorized, logged, rate-limited and traceable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Agents must have explicit stopping conditions, token and action budgets, and human checkpoints before any irreversible or customer-affecting action, and the full plan and tool-call trace must be retained."
+      }
+    ]
+  },
+  {
+    "id": "AI-15",
+    "title": "AI cost must be governed, allocated, and monitored",
+    "derived_principles": [
+      {
+        "id": "AIP-04",
+        "title": "Make AI risk explicit and measurable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Token and compute budgets must be enforced per use case at the AI gateway, with alerts before a budget is exceeded."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "AI cost must be allocated to the consuming teams and attributed against the value the use case delivers."
+      }
+    ]
+  },
+  {
+    "id": "AI-16",
+    "title": "Prompts, context, and model configurations must be versioned and change-controlled",
+    "derived_principles": [
+      {
+        "id": "AIP-07",
+        "title": "Treat prompts, context and model configuration as versioned assets"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "System prompts, retrieval configuration, tool definitions and model version pins must be held in version control and change-controlled."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Changes to them must be evaluated before promotion."
+      }
+    ]
+  }
+]

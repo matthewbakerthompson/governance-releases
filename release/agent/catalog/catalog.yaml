@@ -1,0 +1,24 @@
+# A stand-in software catalog: the team and the two systems the PAT-001 example names.
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: card-servicing
+spec:
+  type: team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: payment-processing-platform
+  title: Payment Processing Platform
+spec:
+  owner: card-servicing
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: mobile-banking-app
+  title: Mobile Banking App
+spec:
+  owner: card-servicing

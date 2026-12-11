@@ -1,0 +1,1329 @@
+{
+  "release": "v1.0.0",
+  "generated": "2026-12-11",
+  "source": {
+    "repository": "architecture-governance-method",
+    "commit": "6889052937a0fed6d9f0bb6dab71148163c5b8e2"
+  },
+  "checker": {
+    "source": "ArchitectureMethod tools/pattern_verify",
+    "commit": "2fcd4b08c575699b86dc8a2cd0e027b8a27864c1",
+    "version": "0.1.0",
+    "wheel": "tools/pattern_verify-0.1.0-py3-none-any.whl",
+    "sha256": "c95eb9662a1bcbc3f10863345dd4f38eb3791151c541cf51665c5f56b197e780"
+  },
+  "resolver": "docs-studio-publish",
+  "records": [
+    {
+      "kind": "pattern",
+      "id": "PAT-001",
+      "version": "1.0",
+      "file": "patterns/PAT-001_standard_api_integration.v1.md",
+      "sha256": "b4e78599d497d3c19b9e2cae9038d35827d3068cdacb13fd99ada7a811ebf692"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-002",
+      "version": "1.0",
+      "file": "patterns/PAT-002_event_streaming_integration.v1.md",
+      "sha256": "f3e0579e47f83b8b7568cc6bc43b8649d2f8df52037d91a04ff6a7a907987080"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-003",
+      "version": "1.0",
+      "file": "patterns/PAT-003_secure_batch_file_transfer_integration.v1.md",
+      "sha256": "ae267b5e586c25e5b6e85ba32c8ae5af181417cc10c3b30a9221ca748132c2a3"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-004",
+      "version": "1.0",
+      "file": "patterns/PAT-004_cloud_native_deployment.v1.md",
+      "sha256": "6df76ca4ae280958538322ebaaf1310d87fe0536a9d2b90f6d6dbb98ee3e1dc5"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-005",
+      "version": "1.0",
+      "file": "patterns/PAT-005_data_pipeline_governance.v1.md",
+      "sha256": "a9a408c2d2277835242406fb5379f2d7c5c3cafb004ac79a7b008bf933d35567"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-006",
+      "version": "1.0",
+      "file": "patterns/PAT-006_vendor_onboarding_risk_assessment.v1.md",
+      "sha256": "190031d747c6391730804311563f7d81644eff1e6b69efe68b4d377abfb28e80"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-007",
+      "version": "1.0",
+      "file": "patterns/PAT-007_identity_access_management.v1.md",
+      "sha256": "8c6e512a9b185275405b636cfc0eff10b4a3f65bb4648b3989e178b9e3094f0d"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-008",
+      "version": "1.0",
+      "file": "patterns/PAT-008_operational_resilience.v1.md",
+      "sha256": "5afb8b11c6e5918949abb14f89f52073ffe5628f08c65c1fbab7fd662cb40ea0"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-009",
+      "version": "1.0",
+      "file": "patterns/PAT-009_application_modernization.v1.md",
+      "sha256": "6b4680417e5af036b69c93ef5da74b95359fb3aadb4b8b9790b026b502556036"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-010",
+      "version": "1.0",
+      "file": "patterns/PAT-010_secrets_crypto_management.v1.md",
+      "sha256": "1ef1f63ce5d252dcc642c1808d5e2ebb6c8bf8b0c02ea32ad7b98dd0136ef619"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-011",
+      "version": "1.0",
+      "file": "patterns/PAT-011_saas_integration.v1.md",
+      "sha256": "b309f271999ce0adc27713a6897695ce3b5c6d907c6371b9b3415ba9c625872e"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-012",
+      "version": "1.0",
+      "file": "patterns/PAT-012_governance_compliance_baseline.v1.md",
+      "sha256": "fc049a157f32247dfc6ee49b5e08627e059871747f1c03272f4bb70d2d5d2243"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-013",
+      "version": "1.0",
+      "file": "patterns/PAT-013_inline_risk_decision.v1.md",
+      "sha256": "03f32bcbdb4e93a745da6f8fd4e01f515ee4a1182198ce5e34bf4714ac8e1f75"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-014",
+      "version": "1.0",
+      "file": "patterns/PAT-014_regulatory_file_furnishing.v1.md",
+      "sha256": "d5ee80953d30d2a392329bf1a88584d6c37bd45e5080c59ae44a6da0ece072be"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-015",
+      "version": "1.0",
+      "file": "patterns/PAT-015_payment_capture_and_posting.v1.md",
+      "sha256": "c8a5451a6d002d1d77803855fffe4bb30ddbebcb5094a76b8152a0f36d802b53"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-016",
+      "version": "1.0",
+      "file": "patterns/PAT-016_customer_communications_archive.v1.md",
+      "sha256": "20a22573aa508c315afdbb64e5f57fddec1007991a35f7761f04b54e9ed7b484"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-017",
+      "version": "1.0",
+      "file": "patterns/PAT-017_model_lifecycle_and_explainability.v1.md",
+      "sha256": "b2c3d1c2a1aca2664bbdbb0f77e7b59e893e949d44c99dea23bfc83e09b3736f"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-018",
+      "version": "1.0",
+      "file": "patterns/PAT-018_contact_center_integration.v1.md",
+      "sha256": "79abfa11a40e623bf93932fd668fa896820c459abba0dd1f00e34be60397d821"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-019",
+      "version": "1.0",
+      "file": "patterns/PAT-019_tokenization_and_cardholder_data_scope.v1.md",
+      "sha256": "9f0f8bc5521ee4ac2d5e98a1779a72b71986cdc54579b27be65dbb70a43b70b9"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-020",
+      "version": "0.1",
+      "file": "patterns/PAT-020_ai_gateway_with_guardrails.v1.md",
+      "sha256": "fe1063f789ceb913de3d49a7492f3d5d5aba34b6819e5cb73591e93081d93336"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-021",
+      "version": "0.1",
+      "file": "patterns/PAT-021_governed_ai_use_case_intake.v1.md",
+      "sha256": "05b57b4d6acea02e802e35ff40fc9923910b161970915d15a710d9eb970ba640"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-022",
+      "version": "0.1",
+      "file": "patterns/PAT-022_governed_retrieval_for_generative_ai.v1.md",
+      "sha256": "87f9175f41c0b49ad0e6f8ad27d29866850c3e32de695668c11f7de61935c853"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-023",
+      "version": "0.1",
+      "file": "patterns/PAT-023_software_supply_chain_assurance.v1.md",
+      "sha256": "be5a31118f13c6d9e355403d1ff7f0081185d268d110f77d183aaaf8a1b7a844"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-024",
+      "version": "0.1",
+      "file": "patterns/PAT-024_personal_data_lifecycle.v1.md",
+      "sha256": "b40a3a4643c3a4d88f0775364394e81d72fe326bde85dbcf16a946894202c295"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-025",
+      "version": "0.1",
+      "file": "patterns/PAT-025_important_business_service_resilience.v1.md",
+      "sha256": "36c83df121b74b7ea7117ddd81aa76db86a39de506753fec94821c163c127ee6"
+    },
+    {
+      "kind": "pattern",
+      "id": "PAT-026",
+      "version": "0.1",
+      "file": "patterns/PAT-026_continuous_compliance_verification.v1.md",
+      "sha256": "fde54d541ba7979d4d40748d4b56a68c03e364eac827235ca89f434a17367e4b"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-01",
+      "version": "0.1",
+      "file": "standards/ai/AI-01_ai_use_cases_must_be_inventoried_and_risk_tiered_at_intake.v1.md",
+      "sha256": "ecebc729cfcd141ee842a3209e2fc853e2400f00dc429aa18b7e95b507ba50e0"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-02",
+      "version": "0.1",
+      "file": "standards/ai/AI-02_ai_use_cases_must_have_a_defined_owner_and_accountable_human.v1.md",
+      "sha256": "5b462af0c7b1886b0a5d4d52e4ae9e9caf132e7e247f3753367239cdb35010c4"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-03",
+      "version": "0.1",
+      "file": "standards/ai/AI-03_data_used_by_ai_must_have_documented_provenance_rights_and_c.v1.md",
+      "sha256": "cf9906dc38af387cf68bb45022b9c8d2fb1b02f3e8876e4b13d694f1df866166"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-04",
+      "version": "0.1",
+      "file": "standards/ai/AI-04_model_selection_and_build_buy_or_fine_tune_decisions_must_be.v1.md",
+      "sha256": "729a1023fffea36d4286ece279b09dd1301859788e7bd750f990942b28c98439"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-05",
+      "version": "0.1",
+      "file": "standards/ai/AI-05_ai_systems_must_be_evaluated_before_release_and_monitored_in.v1.md",
+      "sha256": "bb8743689a2e3df6ec69f8a7766813a6780f67911d0e578ab90d52c26151688c"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-06",
+      "version": "0.1",
+      "file": "standards/ai/AI-06_generative_outputs_must_be_grounded_and_hallucination_risk_c.v1.md",
+      "sha256": "f742bf1e7bb03e9969228e49100d51624a7b49690bf5092e048c008ea98cec6c"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-07",
+      "version": "0.1",
+      "file": "standards/ai/AI-07_ai_systems_must_enforce_input_and_output_safety_controls.v1.md",
+      "sha256": "b364bb838d2c545d5b4a568428256142b336a4eaf7153e78eb4ca52dce756c88"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-08",
+      "version": "0.1",
+      "file": "standards/ai/AI-08_regulated_and_sensitive_data_must_be_protected_across_the_ai.v1.md",
+      "sha256": "b1b0bacb273bb65f2f419cd0ecb548ebc0a905a20ddb84bac9b0d7a0dbf607e9"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-09",
+      "version": "0.1",
+      "file": "standards/ai/AI-09_human_oversight_must_be_defined_in_proportion_to_risk_tier.v1.md",
+      "sha256": "9c172d97f2fb2133d78f0a0541f0bb5e6791454fdac404c84ecabc1aba9fbf73"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-10",
+      "version": "0.1",
+      "file": "standards/ai/AI-10_customer_affecting_ai_decisions_must_be_explainable_and_cont.v1.md",
+      "sha256": "dfe2b2526df3d2c6e9f7c2de933e57bd1735ad85318ad373e0f1c5f1c8de4387"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-11",
+      "version": "0.1",
+      "file": "standards/ai/AI-11_consequential_ai_models_must_be_validated_under_model_risk_m.v1.md",
+      "sha256": "b78bf07e5d7a7406d4b50c9b7f5ed6b83d1a707036e8d7a880cd26dbc01ae06a"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-12",
+      "version": "0.1",
+      "file": "standards/ai/AI-12_ai_systems_must_be_observable_and_auditable.v1.md",
+      "sha256": "21a8cdf815863d838bd1f3a40ec5daa2e351560298e716154025cae010e024ac"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-13",
+      "version": "0.1",
+      "file": "standards/ai/AI-13_third_party_ai_and_foundation_model_providers_must_meet_the.v1.md",
+      "sha256": "a01e25b891d5d4a417ddf0ca06a7030a8b51b9c5232bef77fc1bec7a6355c1cc"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-14",
+      "version": "0.1",
+      "file": "standards/ai/AI-14_agentic_ai_must_operate_within_least_privilege_bounded_and_a.v1.md",
+      "sha256": "0d523f6f269558bddbadfd9cf75b90125ac8db3c69889d74b23074adcac91a4e"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-15",
+      "version": "0.1",
+      "file": "standards/ai/AI-15_ai_cost_must_be_governed_allocated_and_monitored.v1.md",
+      "sha256": "df0ec4582c4e87e96e243b97fb4637ab6314215403f5cbae33fc1aad719d7c70"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-16",
+      "version": "0.1",
+      "file": "standards/ai/AI-16_prompts_context_and_model_configurations_must_be_versioned_a.v1.md",
+      "sha256": "3acdae53878014f2b476572e52bdfc4221694b3950bd395c3efe71c016959822"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-17",
+      "version": "0.1",
+      "file": "standards/ai/AI-17_fairness_and_bias_must_be_assessed_for_consequential_use_cas.v1.md",
+      "sha256": "711a0afce1712d022f968eb22bf8c61bbb7675bdb30da2e06b5fffd7de2bf621"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-18",
+      "version": "0.1",
+      "file": "standards/ai/AI-18_ai_incidents_must_have_response_rollback_and_post_incident_r.v1.md",
+      "sha256": "7983e9f5d7bc57f09849475f975689bc611b5c212a5d0b3a5bcf738c3b58eb4c"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-19",
+      "version": "0.1",
+      "file": "standards/ai/AI-19_ai_systems_must_maintain_model_or_system_cards_and_intended.v1.md",
+      "sha256": "c951b1262b454a39efbfa2f6ffc871b43625c9a76dad65e39d69a10aa1feadbf"
+    },
+    {
+      "kind": "standard",
+      "id": "AI-20",
+      "version": "0.1",
+      "file": "standards/ai/AI-20_users_must_be_informed_when_interacting_with_ai_and_provenan.v1.md",
+      "sha256": "edb312c3bdae9359d9cbd3b074b54948d204d12d916b7d9668c2a3bcbabfa8f0"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-01",
+      "version": "1.0",
+      "file": "standards/application/APP-01_application_ownership_must_be_defined.v1.md",
+      "sha256": "5f0ea212c79ba47251e7d8b93815d0e62bfe8ad67c8b4746244193473b7b1b68"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-02",
+      "version": "1.0",
+      "file": "standards/application/APP-02_applications_must_have_a_defined_purpose_and_scope.v1.md",
+      "sha256": "cbc8fa755cae09ed7a92334ebd1dbbe1d2251dc9a323a7e76e81c88c482c634e"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-03",
+      "version": "1.0",
+      "file": "standards/application/APP-03_application_responsibilities_must_be_clearly_separated.v1.md",
+      "sha256": "f4dd185819c0ef3505b2353b203de892ebe2f597aba8d9e0484ac49fc3bab67f"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-04",
+      "version": "1.0",
+      "file": "standards/application/APP-04_configuration_must_be_externalized_from_application_code.v1.md",
+      "sha256": "70b40d554e39f59b67507726269b5d14409838f07196ee2e6374148cf84303ad"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-05",
+      "version": "1.0",
+      "file": "standards/application/APP-05_applications_must_be_designed_to_support_change.v1.md",
+      "sha256": "50b5e42159ee59dcc5419f4196f55c5025439845fe707663b108cdc8aaa43fc0"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-06",
+      "version": "1.0",
+      "file": "standards/application/APP-06_application_dependencies_must_be_explicit.v1.md",
+      "sha256": "51584276a913536016fccbd5cb82a39c1f8724c22f2677721546ee1d458211af"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-07",
+      "version": "1.0",
+      "file": "standards/application/APP-07_applications_must_handle_errors_and_failures_predictably.v1.md",
+      "sha256": "da999d36deea95566f53d66935ad43aa7bf5d035e0525bffa34c1570c0110efe"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-08",
+      "version": "1.0",
+      "file": "standards/application/APP-08_application_logging_must_support_operations_and_risk_managem.v1.md",
+      "sha256": "3f37279838bc35224ae105e56a21baf43967642c9cadd71df86748fc3a9ea278"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-09",
+      "version": "1.0",
+      "file": "standards/application/APP-09_application_lifecycle_states_must_be_managed.v1.md",
+      "sha256": "7e0b85627a65c7251cc5135a641a6b20113fe6d573d17e5157c7e5ccd2780d1e"
+    },
+    {
+      "kind": "standard",
+      "id": "APP-10",
+      "version": "1.0",
+      "file": "standards/application/APP-10_redundant_application_capabilities_must_be_evaluated.v1.md",
+      "sha256": "0def406eb9cacf38beeede5f2b0385228bb60010805738fddfa69154ce918149"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-01",
+      "version": "1.0",
+      "file": "standards/data/DATA-01_data_ownership_and_stewardship_must_be_defined.v1.md",
+      "sha256": "0b1a9c0b5d935aad73af820680a48c098cba6a6ab522156f6f8d2f1f7638fc4f"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-02",
+      "version": "1.0",
+      "file": "standards/data/DATA-02_data_must_be_classified_and_handled_appropriately.v1.md",
+      "sha256": "203954445cc68cb910db913c155ca9d7f78381899f2631fbe8991fe4cb93b38f"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-03",
+      "version": "1.0",
+      "file": "standards/data/DATA-03_authoritative_sources_of_data_must_be_identified.v1.md",
+      "sha256": "617e6f142a2bde5b7582ab586a4c80910c1999cdc3a01f65fd2a59935a082945"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-04",
+      "version": "1.0",
+      "file": "standards/data/DATA-04_data_movement_must_be_intentional_and_documented.v1.md",
+      "sha256": "005269554e9fe65763a28d5f44465c2f1ba87c8732f0563c96200516c93acbf9"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-05",
+      "version": "1.0",
+      "file": "standards/data/DATA-05_data_duplication_must_be_minimized_and_understood.v1.md",
+      "sha256": "f2901709f70cee23794a464da99cc19af41dc0afd5301d6d9c9cade96e967630"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-06",
+      "version": "1.0",
+      "file": "standards/data/DATA-06_data_structures_and_definitions_must_be_understandable.v1.md",
+      "sha256": "77a120035a71ea0c94a7386a12287fecec8ae7d5af15af1735531ea0e250ceeb"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-07",
+      "version": "1.0",
+      "file": "standards/data/DATA-07_data_access_must_be_controlled_and_appropriate.v1.md",
+      "sha256": "c62d8ea850487f1a496e923a2a8b990307c2585519790c3d633ec2f8b94da37b"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-08",
+      "version": "1.0",
+      "file": "standards/data/DATA-08_data_retention_and_disposal_must_be_managed.v1.md",
+      "sha256": "8b906560dc5cc2e7cac0c07d6b1e3effe69a285c7df96602d946604cfe5c7e16"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-09",
+      "version": "1.0",
+      "file": "standards/data/DATA-09_analytical_and_operational_data_uses_must_be_delineated.v1.md",
+      "sha256": "ab4bc076bf70d7ede055a07224350c2cb789c6c1870dc4a5ce93da7407331db6"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-10",
+      "version": "1.0",
+      "file": "standards/data/DATA-10_data_lineage_and_traceability_must_be_supported_where_requir.v1.md",
+      "sha256": "75b8dda0205cfae984a8d7c4df4a379fe78b762f3e18f2da542b44820ee0f72f"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-11",
+      "version": "1.0",
+      "file": "standards/data/DATA-11_data_quality_expectations_should_be_defined_for_critical_dat.v1.md",
+      "sha256": "66a8b619f35109eccf9d6c0931f85e47a9ffb7b6e079023c691d3b91677d42c0"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-12",
+      "version": "0.1",
+      "file": "standards/data/DATA-12_personal_data_processing_must_have_a_documented_purpose_and.v1.md",
+      "sha256": "c335fcb3e365befb8f5a82c9863fce8535b1c698ac6cb07c233a44badc722761"
+    },
+    {
+      "kind": "standard",
+      "id": "DATA-13",
+      "version": "0.1",
+      "file": "standards/data/DATA-13_deletion_of_personal_data_must_reach_every_copy_including_de.v1.md",
+      "sha256": "992ff6921af31b1961791cfced6bda57d072097678a65663edb2116bce96b00d"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-01",
+      "version": "1.0",
+      "file": "standards/governance/GOV-01_eligible_changes_must_undergo_standards_evaluation.v1.md",
+      "sha256": "280563abbc2318ccafbb5c9beb1243abd77850d010c51c22d556205f9e3cfcec"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-02",
+      "version": "1.0",
+      "file": "standards/governance/GOV-02_permitting_must_be_used_when_deviations_are_required.v1.md",
+      "sha256": "d7c4813b8304945e820ef77a4e0dd7223fd0500691690ec2ebf3d625401caec5"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-03",
+      "version": "1.0",
+      "file": "standards/governance/GOV-03_waivers_must_be_explicit_approved_and_time_boxed.v1.md",
+      "sha256": "bddd1473d673ed4695c22c87c2f70f0d24757cfb51fe2e09d0ac60fd46676582"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-04",
+      "version": "1.0",
+      "file": "standards/governance/GOV-04_governance_evidence_must_be_retained_for_auditability.v1.md",
+      "sha256": "c885b5df5d8692afe98439c55f104f7cb9adcb7d4e45a28707fae9846d199dda"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-05",
+      "version": "1.0",
+      "file": "standards/governance/GOV-05_standards_and_reference_catalogs_must_be_versioned_and_revie.v1.md",
+      "sha256": "0de7aa1ac225c6631b7808bd68f8164dd6aea3c433093161d5127ed068e209f8"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-06",
+      "version": "1.0",
+      "file": "standards/governance/GOV-06_standards_compliance_should_be_measurable.v1.md",
+      "sha256": "21b6d55f47eb7424a11915c04404021db44ab5ed37971a4de186ab960d142558"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-07",
+      "version": "1.0",
+      "file": "standards/governance/GOV-07_eligible_work_should_prefer_approved_patterns.v1.md",
+      "sha256": "5d37f0c1ba66d714583dd69f9f5f5c993b82fc6c091382e1d3a4cfb630165ca0"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-08",
+      "version": "1.0",
+      "file": "standards/governance/GOV-08_significant_decisions_should_be_recorded_and_discoverable.v1.md",
+      "sha256": "053f4c8a81e53c088b4fa1961e1d1d729ae42263f762fc78ceb1aa9c5b8118cc"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-09",
+      "version": "1.0",
+      "file": "standards/governance/GOV-09_standards_evaluation_should_be_packaged_by_change_type.v1.md",
+      "sha256": "1fa7d185222a04b9ca3f4308bd1ab515dafd35d3580d8e09850f81754f34422c"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-10",
+      "version": "1.0",
+      "file": "standards/governance/GOV-10_critical_asset_records_must_be_reviewed_on_a_defined_cadence.v1.md",
+      "sha256": "a4ea17d214ad9a212a89e183e94544be1a7ee6b7f2fe4973aefface922bb146e"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-11",
+      "version": "1.0",
+      "file": "standards/governance/GOV-11_exceptions_must_be_recorded_in_a_centralized_register.v1.md",
+      "sha256": "c45462503a198e13fa200357ab56da52def9b540d38fe32e125b864373344d2f"
+    },
+    {
+      "kind": "standard",
+      "id": "GOV-12",
+      "version": "1.0",
+      "file": "standards/governance/GOV-12_standards_ownership_and_maintenance_responsibilities_must_be.v1.md",
+      "sha256": "5b98ba6ab65ed77ffbb2631334be01994ae26cd44d4b981b944ac2ef984c9f51"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-01",
+      "version": "1.0",
+      "file": "standards/integration/INT-01_interfaces_must_be_inventoried_and_owned.v1.md",
+      "sha256": "923242d11537d304a50bd724ea717c40793bfe4e30c8f324354bc46701778b5f"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-02",
+      "version": "1.0",
+      "file": "standards/integration/INT-02_interfaces_must_declare_protocol_frequency_and_direction.v1.md",
+      "sha256": "f1f8d2fd3466b12e98357c96fd8a03242d8a42ce7ddf9c1d0037d6f1db1e065d"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-03",
+      "version": "1.0",
+      "file": "standards/integration/INT-03_sensitive_interfaces_must_declare_classification_and_authent.v1.md",
+      "sha256": "1e4aabe39149c0708cdc795551bf75b93b72138ed686ffba9b2c1f7d1e23a623"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-04",
+      "version": "1.0",
+      "file": "standards/integration/INT-04_interfaces_must_protect_data_in_transit.v1.md",
+      "sha256": "cec1aa4fab7c81278609ac251d52966c235cc7824645509c1481bf6a7e294b45"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-05",
+      "version": "1.0",
+      "file": "standards/integration/INT-05_interfaces_must_be_designed_for_safe_failure_modes.v1.md",
+      "sha256": "0b71c0bf28c4be8a09df93ea026e53e9266d82f8e12befdc719b58a926a16732"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-06",
+      "version": "1.0",
+      "file": "standards/integration/INT-06_integrations_must_be_observable.v1.md",
+      "sha256": "325b56b05009b011b5a83dd7c774c223a7837f483312a9f29df2d2cc96e1ae3e"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-07",
+      "version": "1.0",
+      "file": "standards/integration/INT-07_interface_changes_must_be_versioned_and_communicated.v1.md",
+      "sha256": "ec0202dc4fd35fe3439a38782d3bccb8b91949ac9f0006ed102726f618281932"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-08",
+      "version": "1.0",
+      "file": "standards/integration/INT-08_interfaces_must_have_an_explicit_contract_appropriate_to_pro.v1.md",
+      "sha256": "370321def84c98ffe1eaf6ad16655e0900a7e56ad56ce14bf0255b0088f33367"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-09",
+      "version": "1.0",
+      "file": "standards/integration/INT-09_interfaces_must_minimize_data_exposure.v1.md",
+      "sha256": "c4268d2b9280aacddae4f555ab254684aae8c73a4dc1eb84c09459d4bcd28a9c"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-10",
+      "version": "1.0",
+      "file": "standards/integration/INT-10_critical_interfaces_should_define_throughput_and_protection.v1.md",
+      "sha256": "e734c2cb905ea35dba8a5cfd50008b186a992ca7c5055e6bed3624d415420763"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-11",
+      "version": "1.0",
+      "file": "standards/integration/INT-11_interfaces_should_support_safe_retry_and_idempotency_where_a.v1.md",
+      "sha256": "0d6b39e78d82562d375e6ba80301322dbb5de6aead2cda31455bab107f16d8a9"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-12",
+      "version": "1.0",
+      "file": "standards/integration/INT-12_interfaces_must_be_reviewed_and_retired_intentionally.v1.md",
+      "sha256": "6150e125b5e37b4581cf99ceab258eeac5a3dcb877116e30bd29a73756c874a4"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-13",
+      "version": "1.0",
+      "file": "standards/integration/INT-13_external_saas_integrations_must_enforce_trust_boundary_controls.v1.md",
+      "sha256": "a2408ef0c37721330f9c645e13c0a79c900cfb68292ef2fb43898bbe70813b0f"
+    },
+    {
+      "kind": "standard",
+      "id": "INT-14",
+      "version": "1.0",
+      "file": "standards/integration/INT-14_saas_integrations_must_follow_enterprise_control_profile.v1.md",
+      "sha256": "37a22d17339405acb10239066d2ad57bf629b6cfaa3b09b0b5dabd3191555dfc"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-01",
+      "version": "1.0",
+      "file": "standards/operability/OPS-01_critical_systems_must_have_service_tiering_and_operational_o.v1.md",
+      "sha256": "dde2cabbde5c18cf8785c065b581cc1e1ee0e9db981f49ff3f9a19eb9156f129"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-02",
+      "version": "1.0",
+      "file": "standards/operability/OPS-02_critical_systems_must_have_monitoring_alerting_and_log_reten.v1.md",
+      "sha256": "d97bd05d85ac9cc8c5c16208ff7788383ee4b6112936f1dea97c619db7fa0c26"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-03",
+      "version": "1.0",
+      "file": "standards/operability/OPS-03_critical_systems_must_have_incident_response_readiness.v1.md",
+      "sha256": "b1dcfb680429764f133bdf4480fb960d37e533e75f222fca7a10039dba76161c"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-04",
+      "version": "1.0",
+      "file": "standards/operability/OPS-04_critical_systems_must_meet_recovery_expectations.v1.md",
+      "sha256": "fdeb7cb7eb774b9f7bbfa90f98dd58b6a5826e7de5d3e43665d28a17169a6c7f"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-05",
+      "version": "1.0",
+      "file": "standards/operability/OPS-05_operational_changes_must_be_automated_and_traceable.v1.md",
+      "sha256": "f444db00ac4a88fccbd855d052fadfbb50cf86ebe5bfe5459bcfa9a011f1cd27"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-06",
+      "version": "1.0",
+      "file": "standards/operability/OPS-06_compliance_verification_should_be_continuous_for_critical_as.v1.md",
+      "sha256": "40984bcb45bfdd726a026e951df87df20bb25661291a55765cc582c49bc79419"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-07",
+      "version": "1.0",
+      "file": "standards/operability/OPS-07_critical_systems_should_define_slos_and_escalation_expectati.v1.md",
+      "sha256": "d77e99299b3a6bec60af3d79fb5b7238ebbb84e4b831b68fb2b2f259a588ee58"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-08",
+      "version": "1.0",
+      "file": "standards/operability/OPS-08_capacity_and_performance_expectations_should_be_considered_f.v1.md",
+      "sha256": "6fc7aaa3acaed6b5db3549c0254121a70571195ea89dc5b254059d3737377f9b"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-09",
+      "version": "1.0",
+      "file": "standards/operability/OPS-09_dependency_and_supplier_monitoring_should_be_defined_for_cri.v1.md",
+      "sha256": "597da9aefb6d2b233152ad8497dc5c69922840af6803bb24d85135e4aade2bbf"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-10",
+      "version": "1.0",
+      "file": "standards/operability/OPS-10_post_incident_reviews_should_be_performed_for_high_impact_in.v1.md",
+      "sha256": "51372c5a6d511b56c902cbcbd67d7457e7867f95583f2bcee7f7dd22fff0b6da"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-11",
+      "version": "1.0",
+      "file": "standards/operability/OPS-11_release_and_operational_change_procedures_should_support_saf.v1.md",
+      "sha256": "9dfe2e472ea2fc9617b8d1c358364384373969f153bf75b6f77ec6fd666da420"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-12",
+      "version": "1.0",
+      "file": "standards/operability/OPS-12_operational_documentation_should_be_discoverable_for_critica.v1.md",
+      "sha256": "f9d4a9dca1a208710eb49fa4c9d09e26029a8b141916fd4908171b55c4c7d1a6"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-13",
+      "version": "0.1",
+      "file": "standards/operability/OPS-13_recovery_capabilities_must_be_tested_on_a_defined_cadence_fo.v1.md",
+      "sha256": "9848f3ae8edfac92bcb97c00ec5f1d31633920cdc9330247e91e9ad841c40f8a"
+    },
+    {
+      "kind": "standard",
+      "id": "OPS-14",
+      "version": "0.1",
+      "file": "standards/operability/OPS-14_important_business_services_must_have_mapped_dependencies_an.v1.md",
+      "sha256": "67515bbb5f33add68923be6a8b7ba5200571f7f940933d4e250be589fd878235"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-01",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-01_hosting_model_and_provider_must_be_declared_for_systems.v1.md",
+      "sha256": "66569541bbb430dbf20510e414c6d138940bfa9071c49fbedc998a75657663ec"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-02",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-02_platform_dependencies_must_be_explicit.v1.md",
+      "sha256": "d328635ce3b124374fbb1054983a17ce01f87d493fd32fc649303a35affba1a3"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-03",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-03_configuration_management_must_be_used_for_platform_component.v1.md",
+      "sha256": "862a98d3092c56ae91f27f80d8c919c261a7ebe07cf6d68f86383e6af8c9b6ce"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-04",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-04_sensitive_data_stores_must_use_encryption_at_rest.v1.md",
+      "sha256": "05b58521b4320418c564930575423e39cf192c89d19dd707da4c92ce2c9af96d"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-05",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-05_backup_and_restore_must_be_implemented_for_critical_tiers.v1.md",
+      "sha256": "d3dd0eebd3e0d7a3a805751c582d89c77f27e27d61657914e8407ef09dae78b6"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-06",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-06_vulnerability_monitoring_and_remediation_expectations_should.v1.md",
+      "sha256": "9b340db49483b871a32589570e2fea448231d054326a096898599629148c9d26"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-07",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-07_environment_separation_must_be_maintained_for_critical_syste.v1.md",
+      "sha256": "0ffc41b8e32fc50510bc38de5402b24b350f3fef765c74790b8ea41451705863"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-08",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-08_network_boundaries_and_segmentation_should_be_designed_for_r.v1.md",
+      "sha256": "9df562df604704d9ded42ba19b6d2c5a00ac57811ee9c4364e8f67ed0ecac284"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-09",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-09_systems_should_support_cost_allocation_through_tagging_and_o.v1.md",
+      "sha256": "1e9f3116070959fbedafc286fce5214695c7e440ac8d7b35f23201fcfb943c17"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-10",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-10_cryptographic_key_management_must_be_defined_for_sensitive_a.v1.md",
+      "sha256": "eb12d3f58f67f313561bbc6f60046711e39fb7deadb827617e7fe91e965d9593"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-11",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-11_standard_platform_baselines_should_be_used_for_critical_serv.v1.md",
+      "sha256": "122689acce063b755528eecfc006a98c05381f2d8005f4f801b4132b2140123a"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-12",
+      "version": "1.0",
+      "file": "standards/platform/PLAT-12_patch_and_vulnerability_remediation_expectations_should_be_d.v1.md",
+      "sha256": "82fbf88859cfb4bacb2e4d4b3e9bf62322830c758a8b2e54d09d5078f8901e23"
+    },
+    {
+      "kind": "standard",
+      "id": "PLAT-13",
+      "version": "0.1",
+      "file": "standards/platform/PLAT-13_technology_components_must_run_on_supported_versions_with_en.v1.md",
+      "sha256": "d9fe9d186e4bcf2ef5da624689cea97716559c51d03feb41412ed4e7dc7fec7b"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-01",
+      "version": "1.0",
+      "file": "standards/security/SEC-01_identity_and_authentication_must_be_defined_for_access_paths.v1.md",
+      "sha256": "041e601930aaf7b4b6cade7d136015f50fa48e754d163d2537aa6aaa9be22c47"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-02",
+      "version": "1.0",
+      "file": "standards/security/SEC-02_least_privilege_must_be_enforced_for_privileged_access.v1.md",
+      "sha256": "310a8eaa013b615f91f7b729e99e1cd83be8898105529a69abcea016ca56b5c1"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-03",
+      "version": "1.0",
+      "file": "standards/security/SEC-03_secrets_and_credentials_must_be_managed_securely.v1.md",
+      "sha256": "db6b88a195591ae5c3325e0ae5eb32605dfedc2faeedef4eb36e7c03e52da1b9"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-04",
+      "version": "1.0",
+      "file": "standards/security/SEC-04_vulnerability_monitoring_and_scanning_should_be_performed.v1.md",
+      "sha256": "e8652e821fbb782cb7007d356cf9b21a1feea324dc02c0887714a6d1f02828c6"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-05",
+      "version": "1.0",
+      "file": "standards/security/SEC-05_threat_modeling_or_risk_assessment_must_be_performed_for_hig.v1.md",
+      "sha256": "bba4116effeb9b6fe4dc2cb6a3ccee7cbf37cc666f225dc961fa95b3720a5753"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-06",
+      "version": "1.0",
+      "file": "standards/security/SEC-06_data_leakage_prevention_controls_must_exist_for_regulated_fl.v1.md",
+      "sha256": "e37a30367446161760635bb7dc34d89d62d722e914b8bb8056d94b0b43cf56e2"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-07",
+      "version": "1.0",
+      "file": "standards/security/SEC-07_security_logging_and_audit_trails_must_support_investigation.v1.md",
+      "sha256": "5ee5a68cb6950c0ffdb56b2751114143f84a7145630a062fab9a2552caee4cc4"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-08",
+      "version": "1.0",
+      "file": "standards/security/SEC-08_security_testing_should_be_performed_for_high_impact_applica.v1.md",
+      "sha256": "be0011dbd91e00c89ee8ec85751b90a077667d63577eefa51926fba201da3466"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-09",
+      "version": "1.0",
+      "file": "standards/security/SEC-09_vulnerability_remediation_slas_should_be_defined_for_critica.v1.md",
+      "sha256": "8afaec44e508220413d9ba78061b1cdb8faf704aec02d14caded9c716583119b"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-10",
+      "version": "1.0",
+      "file": "standards/security/SEC-10_secrets_must_be_centrally_managed_and_rotated_for_critical_s.v1.md",
+      "sha256": "3ce1f6439eb18328f6481927a9faced7f8a48f1a34a01648a50dfcb50819c618"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-11",
+      "version": "1.0",
+      "file": "standards/security/SEC-11_regulated_data_should_not_be_used_in_non_production_without.v1.md",
+      "sha256": "1b01a4b30df6161eb1d0b0e98de4cd5a8283b9f2bcfbf21c5c6499716a84f82e"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-12",
+      "version": "1.0",
+      "file": "standards/security/SEC-12_cryptographic_key_management_should_include_lifecycle_contro.v1.md",
+      "sha256": "5ed2cb4553aaeaa56ff5b80f7d9ba621059e3ae11d318e45c2511224b93851bb"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-13",
+      "version": "1.0",
+      "file": "standards/security/SEC-13_multi_factor_authentication_must_be_used_for_privileged_acce.v1.md",
+      "sha256": "050c87586ea2c79753e19601e558f54766ce52d216f518769782323a8237a997"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-14",
+      "version": "1.0",
+      "file": "standards/security/SEC-14_third_party_saas_access_must_use_enterprise_federation.v1.md",
+      "sha256": "2c37b32827be048211a0cdc53752ff0f49f93902421c6512fd9db34c8c5546fb"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-15",
+      "version": "1.0",
+      "file": "standards/security/SEC-15_identity_lifecycle_events_must_be_governed_and_traceable.v1.md",
+      "sha256": "dadb65582d82b209ca0c9582822b9972509de2d9632e6c48bd853a30aa13e7c8"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-16",
+      "version": "1.0",
+      "file": "standards/security/SEC-16_access_certifications_must_be_performed_for_critical_and_regulated_access.v1.md",
+      "sha256": "c5d7fde20936ff69b91600167f21d05ebaff0178b6e73cbfbf1cb4aee82fe555"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-17",
+      "version": "1.0",
+      "file": "standards/security/SEC-17_privileged_access_must_use_approved_pam_and_break_glass_controls.v1.md",
+      "sha256": "6be74be876648603f53f63c3b4e29d3471ad057f2ae6aaecc59d1c237aff4b23"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-18",
+      "version": "0.1",
+      "file": "standards/security/SEC-18_software_artifacts_must_carry_a_bill_of_materials_and_verifi.v1.md",
+      "sha256": "adce6e9ec863ae1730eb0eea38626eca0a30d8a935aad54a4ec563710b0db6cd"
+    },
+    {
+      "kind": "standard",
+      "id": "SEC-19",
+      "version": "0.1",
+      "file": "standards/security/SEC-19_third_party_software_components_must_come_from_approved_sour.v1.md",
+      "sha256": "aa56d40b509de5d314abbb0caa947bb75f70aaa3e35984696d15a664ef29dd97"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-01",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-01_external_services_must_be_identified_and_owned.v1.md",
+      "sha256": "1fb712d4ed1f81dd52dbb8ffccf14b528a94152761279f9ed63df36c07251db7"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-02",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-02_supplier_agreements_must_include_security_requirements.v1.md",
+      "sha256": "f12a2d7fe2fc149c73c7fee2d0991b926d8715ff56df55418012099aecc5d4d9"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-03",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-03_supplier_services_must_be_monitored_and_change_managed.v1.md",
+      "sha256": "e073bf9bb5f3481fab53ad1f26e131f62d627f0d59d6fdeb498f435439035f22"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-04",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-04_ict_supply_chain_risk_should_be_managed_for_critical_vendors.v1.md",
+      "sha256": "8fd765eced4ec18ff1e3d45834752d9868038ce358243842958b6fb041efcec0"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-05",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-05_exit_plans_must_exist_for_critical_external_dependencies.v1.md",
+      "sha256": "7e99bfcb0008db746f5d72700e1c8f964fb741835f3c4181fed854259b1788dc"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-06",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-06_third_party_components_should_be_tracked_for_critical_system.v1.md",
+      "sha256": "f211ee08fdac883f24d9c03170920c66fafc781a8655b7f8435e98605507e11f"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-07",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-07_supplier_relationships_should_be_inventoried_and_risk_tiered.v1.md",
+      "sha256": "60a915391dd422f27d4dc5eb57968802639d38b4d13bcc0582091aa161f31fe4"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-08",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-08_supplier_service_levels_and_support_expectations_should_be_d.v1.md",
+      "sha256": "dab7c4d4873ce0e160ec6aa8e0259417a31bd51a0e2dbcd360db7f7b2031ca0b"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-09",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-09_vendor_data_return_and_deletion_expectations_must_be_defined.v1.md",
+      "sha256": "219c58682c957a06def8ec728b61087dad8591cf7c7ab39a61cb89fa3ee8f329"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-10",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-10_vendor_continuity_expectations_should_exist_for_critical_ser.v1.md",
+      "sha256": "27ef3b297e7621ba1df260bb2ece02ee32ebf749acb17c064ac5c88efaebb08e"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-11",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-11_subprocessors_and_downstream_dependencies_should_be_disclose.v1.md",
+      "sha256": "cd59144795a62e2fd859477d596053f087a197edbf925cf3906ce21eead610b1"
+    },
+    {
+      "kind": "standard",
+      "id": "VEND-12",
+      "version": "1.0",
+      "file": "standards/vendor/VEND-12_vendor_change_notification_expectations_should_exist_for_cri.v1.md",
+      "sha256": "e62e533dc5e651a4573caee4c23a746cc732fc276cf27b0c5aa9306a23205b18"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-01",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-01_ai_must_serve_a_defined_business_outcome.v1.md",
+      "sha256": "5c297bfcc75bf9f4b1aac61055f537fbdcfdf261905fa93b2b4eac96150f8187"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-02",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-02_ground_ai_in_governed_enterprise_data.v1.md",
+      "sha256": "54e25f04804ad1ad5cae4dd9d0cccaa0e116940ce6fc1f0f88c1c36f46dc6630"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-03",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-03_keep_a_human_accountable_in_proportion_to_risk.v1.md",
+      "sha256": "ac79eb8f23a842ea4c88bd937ee751e733c2ffb25607b6010cb1b45ad0929305"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-04",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-04_make_ai_risk_explicit_and_measurable.v1.md",
+      "sha256": "2b2540b77f2c99111bd0bee908ef20e679a47f5f2fd5fceae3739dd245bfd631"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-05",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-05_design_ai_to_be_explainable_and_contestable.v1.md",
+      "sha256": "c7a7ef90f7f08860895a5541d3c93486c30fda5bc43cc21b8a0ad5e33a33f39c"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-06",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-06_reuse_one_governed_path_for_ai.v1.md",
+      "sha256": "40657e739ae805edf74df40d0e69a4ebed6e92488708dc002f775a4cc508c00f"
+    },
+    {
+      "kind": "principle",
+      "id": "AIP-07",
+      "version": "0.1",
+      "file": "principles/ai_trust/AIP-07_treat_prompts_context_and_model_configuration_as_versioned_a.v1.md",
+      "sha256": "e260084c93223aebd6f92cc31a73437b54597a0568597b261f51692a1f3030b6"
+    },
+    {
+      "kind": "principle",
+      "id": "BSA-01",
+      "version": "1.0",
+      "file": "principles/business_strategy/BSA-01_architecture_decisions_should_support_business_outcomes.v1.md",
+      "sha256": "f7cd5af7d39ad3c944917a0da6f553b1e4bd781bf8fe272f14c63f3baac9b013"
+    },
+    {
+      "kind": "principle",
+      "id": "BSA-02",
+      "version": "1.0",
+      "file": "principles/business_strategy/BSA-02_prefer_enterprise_value_over_local_optimization.v1.md",
+      "sha256": "c5a22525d3cbc9807c3e5112b1c2505af5d4c2edd65677809d55cf6fb59c4094"
+    },
+    {
+      "kind": "principle",
+      "id": "BSA-03",
+      "version": "1.0",
+      "file": "principles/business_strategy/BSA-03_make_trade_offs_explicit.v1.md",
+      "sha256": "804c3f09ced09ee6400168985daec6f22dec25d850d743ea88c23b2a22edf61d"
+    },
+    {
+      "kind": "principle",
+      "id": "BSA-04",
+      "version": "1.0",
+      "file": "principles/business_strategy/BSA-04_align_architecture_to_how_the_organization_operates.v1.md",
+      "sha256": "051155d380cb00062e61c8d4a1680065e34765419fc8e43e405f12cd36a34ceb"
+    },
+    {
+      "kind": "principle",
+      "id": "DEA-01",
+      "version": "1.0",
+      "file": "principles/data_enterprise/DEA-01_treat_data_as_a_shared_enterprise_asset.v1.md",
+      "sha256": "756151cb916bddd6b67ab007eaaf45d587177b27a4e506740e82eb5098581277"
+    },
+    {
+      "kind": "principle",
+      "id": "DEA-02",
+      "version": "1.0",
+      "file": "principles/data_enterprise/DEA-02_ensure_data_is_understandable_discoverable_and_traceable.v1.md",
+      "sha256": "c75cb28727a717ca7fa86b5c66cc549ad010540f052070e1131bab11704bb696"
+    },
+    {
+      "kind": "principle",
+      "id": "DEA-03",
+      "version": "1.0",
+      "file": "principles/data_enterprise/DEA-03_align_data_design_with_sensitivity_and_risk.v1.md",
+      "sha256": "96c0a9d57ff7d7f1efad43d9a065dbd81eeeb3e12e2fcb64edd63db0ff2d682e"
+    },
+    {
+      "kind": "principle",
+      "id": "DEA-04",
+      "version": "1.0",
+      "file": "principles/data_enterprise/DEA-04_design_for_responsible_data_use_over_time.v1.md",
+      "sha256": "f7b2ee952f712de8e5f2b3aa9f9bc15bbb9edb5b714c1e8d5d50613cb45ab988"
+    },
+    {
+      "kind": "principle",
+      "id": "SRO-01",
+      "version": "1.0",
+      "file": "principles/scalability_resilience/SRO-01_design_for_sustainable_scale.v1.md",
+      "sha256": "a9dbb884eea4220a3a65e213cfa7d07bbc6a38ec6c34192f75bfeec151b42ef0"
+    },
+    {
+      "kind": "principle",
+      "id": "SRO-02",
+      "version": "1.0",
+      "file": "principles/scalability_resilience/SRO-02_expect_failure_and_design_for_recovery.v1.md",
+      "sha256": "0fbf1e987b3f0a7557f8afc9c1d7aca88ede8fea5d6a76745279646818a7683a"
+    },
+    {
+      "kind": "principle",
+      "id": "SRO-03",
+      "version": "1.0",
+      "file": "principles/scalability_resilience/SRO-03_make_operability_a_first_class_concern.v1.md",
+      "sha256": "e41f875fc29d86564d527fe2369e862ad9bcd4de73fa89dcf419fb4120e59c74"
+    },
+    {
+      "kind": "principle",
+      "id": "SRO-04",
+      "version": "1.0",
+      "file": "principles/scalability_resilience/SRO-04_prefer_automation_over_manual_intervention.v1.md",
+      "sha256": "c89414a53c26f243c97d7290adf300292e5848dfe8cb81cd4ea75f4cbb3035f7"
+    },
+    {
+      "kind": "principle",
+      "id": "SRD-01",
+      "version": "1.0",
+      "file": "principles/security_risk/SRD-01_address_security_and_risk_early.v1.md",
+      "sha256": "946fa1840fe6c03bdc618617e4e225fa0e375c57ebfea93c64a69d7ad68bb973"
+    },
+    {
+      "kind": "principle",
+      "id": "SRD-02",
+      "version": "1.0",
+      "file": "principles/security_risk/SRD-02_design_with_least_privilege_and_clear_access_boundaries.v1.md",
+      "sha256": "5f32e56be3c5bc356529549c67c39878e27414363a7b93d832f15d17689051df"
+    },
+    {
+      "kind": "principle",
+      "id": "SRD-03",
+      "version": "1.0",
+      "file": "principles/security_risk/SRD-03_make_risk_explicit_and_understandable.v1.md",
+      "sha256": "bba39e5df591bc40283e9cb8e5cb72415dad8d402bd68652b96046d61d2804f4"
+    },
+    {
+      "kind": "principle",
+      "id": "SRD-04",
+      "version": "1.0",
+      "file": "principles/security_risk/SRD-04_prefer_built_in_and_proven_security_capabilities.v1.md",
+      "sha256": "26001bf545534eee41f1f94378defb15eda34229a5dde285023a715713bddaaf"
+    },
+    {
+      "kind": "principle",
+      "id": "SRC-01",
+      "version": "1.0",
+      "file": "principles/simplicity_reuse/SRC-01_prefer_simplicity_over_unnecessary_complexity.v1.md",
+      "sha256": "caffb116c48a493849012697701eee47ea387ce3b8c65f6a79e7402c605ad02d"
+    },
+    {
+      "kind": "principle",
+      "id": "SRC-02",
+      "version": "1.0",
+      "file": "principles/simplicity_reuse/SRC-02_reuse_before_building_new_capabilities.v1.md",
+      "sha256": "1c562f22cdaa111ae7a7e9f9c0ce6a661b050222125e34110d18f8ea6fff2bb7"
+    },
+    {
+      "kind": "principle",
+      "id": "SRC-03",
+      "version": "1.0",
+      "file": "principles/simplicity_reuse/SRC-03_favor_consistent_approaches_across_the_enterprise.v1.md",
+      "sha256": "f03206c08e3dbc5d36157883a65b8d96a460c3cb0909a7f74c0c06d19735a130"
+    },
+    {
+      "kind": "principle",
+      "id": "SRC-04",
+      "version": "1.0",
+      "file": "principles/simplicity_reuse/SRC-04_avoid_creating_isolated_or_one_off_solutions.v1.md",
+      "sha256": "234763c675e81dce9d151ac50a4bae2666183d22c230284d4a284e4e64c436dd"
+    }
+  ],
+  "files": {
+    "AGENTS.governance.md": "9a94f75f09338b3beb267d30b95db7d98bfab158682aba4df2c2f46ca68d08c9",
+    "catalog/catalog.yaml": "834863ca93752a099547144dfdb1d6e8fc14596e02828523362f27f71d03af07",
+    "patterns/checks/PAT-001/pattern-application.schema.json": "e07ea0a8453a537233053bcac32a7988bdbf976da73c457cda1d289c5c79fba6",
+    "patterns/checks/PAT-002/pattern-application.schema.json": "76db603d5779762a441b7c23270a8eeeca51ca8eacd3b529b8b803786bc433eb",
+    "patterns/checks/PAT-003/pattern-application.schema.json": "a8d84fd44a94299724435e63da42399e24ce60224a4c367388067c331b71b1b2",
+    "patterns/checks/PAT-004/pattern-application.schema.json": "5ea1434aec8e035056b47e18736890642cfeb6f12cb9ac5fe707c33604f5cde2",
+    "patterns/checks/PAT-005/pattern-application.schema.json": "4fb1a5a21bd56c81948af2794f42d3e38d6d9933b7b27576ace9394b6f0c3161",
+    "patterns/checks/PAT-006/pattern-application.schema.json": "5b95fc05122576cf86c1e06cffcbfc698eb52c505e3c3c5c70c70e55ed12bafc",
+    "patterns/checks/PAT-007/pattern-application.schema.json": "8e8c092e4e7d98e9c34cb0ebe103646473505c999b99364a888fce670460e8ac",
+    "patterns/checks/PAT-008/pattern-application.schema.json": "1445604f91f19cb29257f0c50d25b506e80ff55f979b30ef6b8b5e6afe9c1c0e",
+    "patterns/checks/PAT-010/pattern-application.schema.json": "a0c9efb3f793b1ac220585941f16a8f997cbde2bae67d216c80a6cbb0baba2e8",
+    "patterns/checks/PAT-011/pattern-application.schema.json": "500a4273a8b249dd8f318d11eb6de03493b50ddd1ad62f8b1ec66f1c463aa2fb",
+    "patterns/PAT-001/checks.json": "8603fbfb2842ffdaee00504375dc500025fa8943c061eedb5f20a7fa4ad372dd",
+    "patterns/PAT-001/standards.json": "69d18f6b22c3855ad2583f13c1f372b7d5f7302568e7723030994ca3a391c804",
+    "patterns/PAT-002/checks.json": "0df48926218dabca24b2ba5bd1cbe7399403a0a23501aebf128cf2377fe2eee6",
+    "patterns/PAT-002/standards.json": "0f5d484b6f1c8a7e2cc41c112109c16ac3a384cc229983777a1771ea3c340e56",
+    "patterns/PAT-003/checks.json": "6c5d1740778723d7f937bba5d5090b062b5f6863d33cc32d18577fb79b021f8a",
+    "patterns/PAT-003/standards.json": "9cb3973915246f22d99f1e2ba58d26d431e66c0c5fcc5b2ddb8a0bcd29ea7d32",
+    "patterns/PAT-004/checks.json": "c5027772c74fbf8c217a3f3df652ba9cdaaed7a06a31faae2ff1432851f1558f",
+    "patterns/PAT-004/standards.json": "958532fd91c7398ee97fc22f152aa796f376b7ea6e4c503fe90e47a9c1dda36f",
+    "patterns/PAT-005/checks.json": "b4e0e84dc2b3ecb80c477d467a029419beb4be55638d435adc78e316729d6c16",
+    "patterns/PAT-005/standards.json": "1dfd958d534f6abddb223cb26aa6ca25260e856b9797f2bfcdff7edc4378c8dc",
+    "patterns/PAT-006/checks.json": "5ac19b13db0ff106e8669db8c5b35a6469ed5221888db573d48c170cd6020768",
+    "patterns/PAT-006/standards.json": "f93c1d62399a8156cdc6671ac5f23fe4c31985612e68e2b4338619e754607546",
+    "patterns/PAT-007/checks.json": "04ab85b6926e8db84e708c6551deee8b23ddf5e949f5fb8be2839312d2ce297d",
+    "patterns/PAT-007/standards.json": "bc3571c275ab74e9ffcf533d23f1c497bc2dad834bcbbe7820e0d88d03a414a0",
+    "patterns/PAT-008/checks.json": "39d339d31a0d1d66a6c0ceec43d5dd3fc2e1dc2fffd0b57bf00c1bea0b7a50fc",
+    "patterns/PAT-008/standards.json": "9a7a260909c3ff57422d09006b281ec211a0ec3aaa0f309fa5c60dcf731c6419",
+    "patterns/PAT-009/standards.json": "62123a4d1ddf913115046f2a430fb6abf2d686db63a5cea9192ec22894f50a14",
+    "patterns/PAT-010/checks.json": "a091a38090bb1a11f94cb7e8c7181beb1dc64d6ba4d9002e20a45548bb0e5f53",
+    "patterns/PAT-010/standards.json": "467f9cfb955ec722babbf4f0d1fdb06cb392fbdb2728072e3603536d5b55891d",
+    "patterns/PAT-011/checks.json": "4a7f7beb1f1f77244d28aa78582d4d296e30762bb27cb18f27996d7f48bb832f",
+    "patterns/PAT-011/standards.json": "fcb216e1c5cf95baf8ef81c4d84d89d77aeefa40d0f62965a3cffc595a972b22",
+    "patterns/PAT-012/standards.json": "174e57bf126c7b9310fb57cf88850a7e210daeac81677a6360f8b46016cd76a2",
+    "patterns/PAT-013/standards.json": "eb2404990e69bacdb76c009c1256b0d7552aeb8f84bc6ee1f7d7b8a00cf909d8",
+    "patterns/PAT-014/standards.json": "67922ee18038d7e1c31b1b2ea57a31f45f6c1c674a6f90012a6618f792686a1b",
+    "patterns/PAT-015/standards.json": "33efff34886932f80664f45cce583fbc3cf438c5ff9363f7de18f47556f79898",
+    "patterns/PAT-016/standards.json": "8686df2e7edf7aae4cac6672b21fe44e1918760e504d44bd88e74b368c5b1544",
+    "patterns/PAT-017/standards.json": "70d6ab288465a84da3a16da584ec82e19cfb40f085b1917b502b39d33a3eebb4",
+    "patterns/PAT-018/standards.json": "610c5af0f1443605db6c6edd822ca764fbc0f806bf4a6329542f2d503206bd7d",
+    "patterns/PAT-019/standards.json": "d0b4956d15df40e017c47c7855fe2b52ca41548d550f77d335e34fdde41cef52",
+    "patterns/PAT-020/standards.json": "43f1376cf12c9414812bbd21d327f8368eb5b714d4544daad882ef83deaed1c0",
+    "patterns/PAT-021/standards.json": "65b4070a6a1e3b058bb305a766d4254984df551c6b68bca69f979948b9074886",
+    "patterns/PAT-022/standards.json": "1e5baf3d4ed615ea649ba06606a3b16a526f2db1d7bd1c71166a8939250f520e",
+    "patterns/PAT-023/standards.json": "9c6fad39da2cf757cd4edbf536ddef977d96feceedd65570d064760d6a3e6d4d",
+    "patterns/PAT-024/standards.json": "84fad4308820da3c5634aaff1525355ddc9e6d9121b428b0e0d1ebc129450dce",
+    "patterns/PAT-025/standards.json": "ea660ed866b6fda337b60eba0063355ab1f46ff4f0e73745c552761fb230b4e3",
+    "patterns/PAT-026/standards.json": "071036afe60ae0ab4cba73b727b2297776b7381be50e0f9e0b5edeffc93f84c0",
+    "requirements.json": "bdfb9cf5be303c3bba27b027996a5197ebf26bee7730747447ab7d0a78d88c12"
+  }
+}

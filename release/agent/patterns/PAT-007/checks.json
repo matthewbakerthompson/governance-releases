@@ -1,0 +1,198 @@
+[
+  {
+    "id": "PAT-007.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "SEC-01",
+      "SEC-15",
+      "SEC-16",
+      "SEC-17",
+      "APP-08"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Required capture fields (minimum): Application IdP registration identifier(s); List of roles/scopes and mapping to IdP groups or claims; MFA policy version and exception list; Audit schema version and destination (log platform / SIEM index)",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-007.C02",
+    "title": "Identity lifecycle is documented",
+    "standards": [
+      "SEC-15"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Lifecycle: Authoritative identity source + joiner/mover/leaver process + deprovisioning SLA documented for in-scope identities.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-007.C03",
+    "title": "The application is registered in the enterprise IdP as code, with its protocol",
+    "standards": [
+      "SEC-01"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Presence: IdP app registration + documented auth protocol for each public entrypoint; use SAML only where legacy constraints require it, with a documented exception",
+    "rules": [
+      "claim_schema",
+      "tf_policy",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-007.C04",
+    "title": "Roles come from enterprise groups, and only assigned groups can sign in",
+    "standards": [
+      "SEC-02",
+      "SEC-15"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Map enterprise groups or claims to application roles; avoid duplicating HR identity in app-local tables except where unavoidable and documented",
+    "rules": [
+      "tf_role_mapping",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-007.C05",
+    "title": "Privileged roles need MFA through conditional access",
+    "standards": [
+      "SEC-13"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Privileged: Any admin or break-glass role requires SEC-13 evidence (MFA method, IdP conditional access policy link).",
+    "rules": [
+      "claim_schema",
+      "tf_mfa_coverage"
+    ]
+  },
+  {
+    "id": "PAT-007.C06",
+    "title": "Privileged access goes through PAM and a break-glass process",
+    "standards": [
+      "SEC-17"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "PAM: Privileged production, identity platform, security tooling, and regulated data administration require PAM or approved equivalent evidence.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-007.C07",
+    "title": "Privileged entitlements have an owner and a certification cadence",
+    "standards": [
+      "SEC-16"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Certification: Critical, regulated, and privileged entitlements require owner, cadence, and most recent certification evidence.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-007.C08",
+    "title": "The latest certification evidence resolves",
+    "standards": [
+      "SEC-16"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Certification: Critical, regulated, and privileged entitlements require owner, cadence, and most recent certification evidence.",
+    "rules": [
+      "links_resolve"
+    ]
+  },
+  {
+    "id": "PAT-007.C09",
+    "title": "The threat model covers authentication and authorization abuse",
+    "standards": [
+      "SEC-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Run or update threat modeling (SEC-05) focusing on token theft, session fixation, privilege escalation, and log injection.",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-007.C10",
+    "title": "Confidential and Restricted data have a fail-closed policy engine and a leakage review",
+    "standards": [
+      "SEC-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.data_classification in ['Confidential', 'Restricted']",
+    "source_rule": "Conditional: If data_classification is Confidential/Restricted, require policy engine on data access APIs and DLP considerations (SEC-06) evidenced in design.",
+    "rules": [
+      "claim_schema",
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-007.C11",
+    "title": "Denied requests are logged with decision=deny and a stable reason code",
+    "standards": [
+      "APP-08"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Logging: Spot-check that denied requests emit decision=deny with stable reason codes; Sample redacted audit event JSON matching the schema",
+    "rules": [
+      "claim_schema"
+    ]
+  }
+]

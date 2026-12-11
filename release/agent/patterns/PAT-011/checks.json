@@ -1,0 +1,223 @@
+[
+  {
+    "id": "PAT-011.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "VEND-01",
+      "VEND-02",
+      "VEND-07",
+      "VEND-08",
+      "INT-01"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Presence: vendor + service + owners populated; Vendor relationship id, service name, and criticality tier; Agreement references (MSA, DPA, security schedule) and SLA summary",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-011.C02",
+    "title": "High-criticality services have an exit plan",
+    "standards": [
+      "VEND-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "vendor.criticality_tier in ['high', 'critical']",
+    "source_rule": "Conditional: if criticality is high, require exit plan artifact and dated drill; Maintain an exit plan for critical dependencies: alternate suppliers, export formats, runbooks",
+    "rules": [
+      "claim_schema",
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-011.C03",
+    "title": "The exit drill is dated before go-live",
+    "standards": [
+      "VEND-05"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": "vendor.criticality_tier in ['high', 'critical']",
+    "source_rule": "Conditional: if criticality is high, require exit plan artifact and dated drill.",
+    "rules": [
+      "claim_schema",
+      "attested"
+    ]
+  },
+  {
+    "id": "PAT-011.C04",
+    "title": "Regulated data has a DPA, security schedule and IdP integration",
+    "standards": [
+      "VEND-02",
+      "VEND-09",
+      "INT-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.data_classification in ['Confidential', 'Restricted']",
+    "source_rule": "Conditional: if regulated/sensitive data, require DPA, encryption statements, and IdP integration evidence.",
+    "rules": [
+      "claim_schema",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-011.C05",
+    "title": "Interface records point at real internal systems",
+    "standards": [
+      "INT-01"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Cross-entity: interface records reference valid internal systems or integration accounts.",
+    "rules": [
+      "catalog_ref"
+    ]
+  },
+  {
+    "id": "PAT-011.C06",
+    "title": "People sign in through enterprise federation, with MFA",
+    "standards": [
+      "INT-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Federation via enterprise IdP; enforce MFA and conditional access commensurate with classification.",
+    "rules": [
+      "tf_policy",
+      "tf_mfa_coverage",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-011.C07",
+    "title": "Integration secrets stay in the vault",
+    "standards": [
+      "INT-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Secrets management: API keys and OAuth client secrets only in approved vaults",
+    "rules": [
+      "no_secrets",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-011.C08",
+    "title": "Runbooks cover outage, rotation, certificate expiry and emergency access",
+    "standards": [
+      "VEND-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Runbooks: vendor outage, credential rotation, federation certificate expiry, and emergency access break-glass.",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-011.C09",
+    "title": "The monitoring dashboard resolves",
+    "standards": [
+      "VEND-03"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Monitoring hooks for production SaaS dependencies at tier-appropriate depth (VEND-03).",
+    "rules": [
+      "links_resolve"
+    ]
+  },
+  {
+    "id": "PAT-011.C10",
+    "title": "Data export and deletion have been tested before go-live",
+    "standards": [
+      "VEND-09"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Schedule periodic tests of data export and account deletion workflows (VEND-09).",
+    "rules": [
+      "claim_schema",
+      "attested"
+    ]
+  },
+  {
+    "id": "PAT-011.C11",
+    "title": "Metadata agrees with the code",
+    "standards": [
+      "VEND-01",
+      "VEND-06",
+      "VEND-07"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Create or update vendor relationship records (VEND-07), external service identifiers (VEND-01, VEND-06), and link to the consuming product or capability.",
+    "rules": [
+      "registry_ref",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-011.C12",
+    "title": "The DPA is attested as executed before production data lands",
+    "standards": [
+      "VEND-02",
+      "VEND-09"
+    ],
+    "level": "attestation",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": "context.data_classification in ['Confidential', 'Restricted']",
+    "source_rule": "Conditional: if regulated/sensitive data, require DPA, encryption statements, and IdP integration evidence; Executed contract artifacts (or secure links with access control).",
+    "rules": [
+      "attested"
+    ]
+  }
+]

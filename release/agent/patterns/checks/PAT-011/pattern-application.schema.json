@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-011/pattern-application.schema.json",
+  "title": "PAT-011 pattern_application claim",
+  "description": "Section 8 of PAT-011 as a schema. Each $defs entry is one check: complete (C01), exit_plan (C02), exit_drill (C03), regulated (C04), export_test (C10).",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": [
+            "pattern_id",
+            "implementation_name",
+            "change_reference",
+            "implementation_owner_org_id",
+            "vendor",
+            "agreements",
+            "data_and_compliance",
+            "identity_and_access",
+            "interfaces",
+            "monitoring",
+            "exit_and_continuity"
+          ],
+          "properties": {
+            "pattern_id": { "const": "PAT-011" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "vendor": {
+              "type": "object",
+              "required": ["vendor_relationship_id", "external_service_ids", "criticality_tier", "procurement_coordinator"],
+              "properties": {
+                "vendor_relationship_id": { "$ref": "#/$defs/filled" },
+                "external_service_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } },
+                "criticality_tier": { "enum": ["low", "medium", "high", "critical"] },
+                "procurement_coordinator": { "$ref": "#/$defs/filled" }
+              }
+            },
+            "agreements": {
+              "type": "object",
+              "required": ["msa_reference", "security_schedule_reference", "sla_summary_reference"],
+              "properties": {
+                "msa_reference": { "$ref": "#/$defs/filled" },
+                "security_schedule_reference": { "$ref": "#/$defs/filled" },
+                "sla_summary_reference": { "$ref": "#/$defs/filled" }
+              }
+            },
+            "data_and_compliance": {
+              "type": "object",
+              "required": ["data_classes", "regions", "subprocessors_acknowledged"],
+              "properties": {
+                "data_classes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } },
+                "regions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } },
+                "subprocessors_acknowledged": { "type": "boolean" }
+              }
+            },
+            "identity_and_access": {
+              "type": "object",
+              "required": ["federation_method", "scim_enabled", "conditional_access_profile"],
+              "properties": {
+                "federation_method": { "enum": ["SAML", "OIDC", "other approved"] },
+                "scim_enabled": { "type": "boolean" },
+                "conditional_access_profile": { "$ref": "#/$defs/filled" }
+              }
+            },
+            "interfaces": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["interface_id", "from_system", "to_system", "auth_method"],
+                "properties": {
+                  "interface_id": { "$ref": "#/$defs/filled" },
+                  "from_system": { "$ref": "#/$defs/filled" },
+                  "to_system": { "$ref": "#/$defs/filled" },
+                  "auth_method": { "$ref": "#/$defs/filled" }
+                }
+              }
+            },
+            "monitoring": {
+              "type": "object",
+              "required": ["health_or_usage_dashboard_link", "vendor_change_notification_process"],
+              "properties": {
+                "health_or_usage_dashboard_link": { "$ref": "#/$defs/filled" },
+                "vendor_change_notification_process": { "$ref": "#/$defs/filled" }
+              }
+            },
+            "exit_and_continuity": {
+              "type": "object",
+              "properties": {
+                "last_exit_drill_date": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+                "last_data_export_test_date": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exit_plan": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["exit_and_continuity"],
+          "properties": {
+            "exit_and_continuity": {
+              "required": ["exit_plan_link"],
+              "properties": { "exit_plan_link": { "$ref": "#/$defs/filled" } }
+            }
+          }
+        }
+      }
+    },
+    "exit_drill": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["exit_and_continuity"],
+          "properties": {
+            "exit_and_continuity": {
+              "required": ["last_exit_drill_date"],
+              "properties": { "last_exit_drill_date": { "$ref": "#/$defs/date" } }
+            }
+          }
+        }
+      }
+    },
+    "regulated": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["agreements"],
+          "properties": {
+            "agreements": {
+              "required": ["dpa_reference", "security_schedule_reference", "data_return_deletion_clause_reference"],
+              "properties": {
+                "dpa_reference": { "$ref": "#/$defs/filled" },
+                "security_schedule_reference": { "$ref": "#/$defs/filled" },
+                "data_return_deletion_clause_reference": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "export_test": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["exit_and_continuity"],
+          "properties": {
+            "exit_and_continuity": {
+              "required": ["last_data_export_test_date"],
+              "properties": { "last_data_export_test_date": { "$ref": "#/$defs/date" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

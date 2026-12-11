@@ -1,0 +1,92 @@
+[
+  {
+    "id": "OPS-09",
+    "title": "Dependency and supplier monitoring should be defined for critical services",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Monitoring expectations should be defined for key internal and external dependencies of critical services."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Monitoring should include alerting for degraded or unavailable supplier services; coverage should be documented."
+      }
+    ]
+  },
+  {
+    "id": "OPS-13",
+    "title": "Recovery capabilities must be tested on a defined cadence for critical systems",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Critical systems must test failover and restore against their declared recovery objectives on the cadence their service tier defines, and record the results."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "A test that misses its recovery objective must produce a tracked remediation with an owner and a target date."
+      }
+    ]
+  },
+  {
+    "id": "OPS-14",
+    "title": "Important business services must have mapped dependencies and impact tolerances",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Each important business service must be identified, with the systems, interfaces, data and suppliers it depends on mapped."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Each must state the maximum disruption it can tolerate, and severe but plausible scenario tests must show whether it can stay within that tolerance."
+      }
+    ]
+  }
+]

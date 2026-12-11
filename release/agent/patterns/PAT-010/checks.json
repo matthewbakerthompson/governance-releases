@@ -1,0 +1,168 @@
+[
+  {
+    "id": "PAT-010.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "SEC-03",
+      "SEC-10",
+      "PLAT-10"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Required capture fields (minimum): Vault namespace/path per application and environment; Rotation frequency and last successful rotation timestamp per critical secret; List of identities authorized to read each path (role → policy mapping); SIEM integration status for vault and KMS audit streams",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-010.C02",
+    "title": "One vault per application and environment, with production apart",
+    "standards": [
+      "SEC-10",
+      "PLAT-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Create namespaces/paths per application and environment; separate prod from non-prod.",
+    "rules": [
+      "tf_env_files",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-010.C03",
+    "title": "Access is default-deny and least privilege",
+    "standards": [
+      "SEC-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Map roles to least-privilege policies (read vs. renew vs. issue); Deny default; require explicit paths and optional CIDR / identity constraints.",
+    "rules": [
+      "tf_policy",
+      "tf_policy",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-010.C04",
+    "title": "No secret values in code or in the IaC",
+    "standards": [
+      "SEC-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Secret scanning passes on repositories tied to the system; Remove secrets from code and build artifacts; load at runtime from vault SDK or sidecar.",
+    "rules": [
+      "no_secrets",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-010.C05",
+    "title": "Every critical secret has a rotation schedule with a grace period and a failure alert",
+    "standards": [
+      "SEC-10",
+      "SEC-12"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Documented key and secret rotation policies for critical systems (SEC-10, PLAT-10); Automate with rotation controller; define grace periods and failure alerts (SEC-10, SEC-12)",
+    "rules": [
+      "claim_schema",
+      "claim_schema",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-010.C06",
+    "title": "Vault audit events stream to the SIEM",
+    "standards": [
+      "SEC-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Stream vault and KMS audit logs to SIEM; retain per policy.",
+    "rules": [
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-010.C07",
+    "title": "Keys have a rotation policy",
+    "standards": [
+      "SEC-12",
+      "PLAT-04",
+      "PLAT-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Configure KMS keys: rotation policy, IAM/K8s access, and BYOK only where mandated (PLAT-04, PLAT-10).",
+    "rules": [
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-010.C08",
+    "title": "The rotation runbook covers grace periods, failure alerts and break-glass",
+    "standards": [
+      "SEC-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Automate with rotation controller; define grace periods and failure alerts (SEC-10, SEC-12); Human operations: document break-glass, on-call rotation for crypto incidents, and vendor support contacts for HSM/KMS.",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-010.C09",
+    "title": "Rotation has been drilled and the audit query demonstrated",
+    "standards": [
+      "SEC-03",
+      "SEC-10"
+    ],
+    "level": "attestation",
+    "checkpoints": [
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Sample audit query demonstrates read and rotation events for a chosen path; Link to rotation runbook and last drill record.",
+    "rules": [
+      "attested",
+      "attested"
+    ]
+  }
+]

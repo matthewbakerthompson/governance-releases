@@ -1,0 +1,221 @@
+[
+  {
+    "id": "PAT-004.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "PLAT-01",
+      "PLAT-02",
+      "APP-06"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Required capture fields (minimum): systems.platform_service_dependencies (service name and type); systems.hosting and systems.provider; IaC module reference (repository link); Secret store reference (vault path)",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-004.C02",
+    "title": "The consuming system exists in the catalog",
+    "standards": [
+      "PLAT-02",
+      "APP-06"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Platform dependency declared in system record",
+    "rules": [
+      "catalog_ref"
+    ]
+  },
+  {
+    "id": "PAT-004.C03",
+    "title": "One pinned baseline module is used across environments",
+    "standards": [
+      "PLAT-03",
+      "PLAT-11",
+      "APP-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "IaC module exists and is used across environments",
+    "rules": [
+      "tf_module",
+      "tf_env_files"
+    ]
+  },
+  {
+    "id": "PAT-004.C04",
+    "title": "Encryption at rest is enabled in every environment",
+    "standards": [
+      "PLAT-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Encryption at rest is enabled (automated check where possible)",
+    "rules": [
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-004.C05",
+    "title": "Regulated data stores use a customer-managed key",
+    "standards": [
+      "PLAT-04",
+      "PLAT-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "data.data_classification in ['Confidential', 'Restricted']",
+    "source_rule": "For regulated data stores: use a customer-managed KMS key with defined rotation",
+    "rules": [
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-004.C06",
+    "title": "No credentials in source; the service's credentials go to the secret store",
+    "standards": [
+      "SEC-03",
+      "SEC-10",
+      "APP-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "No credentials in source code (secret scanning)",
+    "rules": [
+      "no_secrets",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-004.C07",
+    "title": "Production backups are configured",
+    "standards": [
+      "PLAT-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Backup policy exists for production services",
+    "rules": [
+      "tf_backup"
+    ]
+  },
+  {
+    "id": "PAT-004.C08",
+    "title": "Production has its own network, key and credentials",
+    "standards": [
+      "PLAT-07",
+      "PLAT-10",
+      "SEC-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Environment separation verified (separate credentials, network segments)",
+    "rules": [
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-004.C09",
+    "title": "The IaC, the claim and the catalog list the same platform services",
+    "standards": [
+      "PLAT-02",
+      "APP-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Add the service to systems.platform_service_dependencies in the system record",
+    "rules": [
+      "tf_dependencies"
+    ]
+  },
+  {
+    "id": "PAT-004.C10",
+    "title": "Metadata agrees with the code",
+    "standards": [
+      "PLAT-01",
+      "PLAT-02"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "systems.hosting and systems.provider",
+    "rules": [
+      "consistency",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-004.C11",
+    "title": "Recovery procedure and restore test are documented",
+    "standards": [
+      "PLAT-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Test restore in a non-production environment before go-live; Document the recovery procedure",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-004.C12",
+    "title": "Backup policy and restore test evidence links resolve",
+    "standards": [
+      "PLAT-05"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Backup policy and last restore test",
+    "rules": [
+      "links_resolve"
+    ]
+  }
+]

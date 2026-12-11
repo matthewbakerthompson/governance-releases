@@ -1,0 +1,273 @@
+[
+  {
+    "id": "PAT-001.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "INT-01",
+      "INT-02"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Presence: required interface fields are populated",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-001.C02",
+    "title": "Consumer and producer systems exist in the catalog",
+    "standards": [
+      "INT-01",
+      "APP-06"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Cross-entity: from_system and to_system exist in systems.csv",
+    "rules": [
+      "catalog_ref"
+    ]
+  },
+  {
+    "id": "PAT-001.C03",
+    "title": "Sensitive interfaces declare authentication and encryption in transit",
+    "standards": [
+      "INT-03",
+      "INT-04",
+      "SEC-01"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "If data_classification indicates regulated/sensitive, require auth_method + encryption-in-transit evidence",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-001.C04",
+    "title": "Contract is versioned, TLS-only and secured",
+    "standards": [
+      "INT-04",
+      "INT-07",
+      "INT-08",
+      "SEC-01"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Use a versioned contract (OpenAPI, JSON schema, etc.) stored in a repo and referenced from the interface record.",
+    "rules": [
+      "openapi"
+    ]
+  },
+  {
+    "id": "PAT-001.C05",
+    "title": "Retries have an idempotency strategy and a timeout",
+    "standards": [
+      "INT-05",
+      "INT-11"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "If retries are used, require idempotency strategy evidence (header/key approach or equivalent)",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-001.C06",
+    "title": "Dashboard, alert policy and runbook links resolve",
+    "standards": [
+      "INT-06"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "If integration is critical, require observability evidence links",
+    "rules": [
+      "links_resolve"
+    ]
+  },
+  {
+    "id": "PAT-001.C07",
+    "title": "Code implements exactly the operations in the contract",
+    "standards": [
+      "INT-07",
+      "INT-08"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Use a versioned contract (OpenAPI, JSON schema, etc.) stored in a repo and referenced from the interface record.",
+    "rules": [
+      "routes_match_contract"
+    ]
+  },
+  {
+    "id": "PAT-001.C08",
+    "title": "Every secured operation rejects calls without a token",
+    "standards": [
+      "SEC-01",
+      "INT-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Ensure auth method is implemented as described in interfaces.auth_method",
+    "rules": [
+      "routes_require_dependency",
+      "conformance"
+    ]
+  },
+  {
+    "id": "PAT-001.C09",
+    "title": "Correlation ID is propagated and logged with the interface ID",
+    "standards": [
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Ensure logs include: interface identifier, correlation id, failure reason class",
+    "rules": [
+      "middleware_registered",
+      "conformance"
+    ]
+  },
+  {
+    "id": "PAT-001.C10",
+    "title": "Outbound calls set a timeout and retries are bounded",
+    "standards": [
+      "INT-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Define timeouts, bounded retries, and error handling behavior for expected failure modes",
+    "rules": [
+      "http_clients_have_timeout",
+      "config_bounds"
+    ]
+  },
+  {
+    "id": "PAT-001.C11",
+    "title": "POST operations require and honour an Idempotency-Key",
+    "standards": [
+      "INT-11"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Where retries are possible, define an idempotency strategy (e.g., idempotency keys for POST-like operations)",
+    "rules": [
+      "openapi",
+      "conformance"
+    ]
+  },
+  {
+    "id": "PAT-001.C12",
+    "title": "No credentials in source",
+    "standards": [
+      "SEC-01"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Secrets management: no secrets in code; use approved secret store",
+    "rules": [
+      "no_secrets"
+    ]
+  },
+  {
+    "id": "PAT-001.C13",
+    "title": "Metadata agrees with the code",
+    "standards": [
+      "INT-01",
+      "INT-07"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Add contract reference in the interface description (or a dedicated contract field if present)",
+    "rules": [
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-001.C14",
+    "title": "Error-rate and latency alerts are defined as code",
+    "standards": [
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Monitoring & alerting: dashboards for latency/error rate; alerts for sustained failures",
+    "rules": [
+      "alerts_defined"
+    ]
+  },
+  {
+    "id": "PAT-001.C15",
+    "title": "Runbook covers escalation and failure modes",
+    "standards": [
+      "INT-05",
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Runbooks: escalation path + common failure modes",
+    "rules": [
+      "markdown_sections"
+    ]
+  }
+]

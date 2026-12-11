@@ -1,0 +1,120 @@
+[
+  {
+    "id": "AI-03",
+    "title": "Data used by AI must have documented provenance, rights, and classification",
+    "derived_principles": [
+      {
+        "id": "AIP-02",
+        "title": "Ground AI in governed enterprise data"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "All data used by an AI system (for training, fine-tuning, retrieval, prompts or evaluation) must have identified authoritative sources (DATA-03), a propagated classification (DATA-02) and a documented rights or permitted-use basis."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Regulated or sensitive data must not enter training sets, prompts or retrieval corpora without controls appropriate to its classification."
+      }
+    ]
+  },
+  {
+    "id": "AI-06",
+    "title": "Generative outputs must be grounded and hallucination risk controlled",
+    "derived_principles": [
+      {
+        "id": "AIP-02",
+        "title": "Ground AI in governed enterprise data"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Generative outputs in T2 and higher use cases must be grounded in authoritative sources, with citation and groundedness scoring."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Where accuracy is material, confidence thresholds and human review must apply before output is relied on."
+      }
+    ]
+  },
+  {
+    "id": "AI-08",
+    "title": "Regulated and sensitive data must be protected across the AI lifecycle",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Personal, regulated and card data must be minimized, masked or tokenized before use in prompts, training or retrieval."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Leakage prevention must apply to prompt and response paths, and non-production AI work must use masked or synthetic data."
+      }
+    ]
+  },
+  {
+    "id": "DATA-13",
+    "title": "Deletion of personal data must reach every copy, including derived stores",
+    "derived_principles": [
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "A deletion request or retention trigger for personal data must be carried out across every store that holds a copy, including replicas, analytical copies, search and vector indexes, caches and logs, within the defined period."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Systems that hold personal data must record where copies of it are made, so deletion can be completed and evidenced."
+      }
+    ]
+  }
+]

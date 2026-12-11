@@ -1,0 +1,261 @@
+[
+  {
+    "id": "OPS-01",
+    "title": "Critical systems must have service tiering and operational ownership",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Service tier must be recorded in the systems catalog for critical systems; tier drives operational expectations."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Operational ownership must be documented and discoverable; ownership must be updated when responsibilities change."
+      }
+    ]
+  },
+  {
+    "id": "OPS-02",
+    "title": "Critical systems must have monitoring alerting and log retention",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Monitoring and alerting must be configured for critical systems; log retention must support audit and incident response."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Alert thresholds and log retention periods must be documented and reviewed on a defined cadence."
+      }
+    ]
+  },
+  {
+    "id": "OPS-03",
+    "title": "Critical systems must have incident response readiness",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Runbooks and incident response procedures must be documented and discoverable; escalation paths must be defined."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Incident response procedures must be tested or reviewed on a defined cadence; test outcomes must be recorded."
+      }
+    ]
+  },
+  {
+    "id": "OPS-04",
+    "title": "Critical systems must meet recovery expectations",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Recovery objectives (RTO/RPO) must be documented for critical systems; procedures must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Recovery procedures must be tested on a defined cadence; test results must evidence meeting objectives."
+      }
+    ]
+  },
+  {
+    "id": "OPS-07",
+    "title": "Critical systems should define SLOs and escalation expectations",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "SLOs and availability expectations should be documented for critical systems; escalation paths should be defined."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Escalation procedures should be tested for high-impact failure scenarios; test outcomes should be recorded."
+      }
+    ]
+  },
+  {
+    "id": "OPS-10",
+    "title": "Post-incident reviews should be performed for high-impact incidents",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Post-incident reviews should be performed for high-impact incidents within a defined timeframe."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Review findings should be documented with assigned owners; remediation should be tracked to closure."
+      }
+    ]
+  },
+  {
+    "id": "OPS-11",
+    "title": "Release and operational change procedures should support safe rollback",
+    "derived_principles": [
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Release and change procedures should include rollback capability for critical systems; procedures should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Rollback procedures should be tested for high-risk releases; test outcomes should be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "OPS-12",
+    "title": "Operational documentation should be discoverable for critical services",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Operational documentation (runbooks, escalation, dependencies) should be documented and discoverable for critical services."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Documentation should be reviewed for accuracy when significant operational changes occur; review should be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "OPS-13",
+    "title": "Recovery capabilities must be tested on a defined cadence for critical systems",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Critical systems must test failover and restore against their declared recovery objectives on the cadence their service tier defines, and record the results."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "A test that misses its recovery objective must produce a tracked remediation with an owner and a target date."
+      }
+    ]
+  }
+]

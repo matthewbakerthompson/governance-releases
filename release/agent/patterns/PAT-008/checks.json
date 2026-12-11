@@ -1,0 +1,232 @@
+[
+  {
+    "id": "PAT-008.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "OPS-01",
+      "OPS-07",
+      "OPS-03"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Required capture fields (minimum): service_tier, service_owner, oncall_rotation_id; SLO definitions: SLI query, target, window; Dashboard URL(s), alert policy IDs, synthetic check IDs (if any); Runbook URLs linked from alerts; Last backup/restore or failover drill date and outcome",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-008.C02",
+    "title": "The service's tier and owner are the catalog's",
+    "standards": [
+      "OPS-01"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Service tier and owning team in the system catalog.",
+    "rules": [
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-008.C03",
+    "title": "Health and readiness are declared",
+    "standards": [
+      "OPS-02"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Health/readiness endpoints for orchestrated workloads.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-008.C04",
+    "title": "SLOs and an error budget policy are defined",
+    "standards": [
+      "OPS-07"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Assign tier (e.g., 1–3), name technical and business owners, and document SLOs with SLIs and measurement windows (OPS-07); Set error budget policy: what happens when budget is exhausted (feature freeze, reliability sprint).",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-008.C05",
+    "title": "SLO burn alerts page a named rotation, with runbook links",
+    "standards": [
+      "OPS-02",
+      "OPS-03",
+      "OPS-07"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Tier 1/2: Must have traces on primary request path, SLO monitors, and paging alerts wired to a live rotation.; Route pages to a named rotation; include backup escalation (OPS-02, OPS-03, OPS-07).; Add runbook links directly on alerts; require multi-window burn alerts for SLOs to reduce flapping.",
+    "rules": [
+      "claim_schema",
+      "alert_policy"
+    ]
+  },
+  {
+    "id": "PAT-008.C06",
+    "title": "Logs and traces carry shared correlation",
+    "standards": [
+      "OPS-02"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Structured JSON logs with stable field names; inject trace context (OPS-02).; Centralized log shipping with retention class aligned to data handled.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-008.C07",
+    "title": "Incident response is prepared",
+    "standards": [
+      "OPS-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Incident command channel and severity rubric documented.; Lightweight severity matrix, comms templates, and roles (incident commander, scribe, customer liaison) (OPS-03).",
+    "rules": [
+      "claim_schema",
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-008.C08",
+    "title": "Recovery objectives and the drill schedule are stated",
+    "standards": [
+      "OPS-04"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Document RTO/RPO; run restore test or failover drill on a schedule (OPS-04).",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-008.C09",
+    "title": "A successful restore is attested where RPO is under a day",
+    "standards": [
+      "OPS-04"
+    ],
+    "level": "attestation",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": "resilience.rpo_hours < 24",
+    "source_rule": "DR: If RPO < 24h, require evidence of successful restore within policy.",
+    "rules": [
+      "attested"
+    ]
+  },
+  {
+    "id": "PAT-008.C10",
+    "title": "Rollback and kill switches are documented",
+    "standards": [
+      "OPS-11"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Document rollback and feature-flag kill switches (OPS-11).",
+    "rules": [
+      "claim_schema",
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-008.C11",
+    "title": "The operational documents are current",
+    "standards": [
+      "OPS-12"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Dependency map, rate limits, known sharp edges, and “first 15 minutes” triage checklist (OPS-12).",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-008.C12",
+    "title": "The dashboard and the alerts' runbooks resolve",
+    "standards": [
+      "OPS-02",
+      "OPS-12"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Dashboard URL(s), alert policy IDs, synthetic check IDs (if any).; Runbook URLs linked from alerts.",
+    "rules": [
+      "links_resolve"
+    ]
+  },
+  {
+    "id": "PAT-008.C13",
+    "title": "Logs and incidents pass their audits",
+    "standards": [
+      "OPS-02",
+      "OPS-03"
+    ],
+    "level": "attestation",
+    "checkpoints": [
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Logs: Spot-check presence of correlation_id or trace IDs on sampled requests.; Incidents: Random audit of last three incidents for timeline quality and linked dashboards.",
+    "rules": [
+      "attested",
+      "attested"
+    ]
+  }
+]

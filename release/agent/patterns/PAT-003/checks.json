@@ -1,0 +1,290 @@
+[
+  {
+    "id": "PAT-003.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "INT-01",
+      "INT-02",
+      "DATA-04"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Presence: required interface fields are populated and ownership is present",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C02",
+    "title": "Producer, consumer and the transfer platform exist in the catalog",
+    "standards": [
+      "INT-01",
+      "APP-06"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Cross-entity: producer/consumer exist as systems; platform dependency is declared",
+    "rules": [
+      "catalog_ref"
+    ]
+  },
+  {
+    "id": "PAT-003.C03",
+    "title": "Sensitive feeds are encrypted in transit and at rest",
+    "standards": [
+      "INT-03",
+      "INT-04",
+      "PLAT-04",
+      "SEC-01"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "If classification indicates regulated/sensitive, require encryption-in-transit + encryption-at-rest evidence; Ensure encryption at rest for sensitive/regulated data (landing + archive).",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C04",
+    "title": "The file contract defines schema, naming, delivery and checksums, and is versioned",
+    "standards": [
+      "INT-07",
+      "INT-08"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Versioned contract reference is discoverable; Define schema (columns/fields/types), encoding, compression, delimiters (if any).; Define naming convention including a stable file identifier (e.g., date + sequence + producer id).; Define delivery semantics: full vs delta, watermarking, late-arriving data handling.; Define a checksum/manifest mechanism (e.g., sidecar .sha256 / manifest JSON).",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C05",
+    "title": "The producer can only write and the consumer only read",
+    "standards": [
+      "SEC-01",
+      "INT-03"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Enforce least-privilege access (producer can write only; consumer can read only; restrict by path/prefix/topic equivalent).",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C06",
+    "title": "Credentials and keys are managed, and none are in code",
+    "standards": [
+      "SEC-03",
+      "PLAT-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Manage credentials/keys via approved secret management and platform KMS.; Secrets management: no credentials in code; use approved secret store; scope secrets to least privilege",
+    "rules": [
+      "claim_schema",
+      "no_secrets"
+    ]
+  },
+  {
+    "id": "PAT-003.C07",
+    "title": "Files are validated before processing, and bad files quarantined",
+    "standards": [
+      "INT-05"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Checksum/manifest validation before processing; Quarantine mechanism for invalid files; Implement bounded retries for download/processing.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C08",
+    "title": "Processing is idempotent on a stable file identifier",
+    "standards": [
+      "INT-11"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Require an idempotency/dedupe approach when retries/reprocessing are possible; Use a stable file_id and record processing state (received/validated/processed).",
+    "rules": [
+      "claim_schema",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-003.C09",
+    "title": "Critical feeds alert on missed, late and failed deliveries and quarantine spikes",
+    "standards": [
+      "OPS-02",
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "If feed is critical, require monitoring/alerting and log retention evidence; Create alerts for critical integrations (missing delivery, late delivery, high failure rates, quarantine spikes).",
+    "rules": [
+      "claim_schema",
+      "alerts_defined"
+    ]
+  },
+  {
+    "id": "PAT-003.C10",
+    "title": "Regulated feeds name their retention and disposal policy",
+    "standards": [
+      "DATA-08"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "data_assets.governance_policy_ids (retention/disposal policy reference for regulated datasets)",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C11",
+    "title": "The contract states the feed's classification",
+    "standards": [
+      "INT-09"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Data classification: minimize payload; avoid regulated fields unless justified; document classification",
+    "rules": [
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-003.C12",
+    "title": "Critical feeds have a runbook for replay, quarantine and recovery",
+    "standards": [
+      "INT-05",
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Runbooks: replay/backfill process; quarantine triage; consumer recovery steps",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-003.C13",
+    "title": "Critical feeds have a review cadence and a retirement procedure",
+    "standards": [
+      "INT-12"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Define review cadence for critical batch integrations.; Retire unused feeds intentionally; update interface lifecycle status and archive handling.",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-003.C14",
+    "title": "Metadata agrees with the contract and the catalog",
+    "standards": [
+      "INT-01",
+      "INT-07"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Reference the file contract location/version in the interface description (or dedicated contract field if present)",
+    "rules": [
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-003.C15",
+    "title": "Dashboard, alert policy and runbook links resolve",
+    "standards": [
+      "INT-06",
+      "OPS-02"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Dashboard/alert policy link(s); Runbook link(s) for critical feeds",
+    "rules": [
+      "links_resolve"
+    ]
+  },
+  {
+    "id": "PAT-003.C16",
+    "title": "Critical feeds name their lineage",
+    "standards": [
+      "DATA-10"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "data_assets.lineage_reference (for critical datasets/feeds)",
+    "rules": [
+      "claim_schema"
+    ]
+  }
+]

@@ -1,0 +1,358 @@
+[
+  {
+    "id": "VEND-01",
+    "title": "External services must be identified and owned",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "External service dependencies must be recorded in the vendor catalog with owner assigned; records must be complete."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Ownership must be discoverable and updated when vendor relationship or responsibility changes."
+      }
+    ]
+  },
+  {
+    "id": "VEND-02",
+    "title": "Supplier agreements must include security requirements",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Supplier agreements must include information security requirements commensurate with risk; requirements must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Security requirements must be reviewed when agreements are renewed or materially changed; review must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "VEND-03",
+    "title": "Supplier services must be monitored and change-managed",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Supplier services must be monitored per criticality; monitoring scope and cadence must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Vendor-initiated changes must be assessed for impact before acceptance; assessment and approval must be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-04",
+    "title": "ICT supply chain risk should be managed for critical vendors",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "ICT supply chain risk assessment should be performed for critical vendors; findings should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Risk assessments should be reviewed when vendor relationships or criticality change; review should be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "VEND-05",
+    "title": "Exit plans must exist for critical external dependencies",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Exit or offboarding plans must be documented for critical external dependencies; plans must be actionable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Exit plans must be tested or reviewed on a defined cadence; test or review outcomes must be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-07",
+    "title": "Supplier relationships should be inventoried and risk-tiered",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Supplier relationships should be inventoried and risk-tiered; tier should drive oversight requirements and be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Risk tiering should be reviewed on a defined cadence and updated when vendor criticality evolves; changes should be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-08",
+    "title": "Supplier service levels and support expectations should be defined for critical dependencies",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Service levels, support expectations, and escalation paths should be defined for critical vendor dependencies; terms should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Service level performance should be monitored and reported to relationship owners; breaches should be escalated with remediation."
+      }
+    ]
+  },
+  {
+    "id": "VEND-09",
+    "title": "Vendor data return and deletion expectations must be defined for regulated data",
+    "derived_principles": [
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data return and deletion expectations must be documented for vendors storing or processing regulated data; expectations must be verifiable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Data handling expectations must be verified during contract exit or renewal; verification must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "VEND-10",
+    "title": "Vendor continuity expectations should exist for critical services",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Continuity expectations (BCP/DR posture) should be documented for critical vendor services; expectations should be in agreements."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Continuity should be validated periodically through vendor attestation or testing; validation should be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "VEND-11",
+    "title": "Subprocessors and downstream dependencies should be disclosed for critical vendors",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Key subprocessors and downstream dependencies should be disclosed for critical vendors; disclosure should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Subprocessor changes should be communicated and assessed for impact; assessment and approval should be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-12",
+    "title": "Vendor change notification expectations should exist for critical dependencies",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Change notification expectations (material changes, outages, security events) should be defined for critical vendor services."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Notification expectations should be documented in the vendor agreement and communicated to relationship owners."
+      }
+    ]
+  },
+  {
+    "id": "SEC-05",
+    "title": "Threat modeling or risk assessment must be performed for high-impact changes",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Risk assessment (and threat model where appropriate) must be performed for high-impact changes; output must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Assessment findings must be linked to remediation actions; remediation must be tracked to closure before release."
+      }
+    ]
+  }
+]

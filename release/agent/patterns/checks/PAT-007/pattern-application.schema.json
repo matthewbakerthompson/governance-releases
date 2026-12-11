@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-007/pattern-application.schema.json",
+  "title": "PAT-007 pattern_application claim",
+  "description": "Section 8 of PAT-007 as a schema, plus the section 7 capture fields section 8 lacks (role-to-group mappings, MFA policy reference and exceptions). Each $defs entry is one check: complete (C01), lifecycle (C02), protocol (C03), privileged_mfa (C05), privileged_access (C06), certification (C07), policy_engine (C10). audit_events (C11) validates docs/audit-events.sample.json.",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "has_privileged_role": {
+      "properties": {
+        "authorization": {
+          "properties": {
+            "role_mappings": {
+              "contains": { "properties": { "privileged": { "const": true } }, "required": ["privileged"] }
+            }
+          },
+          "required": ["role_mappings"]
+        }
+      },
+      "required": ["authorization"]
+    },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": [
+            "pattern_id",
+            "implementation_name",
+            "change_reference",
+            "implementation_owner_org_id",
+            "identity",
+            "authentication",
+            "authorization",
+            "privileged_access",
+            "access_certification",
+            "audit_logging"
+          ],
+          "properties": {
+            "pattern_id": { "const": "PAT-007" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "identity": {
+              "type": "object",
+              "required": ["idp_application_id", "protocols", "authoritative_source", "deprovisioning_sla"],
+              "properties": {
+                "idp_application_id": { "$ref": "#/$defs/filled" },
+                "protocols": { "enum": ["oidc", "saml", "mixed"] },
+                "authoritative_source": { "$ref": "#/$defs/filled" },
+                "deprovisioning_sla": { "$ref": "#/$defs/filled" }
+              }
+            },
+            "authentication": {
+              "type": "object",
+              "required": ["mfa_policy_reference", "mfa_exceptions"],
+              "properties": {
+                "mfa_policy_reference": { "$ref": "#/$defs/filled" },
+                "mfa_exceptions": { "type": "array" }
+              }
+            },
+            "authorization": {
+              "type": "object",
+              "required": ["policy_engine", "default_on_policy_failure", "role_mappings"],
+              "properties": {
+                "policy_engine": { "$ref": "#/$defs/filled" },
+                "default_on_policy_failure": { "enum": ["deny", "allow"] },
+                "role_mappings": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["role", "group", "privileged"],
+                    "properties": {
+                      "role": { "$ref": "#/$defs/filled" },
+                      "group": { "$ref": "#/$defs/filled" },
+                      "privileged": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            },
+            "access_certification": {
+              "type": "object",
+              "required": ["latest_campaign_evidence"],
+              "properties": { "latest_campaign_evidence": { "$ref": "#/$defs/filled" } }
+            },
+            "audit_logging": {
+              "type": "object",
+              "required": ["schema_version", "destination"],
+              "properties": {
+                "schema_version": { "$ref": "#/$defs/filled" },
+                "destination": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["identity"],
+          "properties": {
+            "identity": {
+              "type": "object",
+              "required": ["authoritative_source", "joiner_mover_leaver_process", "deprovisioning_sla"],
+              "properties": {
+                "authoritative_source": { "$ref": "#/$defs/filled" },
+                "joiner_mover_leaver_process": { "$ref": "#/$defs/filled" },
+                "deprovisioning_sla": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["identity"],
+          "properties": {
+            "identity": {
+              "type": "object",
+              "required": ["protocols"],
+              "properties": { "protocols": { "enum": ["oidc", "saml", "mixed"] } },
+              "if": { "properties": { "protocols": { "enum": ["saml", "mixed"] } } },
+              "then": {
+                "required": ["federation_notes"],
+                "properties": { "federation_notes": { "$ref": "#/$defs/filled" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "privileged_mfa": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": { "$ref": "#/$defs/has_privileged_role" },
+          "then": {
+            "required": ["authentication"],
+            "properties": {
+              "authentication": {
+                "required": ["privileged_mfa_method", "mfa_policy_reference"],
+                "properties": {
+                  "privileged_mfa_method": { "$ref": "#/$defs/filled" },
+                  "mfa_policy_reference": { "$ref": "#/$defs/filled" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "privileged_access": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": { "$ref": "#/$defs/has_privileged_role" },
+          "then": {
+            "required": ["privileged_access"],
+            "properties": {
+              "privileged_access": {
+                "required": ["pam_model", "break_glass_process"],
+                "properties": {
+                  "pam_model": { "$ref": "#/$defs/filled" },
+                  "break_glass_process": { "$ref": "#/$defs/filled" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "certification": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": { "$ref": "#/$defs/has_privileged_role" },
+          "then": {
+            "required": ["access_certification"],
+            "properties": {
+              "access_certification": {
+                "required": ["entitlement_owner", "cadence", "remediation_sla"],
+                "properties": {
+                  "entitlement_owner": { "$ref": "#/$defs/filled" },
+                  "cadence": { "enum": ["quarterly", "semiannual", "annual", "risk-based"] },
+                  "remediation_sla": { "$ref": "#/$defs/filled" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "policy_engine": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["authorization"],
+          "properties": {
+            "authorization": {
+              "required": ["policy_engine", "default_on_policy_failure"],
+              "properties": {
+                "policy_engine": { "$ref": "#/$defs/filled" },
+                "default_on_policy_failure": { "const": "deny" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "audit_events": {
+      "description": "The sample events: every event carries the section 8 audit fields, and at least one is a denial with a stable reason code (an identifier, not free text).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["correlation_id", "subject_id", "resource", "action", "decision", "reason_code"],
+        "properties": {
+          "decision": { "enum": ["allow", "deny"] }
+        }
+      },
+      "contains": {
+        "description": "a denial: decision deny with a stable reason code",
+        "properties": {
+          "decision": { "const": "deny" },
+          "reason_code": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]+$" }
+        },
+        "required": ["decision", "reason_code"]
+      }
+    }
+  }
+}

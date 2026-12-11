@@ -1,0 +1,66 @@
+[
+  {
+    "id": "DATA-12",
+    "title": "Personal data processing must have a documented purpose and privacy impact assessment",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Each system that processes personal data must record the purposes for which it processes it, and must not use the data for a purpose that is not recorded."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "A privacy impact assessment must be completed before new or materially changed processing of personal data in a high-impact system goes live."
+      }
+    ]
+  },
+  {
+    "id": "DATA-13",
+    "title": "Deletion of personal data must reach every copy, including derived stores",
+    "derived_principles": [
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "A deletion request or retention trigger for personal data must be carried out across every store that holds a copy, including replicas, analytical copies, search and vector indexes, caches and logs, within the defined period."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Systems that hold personal data must record where copies of it are made, so deletion can be completed and evidenced."
+      }
+    ]
+  }
+]

@@ -1,0 +1,3766 @@
+[
+  {
+    "id": "AI-01.R01",
+    "standard": "AI-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Every AI use case (including third-party and embedded-vendor AI features) must be registered in the AI use-case inventory before it reaches production.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-01.R02",
+    "standard": "AI-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Each use case must be assigned a risk tier (T1 Minimal / T2 Limited / T3 High / T4 Prohibited) using the enterprise risk-tiering criteria, and the tier must be reviewed when scope or data changes.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-02.R01",
+    "standard": "AI-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Every AI use case must have a named accountable owner and a defined human-oversight model appropriate to its risk tier.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-02.R02",
+    "standard": "AI-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "No AI system may make irreversible, customer-affecting decisions unattended without explicit approval.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-03.R01",
+    "standard": "AI-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "All data used by an AI system (for training, fine-tuning, retrieval, prompts or evaluation) must have identified authoritative sources (DATA-03), a propagated classification (DATA-02) and a documented rights or permitted-use basis.",
+    "patterns": [
+      "PAT-022"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-03.R02",
+    "standard": "AI-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Regulated or sensitive data must not enter training sets, prompts or retrieval corpora without controls appropriate to its classification.",
+    "patterns": [
+      "PAT-022"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-04.R01",
+    "standard": "AI-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "The choice of model, and of building, buying or fine-tuning, must be documented against capability, cost, latency, data residency, explainability need, operational maturity and risk tier.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-04.R02",
+    "standard": "AI-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Where several options pass the use case's evaluation set, the least costly option must be preferred unless the record justifies another.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-05.R01",
+    "standard": "AI-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Release of an AI system must be gated by a versioned offline evaluation set, and T3 and higher systems must be red-teamed before release.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-05.R02",
+    "standard": "AI-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Production monitoring must track quality, groundedness, drift, latency and cost.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-06.R01",
+    "standard": "AI-06",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Generative outputs in T2 and higher use cases must be grounded in authoritative sources, with citation and groundedness scoring.",
+    "patterns": [
+      "PAT-020",
+      "PAT-022"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-06.R02",
+    "standard": "AI-06",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Where accuracy is material, confidence thresholds and human review must apply before output is relied on.",
+    "patterns": [
+      "PAT-020",
+      "PAT-022"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-07.R01",
+    "standard": "AI-07",
+    "key": "R01",
+    "obligation": "must",
+    "text": "AI systems must apply input guardrails (prompt-injection and jailbreak detection, PII detection) and output guardrails (groundedness checks, content safety, PII redaction, output validation) appropriate to their risk tier, enforced at a controlled point (the AI gateway).",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-07.R02",
+    "standard": "AI-07",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Model output must be treated as untrusted and validated before it is used by downstream systems or triggers actions.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-08.R01",
+    "standard": "AI-08",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Personal, regulated and card data must be minimized, masked or tokenized before use in prompts, training or retrieval.",
+    "patterns": [
+      "PAT-020",
+      "PAT-022"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-08.R02",
+    "standard": "AI-08",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Leakage prevention must apply to prompt and response paths, and non-production AI work must use masked or synthetic data.",
+    "patterns": [
+      "PAT-020",
+      "PAT-022"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-09.R01",
+    "standard": "AI-09",
+    "key": "R01",
+    "obligation": "must",
+    "text": "The strength of human oversight (review all, review a sample, review on exception, human on the loop) must be defined by risk tier.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-09.R02",
+    "standard": "AI-09",
+    "key": "R02",
+    "obligation": "must",
+    "text": "T3 and higher systems must have a human able to understand, override and stop them.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-10.R01",
+    "standard": "AI-10",
+    "key": "R01",
+    "obligation": "must",
+    "text": "AI systems that materially affect a customer (credit, account, servicing or collections decisions) must produce a specific, accurate, human-understandable reason for the decision and provide a path to human review.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-10.R02",
+    "standard": "AI-10",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Where the decision is subject to adverse-action requirements (ECOA and Regulation B), the system must support specific principal reasons that accurately reflect the model's actual basis; generic or inaccurate reason codes are not acceptable.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-11.R01",
+    "standard": "AI-11",
+    "key": "R01",
+    "obligation": "must",
+    "text": "AI/ML systems that meet the definition of a model and are used in consequential decisions must be entered into the enterprise model inventory and validated under the model risk management program (SR 26-2), proportionate to their materiality.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-11.R02",
+    "standard": "AI-11",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Validation must address conceptual soundness, ongoing monitoring and outcomes analysis, and must be performed with effective challenge, independent of development.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-12.R01",
+    "standard": "AI-12",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Prompts, responses, tokens, tool calls, model version, decisions and guardrail events must be logged, with retention sufficient for audit and lineage inquiries.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-12.R02",
+    "standard": "AI-12",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Each AI system must have a live view of its quality and cost.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-13.R01",
+    "standard": "AI-13",
+    "key": "R01",
+    "obligation": "must",
+    "text": "AI and model providers must be risk-tiered and must meet the enterprise control profile: data-use terms, no training on the enterprise's data without agreement, subprocessor disclosure, residency, intellectual-property indemnity and an exit path.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-13.R02",
+    "standard": "AI-13",
+    "key": "R02",
+    "obligation": "must",
+    "text": "AI features embedded in vendor products must be recorded in the AI use-case inventory.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-14.R01",
+    "standard": "AI-14",
+    "key": "R01",
+    "obligation": "must",
+    "text": "AI agents must be granted the minimum set of tools and permissions required; every tool invocation must be authorized, logged, rate-limited and traceable.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-14.R02",
+    "standard": "AI-14",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Agents must have explicit stopping conditions, token and action budgets, and human checkpoints before any irreversible or customer-affecting action, and the full plan and tool-call trace must be retained.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-15.R01",
+    "standard": "AI-15",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Token and compute budgets must be enforced per use case at the AI gateway, with alerts before a budget is exceeded.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-15.R02",
+    "standard": "AI-15",
+    "key": "R02",
+    "obligation": "must",
+    "text": "AI cost must be allocated to the consuming teams and attributed against the value the use case delivers.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-16.R01",
+    "standard": "AI-16",
+    "key": "R01",
+    "obligation": "must",
+    "text": "System prompts, retrieval configuration, tool definitions and model version pins must be held in version control and change-controlled.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-16.R02",
+    "standard": "AI-16",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Changes to them must be evaluated before promotion.",
+    "patterns": [
+      "PAT-020"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-17.R01",
+    "standard": "AI-17",
+    "key": "R01",
+    "obligation": "must",
+    "text": "T3 and higher use cases that affect customers must be tested for disparate impact across protected classes before release and on a defined cadence.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-17.R02",
+    "standard": "AI-17",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Fairness metrics and mitigations must be documented.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-18.R01",
+    "standard": "AI-18",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Each AI system must have a defined incident response, including rollback or a kill switch.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-18.R02",
+    "standard": "AI-18",
+    "key": "R02",
+    "obligation": "must",
+    "text": "High-impact AI incidents must receive a post-incident review whose findings feed back into standards and patterns.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-19.R01",
+    "standard": "AI-19",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Each AI system must maintain a model or system card stating intended use, data, limitations, evaluation results, owners and guardrails.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-19.R02",
+    "standard": "AI-19",
+    "key": "R02",
+    "obligation": "must",
+    "text": "The card must be kept current and discoverable in the AI registry.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-20.R01",
+    "standard": "AI-20",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Users must be clearly informed when they are interacting with an AI system or with AI-generated content.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "AI-20.R02",
+    "standard": "AI-20",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Provenance labelling must be applied where policy or law requires it.",
+    "patterns": [
+      "PAT-021"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-01.R01",
+    "standard": "APP-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "`owner_org_id` must be populated in the systems catalog for every application.",
+    "patterns": [
+      "PAT-009",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-01.R02",
+    "standard": "APP-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Ownership metadata must be discoverable and kept current when teams or responsibilities change.",
+    "patterns": [
+      "PAT-009",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-02.R01",
+    "standard": "APP-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Purpose and scope must be documented in `systems.description` and maintained when scope changes.",
+    "patterns": [
+      "PAT-009",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-02.R02",
+    "standard": "APP-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Purpose and scope boundaries must be clear enough that teams can determine what belongs inside the application and what does not.",
+    "patterns": [
+      "PAT-009",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-03.R01",
+    "standard": "APP-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Responsibility boundaries must be documented in architecture descriptions for material changes.",
+    "patterns": [
+      "PAT-009",
+      "PAT-015",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-03.R02",
+    "standard": "APP-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Boundaries must be discoverable in the systems catalog to support change impact analysis.",
+    "patterns": [
+      "PAT-009",
+      "PAT-015",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-04.R01",
+    "standard": "APP-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Configuration sources (environment, secrets manager, config service) must be documented and exclude hardcoded values.",
+    "patterns": [
+      "PAT-004",
+      "PAT-009",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-004.C03",
+      "PAT-004.C06"
+    ]
+  },
+  {
+    "id": "APP-04.R02",
+    "standard": "APP-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Sensitive configuration must use approved secrets management; access and rotation must be auditable.",
+    "patterns": [
+      "PAT-004",
+      "PAT-009",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-004.C03",
+      "PAT-004.C06"
+    ]
+  },
+  {
+    "id": "APP-05.R01",
+    "standard": "APP-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Modular boundaries and interfaces must be documented for major changes to enable independent evolution.",
+    "patterns": [
+      "PAT-009",
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-05.R02",
+    "standard": "APP-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Change impact narratives must be produced when changes affect multiple components or consumers.",
+    "patterns": [
+      "PAT-009",
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-06.R01",
+    "standard": "APP-06",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Platform and integration dependencies must be declared in the systems catalog and interface records.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-004",
+      "PAT-009",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C02",
+      "PAT-002.C02",
+      "PAT-003.C02",
+      "PAT-004.C01",
+      "PAT-004.C02",
+      "PAT-004.C09"
+    ]
+  },
+  {
+    "id": "APP-06.R02",
+    "standard": "APP-06",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Dependency changes must be communicated to affected teams and reflected in the catalog before deployment.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-004",
+      "PAT-009",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C02",
+      "PAT-002.C02",
+      "PAT-003.C02",
+      "PAT-004.C01",
+      "PAT-004.C02",
+      "PAT-004.C09"
+    ]
+  },
+  {
+    "id": "APP-07.R01",
+    "standard": "APP-07",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Error handling approach must be documented for critical systems and interfaces; failures must not leak sensitive data.",
+    "patterns": [
+      "PAT-009",
+      "PAT-013",
+      "PAT-015"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-07.R02",
+    "standard": "APP-07",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Circuit breakers, timeouts, or equivalent controls must be in place to prevent cascading failures across dependencies.",
+    "patterns": [
+      "PAT-009",
+      "PAT-013",
+      "PAT-015"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-08.R01",
+    "standard": "APP-08",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Logging scope and retention must be documented and aligned with sensitivity and criticality.",
+    "patterns": [
+      "PAT-007",
+      "PAT-009",
+      "PAT-017",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C11"
+    ]
+  },
+  {
+    "id": "APP-08.R02",
+    "standard": "APP-08",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Log artifacts must be available for monitoring, troubleshooting, and incident response within defined retention periods.",
+    "patterns": [
+      "PAT-007",
+      "PAT-009",
+      "PAT-017",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C11"
+    ]
+  },
+  {
+    "id": "APP-09.R01",
+    "standard": "APP-09",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Lifecycle status must be recorded in `systems.status`; `systems.last_reviewed` must be maintained.",
+    "patterns": [
+      "PAT-009",
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-09.R02",
+    "standard": "APP-09",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Retirement and maintenance decisions must document operational, risk, and business impact assessments.",
+    "patterns": [
+      "PAT-009",
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-10.R01",
+    "standard": "APP-10",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Overlap assessment evidence must be produced for new or major applications before build or procurement.",
+    "patterns": [
+      "PAT-009",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "APP-10.R02",
+    "standard": "APP-10",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Reuse or consolidation decisions must be documented with rationale when overlap is identified.",
+    "patterns": [
+      "PAT-009",
+      "PAT-016"
+    ],
+    "checks": []
+  },
+  {
+    "id": "DATA-01.R01",
+    "standard": "DATA-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "`data_owner_org_id` and `data_steward_org_id` must be populated in the data catalog for every data asset.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C01",
+      "PAT-005.C15"
+    ]
+  },
+  {
+    "id": "DATA-01.R02",
+    "standard": "DATA-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Owner and steward metadata must be discoverable and updated when responsibilities change.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C01",
+      "PAT-005.C15"
+    ]
+  },
+  {
+    "id": "DATA-02.R01",
+    "standard": "DATA-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Classification must be recorded in the data catalog; handling controls must be documented per classification tier.",
+    "patterns": [
+      "PAT-005",
+      "PAT-016",
+      "PAT-017",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C04"
+    ]
+  },
+  {
+    "id": "DATA-02.R02",
+    "standard": "DATA-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Classification and handling rules must be reviewed when regulatory or risk context changes.",
+    "patterns": [
+      "PAT-005",
+      "PAT-016",
+      "PAT-017",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C04"
+    ]
+  },
+  {
+    "id": "DATA-03.R01",
+    "standard": "DATA-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Authoritative sources must be recorded in the data catalog for key data elements.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-015",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C02"
+    ]
+  },
+  {
+    "id": "DATA-03.R02",
+    "standard": "DATA-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Overrides by downstream systems must be documented with justification and approved by data owners.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-015",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C02"
+    ]
+  },
+  {
+    "id": "DATA-04.R01",
+    "standard": "DATA-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Data flows must be documented with source, destination, purpose, and frequency; ad hoc replication is prohibited.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016"
+    ],
+    "checks": [
+      "PAT-003.C01",
+      "PAT-005.C01",
+      "PAT-005.C03",
+      "PAT-005.C06",
+      "PAT-005.C09"
+    ]
+  },
+  {
+    "id": "DATA-04.R02",
+    "standard": "DATA-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Movement changes must be approved by data owners and reflected in lineage documentation.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016"
+    ],
+    "checks": [
+      "PAT-003.C01",
+      "PAT-005.C01",
+      "PAT-005.C03",
+      "PAT-005.C06",
+      "PAT-005.C09"
+    ]
+  },
+  {
+    "id": "DATA-05.R01",
+    "standard": "DATA-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Duplication must be justified and documented; sync and reconciliation responsibilities must be assigned.",
+    "patterns": [
+      "PAT-005",
+      "PAT-015",
+      "PAT-017",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C02"
+    ]
+  },
+  {
+    "id": "DATA-05.R02",
+    "standard": "DATA-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Duplicate instances must be inventoried with clear ownership and refresh cadence.",
+    "patterns": [
+      "PAT-005",
+      "PAT-015",
+      "PAT-017",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C02"
+    ]
+  },
+  {
+    "id": "DATA-06.R01",
+    "standard": "DATA-06",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Data structures and key elements must have definitions in the data catalog or glossary.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "DATA-06.R02",
+    "standard": "DATA-06",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Business meaning must be documented where naming or semantics are ambiguous; definitions must be maintained.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "DATA-07.R01",
+    "standard": "DATA-07",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Access controls must be role- or purpose-based and aligned to classification; grants must be documented.",
+    "patterns": [
+      "PAT-005",
+      "PAT-016",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C11",
+      "PAT-005.C14"
+    ]
+  },
+  {
+    "id": "DATA-07.R02",
+    "standard": "DATA-07",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Access must be reviewed on a defined cadence and revoked when no longer required; reviews must be evidenced.",
+    "patterns": [
+      "PAT-005",
+      "PAT-016",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C11",
+      "PAT-005.C14"
+    ]
+  },
+  {
+    "id": "DATA-08.R01",
+    "standard": "DATA-08",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Retention periods and disposal procedures must be documented and aligned with legal, regulatory, and business requirements.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-014",
+      "PAT-016",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-003.C10",
+      "PAT-005.C01",
+      "PAT-005.C10"
+    ]
+  },
+  {
+    "id": "DATA-08.R02",
+    "standard": "DATA-08",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Disposal must be executed per schedule; retention beyond defined periods requires documented justification.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-014",
+      "PAT-016",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-003.C10",
+      "PAT-005.C01",
+      "PAT-005.C10"
+    ]
+  },
+  {
+    "id": "DATA-09.R01",
+    "standard": "DATA-09",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Operational and analytical use cases must be documented and separated where scale, performance, or risk requires.",
+    "patterns": [
+      "PAT-005",
+      "PAT-013",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C03"
+    ]
+  },
+  {
+    "id": "DATA-09.R02",
+    "standard": "DATA-09",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Analytical workloads must have isolation controls to prevent adverse impact on operational systems; controls must be verified.",
+    "patterns": [
+      "PAT-005",
+      "PAT-013",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C03"
+    ]
+  },
+  {
+    "id": "DATA-10.R01",
+    "standard": "DATA-10",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Lineage must be documented for critical data assets and support audit, investigation, and impact analysis.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-003.C16",
+      "PAT-005.C09",
+      "PAT-005.C16"
+    ]
+  },
+  {
+    "id": "DATA-10.R02",
+    "standard": "DATA-10",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Lineage documentation must be maintained when data flows change and accessible to authorized stakeholders.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-003.C16",
+      "PAT-005.C09",
+      "PAT-005.C16"
+    ]
+  },
+  {
+    "id": "DATA-11.R01",
+    "standard": "DATA-11",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Quality expectations (e.g., completeness, accuracy, timeliness) should be defined and monitored for critical datasets.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C07",
+      "PAT-005.C08"
+    ]
+  },
+  {
+    "id": "DATA-11.R02",
+    "standard": "DATA-11",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Breaches should be reported to data owners with assigned remediation owners and tracked to closure.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C07",
+      "PAT-005.C08"
+    ]
+  },
+  {
+    "id": "DATA-12.R01",
+    "standard": "DATA-12",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Each system that processes personal data must record the purposes for which it processes it, and must not use the data for a purpose that is not recorded.",
+    "patterns": [
+      "PAT-024"
+    ],
+    "checks": []
+  },
+  {
+    "id": "DATA-12.R02",
+    "standard": "DATA-12",
+    "key": "R02",
+    "obligation": "must",
+    "text": "A privacy impact assessment must be completed before new or materially changed processing of personal data in a high-impact system goes live.",
+    "patterns": [
+      "PAT-024"
+    ],
+    "checks": []
+  },
+  {
+    "id": "DATA-13.R01",
+    "standard": "DATA-13",
+    "key": "R01",
+    "obligation": "must",
+    "text": "A deletion request or retention trigger for personal data must be carried out across every store that holds a copy, including replicas, analytical copies, search and vector indexes, caches and logs, within the defined period.",
+    "patterns": [
+      "PAT-022",
+      "PAT-024"
+    ],
+    "checks": []
+  },
+  {
+    "id": "DATA-13.R02",
+    "standard": "DATA-13",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Systems that hold personal data must record where copies of it are made, so deletion can be completed and evidenced.",
+    "patterns": [
+      "PAT-022",
+      "PAT-024"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-01.R01",
+    "standard": "GOV-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Standards evaluation must be performed at intake for all eligible changes; the evaluation outcome and whether permitting is required must be recorded.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-01.R02",
+    "standard": "GOV-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Evaluation outcomes must be traceable to the originating change request and retained for audit.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-02.R01",
+    "standard": "GOV-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Changes that fail gating standards must be routed to ARB permitting before proceeding.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-02.R02",
+    "standard": "GOV-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Permitting decisions must be documented with rationale, conditions, and remediation timelines; records must be retained.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-03.R01",
+    "standard": "GOV-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Waivers must be explicitly approved by the designated role and include an expiry date; approval must be evidenced.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-03.R02",
+    "standard": "GOV-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Expired waivers must trigger re-evaluation or remediation; status must be tracked in the exception register.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-04.R01",
+    "standard": "GOV-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Governance and compliance evidence must be retained per defined retention periods for audit and learning.",
+    "patterns": [
+      "PAT-012",
+      "PAT-014",
+      "PAT-016",
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-04.R02",
+    "standard": "GOV-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Evidence must be indexed and retrievable within the required timeframe; retrieval capability must be verified periodically.",
+    "patterns": [
+      "PAT-012",
+      "PAT-014",
+      "PAT-016",
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-05.R01",
+    "standard": "GOV-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Standards and reference catalogs must be versioned; review cadence must be defined and followed.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-05.R02",
+    "standard": "GOV-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "External references must be kept current; outdated references must be updated or deprecated with documented rationale.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-06.R01",
+    "standard": "GOV-06",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Compliance metrics should be defined per standard and tracked; results should be reportable.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-06.R02",
+    "standard": "GOV-06",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Trends should be reviewed to improve patterns and reduce governance friction; findings should inform standards maintenance.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-07.R01",
+    "standard": "GOV-07",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Approved patterns should be consulted for common solution types; pattern use or deviation should be recorded at intake.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-07.R02",
+    "standard": "GOV-07",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Deviations from approved patterns should be justified and documented; justification should be retained for review.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-08.R01",
+    "standard": "GOV-08",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Significant architecture decisions should be recorded with decision, rationale, trade-offs, and impacted systems.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-08.R02",
+    "standard": "GOV-08",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Decision records should be discoverable and linked to the systems and standards they affect.",
+    "patterns": [
+      "PAT-017"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-09.R01",
+    "standard": "GOV-09",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Evaluation checklists should be packaged by change type; each change type should have a defined evaluation scope.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-09.R02",
+    "standard": "GOV-09",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Change type packaging should be reviewed on a defined cadence to reflect evolving risk and delivery patterns.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-10.R01",
+    "standard": "GOV-10",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Critical asset records must be reviewed on a defined cadence; review completion must be evidenced.",
+    "patterns": [
+      "PAT-026"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-10.R02",
+    "standard": "GOV-10",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Review outcomes must be documented; identified gaps must have assigned remediation owners and target dates.",
+    "patterns": [
+      "PAT-026"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-11.R01",
+    "standard": "GOV-11",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Exceptions and waivers must be recorded in the centralized register with expiry date and owner.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-11.R02",
+    "standard": "GOV-11",
+    "key": "R02",
+    "obligation": "must",
+    "text": "The exception register must be reviewed on a defined cadence; expired or unresolved entries must be escalated for action.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-12.R01",
+    "standard": "GOV-12",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Each standard must have documented owner, approver, and reviewer roles; responsibilities must be discoverable.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "GOV-12.R02",
+    "standard": "GOV-12",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Ownership changes must be communicated and reflected in the standards catalog within a defined timeframe.",
+    "patterns": [
+      "PAT-012"
+    ],
+    "checks": []
+  },
+  {
+    "id": "INT-01.R01",
+    "standard": "INT-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Every interface must be recorded in the integration catalog with owner assigned; records must be complete.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-011",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C01",
+      "PAT-001.C02",
+      "PAT-001.C13",
+      "PAT-002.C01",
+      "PAT-002.C02",
+      "PAT-002.C13",
+      "PAT-003.C01",
+      "PAT-003.C02",
+      "PAT-003.C14",
+      "PAT-011.C01",
+      "PAT-011.C05"
+    ]
+  },
+  {
+    "id": "INT-01.R02",
+    "standard": "INT-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Ownership must be discoverable and updated when integration responsibility changes.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-011",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C01",
+      "PAT-001.C02",
+      "PAT-001.C13",
+      "PAT-002.C01",
+      "PAT-002.C02",
+      "PAT-002.C13",
+      "PAT-003.C01",
+      "PAT-003.C02",
+      "PAT-003.C14",
+      "PAT-011.C01",
+      "PAT-011.C05"
+    ]
+  },
+  {
+    "id": "INT-02.R01",
+    "standard": "INT-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Protocol, frequency, and direction must be recorded in the interface catalog for each interface.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C01",
+      "PAT-002.C01",
+      "PAT-003.C01"
+    ]
+  },
+  {
+    "id": "INT-02.R02",
+    "standard": "INT-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Interface metadata must be updated when integration patterns change; changes must be communicated to consumers.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C01",
+      "PAT-002.C01",
+      "PAT-003.C01"
+    ]
+  },
+  {
+    "id": "INT-03.R01",
+    "standard": "INT-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Data classification and authentication method must be declared in the interface catalog for each interface.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-011",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-001.C03",
+      "PAT-001.C08",
+      "PAT-002.C03",
+      "PAT-002.C06",
+      "PAT-003.C03",
+      "PAT-003.C05",
+      "PAT-011.C04",
+      "PAT-011.C06",
+      "PAT-011.C07"
+    ]
+  },
+  {
+    "id": "INT-03.R02",
+    "standard": "INT-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Sensitive interfaces must use approved authentication and encryption; controls must be verified during review.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-011",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-001.C03",
+      "PAT-001.C08",
+      "PAT-002.C03",
+      "PAT-002.C06",
+      "PAT-003.C03",
+      "PAT-003.C05",
+      "PAT-011.C04",
+      "PAT-011.C06",
+      "PAT-011.C07"
+    ]
+  },
+  {
+    "id": "INT-04.R01",
+    "standard": "INT-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Encryption must be applied in transit commensurate with payload classification; controls must be documented.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-001.C03",
+      "PAT-001.C04",
+      "PAT-002.C03",
+      "PAT-002.C05",
+      "PAT-003.C03"
+    ]
+  },
+  {
+    "id": "INT-04.R02",
+    "standard": "INT-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Encryption standards and key management must align with data classification; compliance must be verifiable.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-001.C03",
+      "PAT-001.C04",
+      "PAT-002.C03",
+      "PAT-002.C05",
+      "PAT-003.C03"
+    ]
+  },
+  {
+    "id": "INT-05.R01",
+    "standard": "INT-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Failure behavior must be documented for critical interfaces; failures must not leak sensitive data or cascade.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C05",
+      "PAT-001.C10",
+      "PAT-001.C15",
+      "PAT-002.C08",
+      "PAT-002.C09",
+      "PAT-002.C14",
+      "PAT-003.C07",
+      "PAT-003.C12"
+    ]
+  },
+  {
+    "id": "INT-05.R02",
+    "standard": "INT-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Safe failure controls (timeouts, circuit breakers) must be implemented and tested for high-impact integrations.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C05",
+      "PAT-001.C10",
+      "PAT-001.C15",
+      "PAT-002.C08",
+      "PAT-002.C09",
+      "PAT-002.C14",
+      "PAT-003.C07",
+      "PAT-003.C12"
+    ]
+  },
+  {
+    "id": "INT-06.R01",
+    "standard": "INT-06",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Logging and monitoring must be in place for all integrations; coverage must be documented.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C06",
+      "PAT-001.C09",
+      "PAT-001.C14",
+      "PAT-001.C15",
+      "PAT-002.C10",
+      "PAT-002.C11",
+      "PAT-002.C14",
+      "PAT-002.C15",
+      "PAT-003.C09",
+      "PAT-003.C12",
+      "PAT-003.C15"
+    ]
+  },
+  {
+    "id": "INT-06.R02",
+    "standard": "INT-06",
+    "key": "R02",
+    "obligation": "must",
+    "text": "High-impact integrations must have alerting configured; alert thresholds must be defined and reviewed.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C06",
+      "PAT-001.C09",
+      "PAT-001.C14",
+      "PAT-001.C15",
+      "PAT-002.C10",
+      "PAT-002.C11",
+      "PAT-002.C14",
+      "PAT-002.C15",
+      "PAT-003.C09",
+      "PAT-003.C12",
+      "PAT-003.C15"
+    ]
+  },
+  {
+    "id": "INT-07.R01",
+    "standard": "INT-07",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Interface changes must be versioned; change notifications must be communicated to consumers before deployment.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-014",
+      "PAT-015"
+    ],
+    "checks": [
+      "PAT-001.C04",
+      "PAT-001.C07",
+      "PAT-001.C13",
+      "PAT-002.C04",
+      "PAT-002.C07",
+      "PAT-002.C13",
+      "PAT-003.C04",
+      "PAT-003.C14"
+    ]
+  },
+  {
+    "id": "INT-07.R02",
+    "standard": "INT-07",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Breaking changes require a documented migration plan and deprecation window; consumers must be identified and notified.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-014",
+      "PAT-015"
+    ],
+    "checks": [
+      "PAT-001.C04",
+      "PAT-001.C07",
+      "PAT-001.C13",
+      "PAT-002.C04",
+      "PAT-002.C07",
+      "PAT-002.C13",
+      "PAT-003.C04",
+      "PAT-003.C14"
+    ]
+  },
+  {
+    "id": "INT-08.R01",
+    "standard": "INT-08",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Contract (schema or format) must be documented and discoverable; format must be appropriate to the protocol.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C04",
+      "PAT-001.C07",
+      "PAT-002.C04",
+      "PAT-002.C07",
+      "PAT-003.C04"
+    ]
+  },
+  {
+    "id": "INT-08.R02",
+    "standard": "INT-08",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Contracts must be versioned and published to a catalog accessible to producing and consuming teams.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-001.C04",
+      "PAT-001.C07",
+      "PAT-002.C04",
+      "PAT-002.C07",
+      "PAT-003.C04"
+    ]
+  },
+  {
+    "id": "INT-09.R01",
+    "standard": "INT-09",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Data elements exposed through interfaces must be justified by business purpose; excess exposure must be documented and approved.",
+    "patterns": [
+      "PAT-002",
+      "PAT-003",
+      "PAT-014",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-002.C16",
+      "PAT-003.C11"
+    ]
+  },
+  {
+    "id": "INT-09.R02",
+    "standard": "INT-09",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Interface payloads must be reviewed when changes occur; minimization decisions must be recorded.",
+    "patterns": [
+      "PAT-002",
+      "PAT-003",
+      "PAT-014",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-002.C16",
+      "PAT-003.C11"
+    ]
+  },
+  {
+    "id": "INT-10.R01",
+    "standard": "INT-10",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Throughput and latency expectations should be documented for critical interfaces; protective controls (throttling, quotas) should be implemented where risk warrants.",
+    "patterns": [
+      "PAT-002",
+      "PAT-013",
+      "PAT-015",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-002.C10"
+    ]
+  },
+  {
+    "id": "INT-10.R02",
+    "standard": "INT-10",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Rate limits and circuit-breaker thresholds should be documented, configured, and monitored; breaches should be alerted.",
+    "patterns": [
+      "PAT-002",
+      "PAT-013",
+      "PAT-015",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-002.C10"
+    ]
+  },
+  {
+    "id": "INT-11.R01",
+    "standard": "INT-11",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Retry and idempotency behavior should be documented where repeated requests are possible; behavior should be testable.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-015"
+    ],
+    "checks": [
+      "PAT-001.C05",
+      "PAT-001.C11",
+      "PAT-002.C09",
+      "PAT-003.C08"
+    ]
+  },
+  {
+    "id": "INT-11.R02",
+    "standard": "INT-11",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Consuming systems should have access to retry and idempotency specifications; contract should specify expectations.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-013",
+      "PAT-015"
+    ],
+    "checks": [
+      "PAT-001.C05",
+      "PAT-001.C11",
+      "PAT-002.C09",
+      "PAT-003.C08"
+    ]
+  },
+  {
+    "id": "INT-12.R01",
+    "standard": "INT-12",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Lifecycle status must be recorded for each interface; interfaces must be reviewed on a defined cadence.",
+    "patterns": [
+      "PAT-002",
+      "PAT-003",
+      "PAT-014"
+    ],
+    "checks": [
+      "PAT-002.C17",
+      "PAT-003.C13"
+    ]
+  },
+  {
+    "id": "INT-12.R02",
+    "standard": "INT-12",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Unused or deprecated interfaces must have a retirement plan with owner, timeline, and consumer notification.",
+    "patterns": [
+      "PAT-002",
+      "PAT-003",
+      "PAT-014"
+    ],
+    "checks": [
+      "PAT-002.C17",
+      "PAT-003.C13"
+    ]
+  },
+  {
+    "id": "INT-13.R01",
+    "standard": "INT-13",
+    "key": "R01",
+    "obligation": "must",
+    "text": "External SaaS integrations must implement explicit trust boundary controls, including authenticated endpoints, callback/webhook validation, and protocol-appropriate transport protection.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": []
+  },
+  {
+    "id": "INT-13.R02",
+    "standard": "INT-13",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Integration designs must document anti-spoofing/replay protections and secure failure behavior commensurate with data sensitivity and criticality.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": []
+  },
+  {
+    "id": "INT-14.R01",
+    "standard": "INT-14",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Integrations to third-party SaaS services must implement the enterprise SaaS integration control profile, including identity, trust-boundary, data protection, and operational resilience controls proportionate to risk.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": []
+  },
+  {
+    "id": "INT-14.R02",
+    "standard": "INT-14",
+    "key": "R02",
+    "obligation": "must",
+    "text": "SaaS integration designs must document control selection, evidence references, and exceptions before production use; unmanaged or undocumented external integration paths are not permitted.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-01.R01",
+    "standard": "OPS-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Service tier must be recorded in the systems catalog for critical systems; tier drives operational expectations.",
+    "patterns": [
+      "PAT-008",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-008.C01",
+      "PAT-008.C02"
+    ]
+  },
+  {
+    "id": "OPS-01.R02",
+    "standard": "OPS-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Operational ownership must be documented and discoverable; ownership must be updated when responsibilities change.",
+    "patterns": [
+      "PAT-008",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-008.C01",
+      "PAT-008.C02"
+    ]
+  },
+  {
+    "id": "OPS-02.R01",
+    "standard": "OPS-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Monitoring and alerting must be configured for critical systems; log retention must support audit and incident response.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-008",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-017",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-003.C09",
+      "PAT-003.C15",
+      "PAT-005.C13",
+      "PAT-005.C16",
+      "PAT-008.C03",
+      "PAT-008.C05",
+      "PAT-008.C06",
+      "PAT-008.C12",
+      "PAT-008.C13"
+    ]
+  },
+  {
+    "id": "OPS-02.R02",
+    "standard": "OPS-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Alert thresholds and log retention periods must be documented and reviewed on a defined cadence.",
+    "patterns": [
+      "PAT-003",
+      "PAT-005",
+      "PAT-008",
+      "PAT-013",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-017",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-003.C09",
+      "PAT-003.C15",
+      "PAT-005.C13",
+      "PAT-005.C16",
+      "PAT-008.C03",
+      "PAT-008.C05",
+      "PAT-008.C06",
+      "PAT-008.C12",
+      "PAT-008.C13"
+    ]
+  },
+  {
+    "id": "OPS-03.R01",
+    "standard": "OPS-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Runbooks and incident response procedures must be documented and discoverable; escalation paths must be defined.",
+    "patterns": [
+      "PAT-008"
+    ],
+    "checks": [
+      "PAT-008.C01",
+      "PAT-008.C05",
+      "PAT-008.C07",
+      "PAT-008.C13"
+    ]
+  },
+  {
+    "id": "OPS-03.R02",
+    "standard": "OPS-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Incident response procedures must be tested or reviewed on a defined cadence; test outcomes must be recorded.",
+    "patterns": [
+      "PAT-008"
+    ],
+    "checks": [
+      "PAT-008.C01",
+      "PAT-008.C05",
+      "PAT-008.C07",
+      "PAT-008.C13"
+    ]
+  },
+  {
+    "id": "OPS-04.R01",
+    "standard": "OPS-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Recovery objectives (RTO/RPO) must be documented for critical systems; procedures must be documented.",
+    "patterns": [
+      "PAT-008",
+      "PAT-013",
+      "PAT-015",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-008.C08",
+      "PAT-008.C09"
+    ]
+  },
+  {
+    "id": "OPS-04.R02",
+    "standard": "OPS-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Recovery procedures must be tested on a defined cadence; test results must evidence meeting objectives.",
+    "patterns": [
+      "PAT-008",
+      "PAT-013",
+      "PAT-015",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-008.C08",
+      "PAT-008.C09"
+    ]
+  },
+  {
+    "id": "OPS-05.R01",
+    "standard": "OPS-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Deployments and configuration changes must be traceable (e.g., change ticket, pipeline run); automation is preferred for critical services.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C06"
+    ]
+  },
+  {
+    "id": "OPS-05.R02",
+    "standard": "OPS-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Manual changes must be documented with justification and approver; records must be retained for audit.",
+    "patterns": [
+      "PAT-005",
+      "PAT-014",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C06"
+    ]
+  },
+  {
+    "id": "OPS-06.R01",
+    "standard": "OPS-06",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Critical assets should be subject to continuous or frequent compliance checks for high-impact controls.",
+    "patterns": [
+      "PAT-026"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-06.R02",
+    "standard": "OPS-06",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Compliance drift should be reported with assigned remediation owners and remediated within defined timelines.",
+    "patterns": [
+      "PAT-026"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-07.R01",
+    "standard": "OPS-07",
+    "key": "R01",
+    "obligation": "should",
+    "text": "SLOs and availability expectations should be documented for critical systems; escalation paths should be defined.",
+    "patterns": [
+      "PAT-008",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-008.C01",
+      "PAT-008.C04",
+      "PAT-008.C05"
+    ]
+  },
+  {
+    "id": "OPS-07.R02",
+    "standard": "OPS-07",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Escalation procedures should be tested for high-impact failure scenarios; test outcomes should be recorded.",
+    "patterns": [
+      "PAT-008",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-008.C01",
+      "PAT-008.C04",
+      "PAT-008.C05"
+    ]
+  },
+  {
+    "id": "OPS-08.R01",
+    "standard": "OPS-08",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Expected growth and capacity/performance considerations should be documented for critical systems.",
+    "patterns": [
+      "PAT-013"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-08.R02",
+    "standard": "OPS-08",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Capacity thresholds should be monitored; capacity plans should be reviewed against projected growth on a defined cadence.",
+    "patterns": [
+      "PAT-013"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-09.R01",
+    "standard": "OPS-09",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Monitoring expectations should be defined for key internal and external dependencies of critical services.",
+    "patterns": [
+      "PAT-025"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-09.R02",
+    "standard": "OPS-09",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Monitoring should include alerting for degraded or unavailable supplier services; coverage should be documented.",
+    "patterns": [
+      "PAT-025"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-10.R01",
+    "standard": "OPS-10",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Post-incident reviews should be performed for high-impact incidents within a defined timeframe.",
+    "patterns": [
+      "PAT-008"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-10.R02",
+    "standard": "OPS-10",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Review findings should be documented with assigned owners; remediation should be tracked to closure.",
+    "patterns": [
+      "PAT-008"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-11.R01",
+    "standard": "OPS-11",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Release and change procedures should include rollback capability for critical systems; procedures should be documented.",
+    "patterns": [
+      "PAT-008",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-008.C10"
+    ]
+  },
+  {
+    "id": "OPS-11.R02",
+    "standard": "OPS-11",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Rollback procedures should be tested for high-risk releases; test outcomes should be evidenced.",
+    "patterns": [
+      "PAT-008",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-008.C10"
+    ]
+  },
+  {
+    "id": "OPS-12.R01",
+    "standard": "OPS-12",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Operational documentation (runbooks, escalation, dependencies) should be documented and discoverable for critical services.",
+    "patterns": [
+      "PAT-008",
+      "PAT-016"
+    ],
+    "checks": [
+      "PAT-008.C11",
+      "PAT-008.C12"
+    ]
+  },
+  {
+    "id": "OPS-12.R02",
+    "standard": "OPS-12",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Documentation should be reviewed for accuracy when significant operational changes occur; review should be evidenced.",
+    "patterns": [
+      "PAT-008",
+      "PAT-016"
+    ],
+    "checks": [
+      "PAT-008.C11",
+      "PAT-008.C12"
+    ]
+  },
+  {
+    "id": "OPS-13.R01",
+    "standard": "OPS-13",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Critical systems must test failover and restore against their declared recovery objectives on the cadence their service tier defines, and record the results.",
+    "patterns": [
+      "PAT-008",
+      "PAT-025"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-13.R02",
+    "standard": "OPS-13",
+    "key": "R02",
+    "obligation": "must",
+    "text": "A test that misses its recovery objective must produce a tracked remediation with an owner and a target date.",
+    "patterns": [
+      "PAT-008",
+      "PAT-025"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-14.R01",
+    "standard": "OPS-14",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Each important business service must be identified, with the systems, interfaces, data and suppliers it depends on mapped.",
+    "patterns": [
+      "PAT-025"
+    ],
+    "checks": []
+  },
+  {
+    "id": "OPS-14.R02",
+    "standard": "OPS-14",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Each must state the maximum disruption it can tolerate, and severe but plausible scenario tests must show whether it can stay within that tolerance.",
+    "patterns": [
+      "PAT-025"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-01.R01",
+    "standard": "PLAT-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Hosting model and provider must be recorded in the systems catalog for each system.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C01",
+      "PAT-004.C10"
+    ]
+  },
+  {
+    "id": "PLAT-01.R02",
+    "standard": "PLAT-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Changes to hosting model or provider must be reflected in the catalog before or at deployment.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C01",
+      "PAT-004.C10"
+    ]
+  },
+  {
+    "id": "PLAT-02.R01",
+    "standard": "PLAT-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Critical platform service dependencies must be declared in the systems catalog; declarations must be complete.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C01",
+      "PAT-004.C02",
+      "PAT-004.C09",
+      "PAT-004.C10"
+    ]
+  },
+  {
+    "id": "PLAT-02.R02",
+    "standard": "PLAT-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Dependency changes must be communicated to dependent teams and reflected in the catalog before deployment.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C01",
+      "PAT-004.C02",
+      "PAT-004.C09",
+      "PAT-004.C10"
+    ]
+  },
+  {
+    "id": "PLAT-03.R01",
+    "standard": "PLAT-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Configuration must be managed via configuration management (IaC, config service); drift must be detectable and remediable.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C03"
+    ]
+  },
+  {
+    "id": "PLAT-03.R02",
+    "standard": "PLAT-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Configuration changes must be traceable and auditable; change history must be retained per retention policy.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C03"
+    ]
+  },
+  {
+    "id": "PLAT-04.R01",
+    "standard": "PLAT-04",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Encryption at rest must be enabled for data stores handling regulated or sensitive data; implementation must be documented.",
+    "patterns": [
+      "PAT-003",
+      "PAT-004",
+      "PAT-005",
+      "PAT-010",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-003.C03",
+      "PAT-004.C04",
+      "PAT-004.C05",
+      "PAT-005.C05",
+      "PAT-010.C07"
+    ]
+  },
+  {
+    "id": "PLAT-04.R02",
+    "standard": "PLAT-04",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Encryption must be verified during deployment and reviewed on a defined cadence; verification must be evidenced.",
+    "patterns": [
+      "PAT-003",
+      "PAT-004",
+      "PAT-005",
+      "PAT-010",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-003.C03",
+      "PAT-004.C04",
+      "PAT-004.C05",
+      "PAT-005.C05",
+      "PAT-010.C07"
+    ]
+  },
+  {
+    "id": "PLAT-05.R01",
+    "standard": "PLAT-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Backup and restore must be implemented for critical tiers; procedures must align with documented recovery expectations.",
+    "patterns": [
+      "PAT-004",
+      "PAT-015"
+    ],
+    "checks": [
+      "PAT-004.C07",
+      "PAT-004.C11",
+      "PAT-004.C12"
+    ]
+  },
+  {
+    "id": "PLAT-05.R02",
+    "standard": "PLAT-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Restore procedures must be tested on a defined cadence; test results must evidence recovery capability.",
+    "patterns": [
+      "PAT-004",
+      "PAT-015"
+    ],
+    "checks": [
+      "PAT-004.C07",
+      "PAT-004.C11",
+      "PAT-004.C12"
+    ]
+  },
+  {
+    "id": "PLAT-06.R01",
+    "standard": "PLAT-06",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Vulnerability scanning should be performed for platform components; remediation SLAs should be defined by severity.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-06.R02",
+    "standard": "PLAT-06",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Remediation should be tracked against SLAs; breaches should be reported and escalated to remediation owners.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-07.R01",
+    "standard": "PLAT-07",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Logical separation between production and non-production must be implemented for critical systems; controls must be documented.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C08"
+    ]
+  },
+  {
+    "id": "PLAT-07.R02",
+    "standard": "PLAT-07",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Separation controls must be verified during deployment and reviewed when environment topology changes.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C08"
+    ]
+  },
+  {
+    "id": "PLAT-08.R01",
+    "standard": "PLAT-08",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Network segmentation should be designed based on risk and data classification; design should be documented.",
+    "patterns": [
+      "PAT-019"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-08.R02",
+    "standard": "PLAT-08",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Segmentation rules should be documented and reviewed when network topology or risk profile changes.",
+    "patterns": [
+      "PAT-019"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-09.R01",
+    "standard": "PLAT-09",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Cost allocation tags and ownership metadata should be applied consistently to systems; tagging schema should be defined.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-09.R02",
+    "standard": "PLAT-09",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Tagging compliance should be enforced for shared infrastructure; non-compliance should be remediated or justified.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-10.R01",
+    "standard": "PLAT-10",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Key management practices (generation, storage, rotation, revocation) must be documented for sensitive assets.",
+    "patterns": [
+      "PAT-003",
+      "PAT-004",
+      "PAT-010",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-003.C06",
+      "PAT-004.C05",
+      "PAT-004.C08",
+      "PAT-010.C01",
+      "PAT-010.C02",
+      "PAT-010.C07"
+    ]
+  },
+  {
+    "id": "PLAT-10.R02",
+    "standard": "PLAT-10",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Key lifecycle events must be logged and auditable; logs must be retained per retention policy.",
+    "patterns": [
+      "PAT-003",
+      "PAT-004",
+      "PAT-010",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-003.C06",
+      "PAT-004.C05",
+      "PAT-004.C08",
+      "PAT-010.C01",
+      "PAT-010.C02",
+      "PAT-010.C07"
+    ]
+  },
+  {
+    "id": "PLAT-11.R01",
+    "standard": "PLAT-11",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Critical services should use approved standard baselines (images, runtimes) where available; baseline source should be documented.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C03"
+    ]
+  },
+  {
+    "id": "PLAT-11.R02",
+    "standard": "PLAT-11",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Deviations from standard baselines should be documented with justification and approved; deviations should be tracked.",
+    "patterns": [
+      "PAT-004"
+    ],
+    "checks": [
+      "PAT-004.C03"
+    ]
+  },
+  {
+    "id": "PLAT-12.R01",
+    "standard": "PLAT-12",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Patch and vulnerability remediation expectations should be defined for critical tiers; SLAs should be severity-based.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-12.R02",
+    "standard": "PLAT-12",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Patch compliance should be reported and tracked against SLAs; breaches should be escalated with remediation owners.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-13.R01",
+    "standard": "PLAT-13",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Each technology component of a critical system (operating system, runtime, database, middleware, framework) must have its version and its vendor or community support end date recorded.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "PLAT-13.R02",
+    "standard": "PLAT-13",
+    "key": "R02",
+    "obligation": "must",
+    "text": "A component must be upgraded or replaced before its support ends, or run past it only under a time-boxed waiver with compensating controls (GOV-03).",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-01.R01",
+    "standard": "SEC-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Authentication mechanism must be documented for each access path; mechanism must be appropriate to risk.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-007",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-001.C03",
+      "PAT-001.C04",
+      "PAT-001.C08",
+      "PAT-001.C12",
+      "PAT-002.C03",
+      "PAT-002.C06",
+      "PAT-002.C12",
+      "PAT-003.C03",
+      "PAT-003.C05",
+      "PAT-007.C01",
+      "PAT-007.C03"
+    ]
+  },
+  {
+    "id": "SEC-01.R02",
+    "standard": "SEC-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Authentication methods must be reviewed when access paths or risk profiles change; review must be evidenced.",
+    "patterns": [
+      "PAT-001",
+      "PAT-002",
+      "PAT-003",
+      "PAT-007",
+      "PAT-013",
+      "PAT-015",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-001.C03",
+      "PAT-001.C04",
+      "PAT-001.C08",
+      "PAT-001.C12",
+      "PAT-002.C03",
+      "PAT-002.C06",
+      "PAT-002.C12",
+      "PAT-003.C03",
+      "PAT-003.C05",
+      "PAT-007.C01",
+      "PAT-007.C03"
+    ]
+  },
+  {
+    "id": "SEC-02.R01",
+    "standard": "SEC-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Privileged access must be scoped to minimum required; grants must be documented and justified.",
+    "patterns": [
+      "PAT-007",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-007.C04"
+    ]
+  },
+  {
+    "id": "SEC-02.R02",
+    "standard": "SEC-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Privileged access must be reviewed on a defined cadence and revoked when no longer required; reviews must be evidenced.",
+    "patterns": [
+      "PAT-007",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-007.C04"
+    ]
+  },
+  {
+    "id": "SEC-03.R01",
+    "standard": "SEC-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Secrets must not be embedded in code or config; approved secrets management must be used.",
+    "patterns": [
+      "PAT-003",
+      "PAT-004",
+      "PAT-010",
+      "PAT-014",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-003.C06",
+      "PAT-004.C06",
+      "PAT-010.C01",
+      "PAT-010.C03",
+      "PAT-010.C04",
+      "PAT-010.C06",
+      "PAT-010.C09"
+    ]
+  },
+  {
+    "id": "SEC-03.R02",
+    "standard": "SEC-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Credentials must be rotated per policy and protected in transit and at rest; access must be auditable.",
+    "patterns": [
+      "PAT-003",
+      "PAT-004",
+      "PAT-010",
+      "PAT-014",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-003.C06",
+      "PAT-004.C06",
+      "PAT-010.C01",
+      "PAT-010.C03",
+      "PAT-010.C04",
+      "PAT-010.C06",
+      "PAT-010.C09"
+    ]
+  },
+  {
+    "id": "SEC-04.R01",
+    "standard": "SEC-04",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Vulnerability scanning should be performed for systems and applications; remediation SLAs should be defined.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-04.R02",
+    "standard": "SEC-04",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Scan results should be triaged and tracked through remediation; remediation status should be reportable.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-05.R01",
+    "standard": "SEC-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Risk assessment (and threat model where appropriate) must be performed for high-impact changes; output must be documented.",
+    "patterns": [
+      "PAT-006",
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-006.C02",
+      "PAT-007.C09"
+    ]
+  },
+  {
+    "id": "SEC-05.R02",
+    "standard": "SEC-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Assessment findings must be linked to remediation actions; remediation must be tracked to closure before release.",
+    "patterns": [
+      "PAT-006",
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-006.C02",
+      "PAT-007.C09"
+    ]
+  },
+  {
+    "id": "SEC-06.R01",
+    "standard": "SEC-06",
+    "key": "R01",
+    "obligation": "must",
+    "text": "DLP or egress controls must be implemented for regulated data flows; controls must be documented and appropriate to risk.",
+    "patterns": [
+      "PAT-005",
+      "PAT-007",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C04",
+      "PAT-005.C11",
+      "PAT-005.C12",
+      "PAT-007.C10"
+    ]
+  },
+  {
+    "id": "SEC-06.R02",
+    "standard": "SEC-06",
+    "key": "R02",
+    "obligation": "must",
+    "text": "DLP rules must be reviewed on a defined cadence to reflect classification or regulatory changes; review must be evidenced.",
+    "patterns": [
+      "PAT-005",
+      "PAT-007",
+      "PAT-014",
+      "PAT-015",
+      "PAT-016",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-005.C04",
+      "PAT-005.C11",
+      "PAT-005.C12",
+      "PAT-007.C10"
+    ]
+  },
+  {
+    "id": "SEC-07.R01",
+    "standard": "SEC-07",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Security-relevant logs and audit trails must be produced for critical assets; scope must support investigation and response.",
+    "patterns": [
+      "PAT-016",
+      "PAT-017",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-07.R02",
+    "standard": "SEC-07",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Audit trail integrity must be protected against tampering or deletion; retention must meet regulatory and operational requirements.",
+    "patterns": [
+      "PAT-016",
+      "PAT-017",
+      "PAT-018",
+      "PAT-019"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-08.R01",
+    "standard": "SEC-08",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Security testing appropriate to risk should be performed for high-impact application changes; scope should be documented.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-08.R02",
+    "standard": "SEC-08",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Testing findings should be tracked and remediated before production release; remediation should be evidenced.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-09.R01",
+    "standard": "SEC-09",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Vulnerability remediation SLAs should be defined for critical tiers; SLAs should be severity-based.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-09.R02",
+    "standard": "SEC-09",
+    "key": "R02",
+    "obligation": "should",
+    "text": "SLA adherence should be reported; breaches should be escalated with assigned remediation owners and target dates.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-10.R01",
+    "standard": "SEC-10",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Secrets for critical systems must be centrally managed; rotation must occur per defined schedule commensurate with risk.",
+    "patterns": [
+      "PAT-004",
+      "PAT-010",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-004.C06",
+      "PAT-004.C08",
+      "PAT-010.C01",
+      "PAT-010.C02",
+      "PAT-010.C05",
+      "PAT-010.C08",
+      "PAT-010.C09"
+    ]
+  },
+  {
+    "id": "SEC-10.R02",
+    "standard": "SEC-10",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Rotation schedules and access logs must be auditable; logs must be retained per retention policy.",
+    "patterns": [
+      "PAT-004",
+      "PAT-010",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-004.C06",
+      "PAT-004.C08",
+      "PAT-010.C01",
+      "PAT-010.C02",
+      "PAT-010.C05",
+      "PAT-010.C08",
+      "PAT-010.C09"
+    ]
+  },
+  {
+    "id": "SEC-11.R01",
+    "standard": "SEC-11",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Use of regulated data in non-production should be justified and documented; masking, synthetic data, or equivalent controls should be applied.",
+    "patterns": [
+      "PAT-005",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C12"
+    ]
+  },
+  {
+    "id": "SEC-11.R02",
+    "standard": "SEC-11",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Non-production environments should apply access controls equivalent to production; controls should be verified.",
+    "patterns": [
+      "PAT-005",
+      "PAT-017"
+    ],
+    "checks": [
+      "PAT-005.C12"
+    ]
+  },
+  {
+    "id": "SEC-12.R01",
+    "standard": "SEC-12",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Key lifecycle controls (generation, storage, rotation, revocation, access) should be documented and followed for sensitive assets.",
+    "patterns": [
+      "PAT-010",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-010.C05",
+      "PAT-010.C07"
+    ]
+  },
+  {
+    "id": "SEC-12.R02",
+    "standard": "SEC-12",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Key rotation and revocation events should be logged and auditable; logs should be retained per retention policy.",
+    "patterns": [
+      "PAT-010",
+      "PAT-019"
+    ],
+    "checks": [
+      "PAT-010.C05",
+      "PAT-010.C07"
+    ]
+  },
+  {
+    "id": "SEC-13.R01",
+    "standard": "SEC-13",
+    "key": "R01",
+    "obligation": "must",
+    "text": "MFA must be enforced for privileged access paths where supported by the platform; enforcement must be documented.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C05"
+    ]
+  },
+  {
+    "id": "SEC-13.R02",
+    "standard": "SEC-13",
+    "key": "R02",
+    "obligation": "must",
+    "text": "MFA enforcement must be verified during access reviews and audit cycles; verification must be evidenced.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C05"
+    ]
+  },
+  {
+    "id": "SEC-14.R01",
+    "standard": "SEC-14",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Workforce access to third-party SaaS handling enterprise data must use enterprise federated identity through an approved IdP.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-14.R02",
+    "standard": "SEC-14",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Local SaaS-native accounts must be disabled or tightly controlled as exception-only break-glass access; privileged paths must enforce MFA and periodic review.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-15.R01",
+    "standard": "SEC-15",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Workforce, contractor, service, and privileged identities must have an authoritative source, accountable owner, and lifecycle process covering creation, modification, suspension, and removal.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C02",
+      "PAT-007.C04"
+    ]
+  },
+  {
+    "id": "SEC-15.R02",
+    "standard": "SEC-15",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Joiner, mover, leaver, and role-change events must trigger timely access updates; deprovisioning and high-risk access removal must be evidenced.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C02",
+      "PAT-007.C04"
+    ]
+  },
+  {
+    "id": "SEC-16.R01",
+    "standard": "SEC-16",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Access to critical systems, regulated data, privileged roles, and high-risk entitlements must be certified on a defined cadence by accountable owners.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C07",
+      "PAT-007.C08"
+    ]
+  },
+  {
+    "id": "SEC-16.R02",
+    "standard": "SEC-16",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Certification outcomes must be evidenced, remediation must be tracked to closure, and access no longer required must be revoked within a defined timeframe.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C07",
+      "PAT-007.C08"
+    ]
+  },
+  {
+    "id": "SEC-17.R01",
+    "standard": "SEC-17",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Privileged access to critical systems, production environments, security tools, regulated data stores, and identity platforms must use an approved PAM capability or documented equivalent control.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C06"
+    ]
+  },
+  {
+    "id": "SEC-17.R02",
+    "standard": "SEC-17",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Break-glass access must be exceptional, time-bound, strongly authenticated, logged, reviewed after use, and periodically tested.",
+    "patterns": [
+      "PAT-007"
+    ],
+    "checks": [
+      "PAT-007.C01",
+      "PAT-007.C06"
+    ]
+  },
+  {
+    "id": "SEC-18.R01",
+    "standard": "SEC-18",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Every deployable artifact of a critical system must be built by an automated, version-controlled pipeline that produces signed provenance naming its source revision and build inputs.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-18.R02",
+    "standard": "SEC-18",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Every such artifact must have a machine-readable software bill of materials, generated at build time and retained with the artifact.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-19.R01",
+    "standard": "SEC-19",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Third-party and open-source components must be resolved from approved, organization-controlled repositories or mirrors, not fetched directly from public sources at build time.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "SEC-19.R02",
+    "standard": "SEC-19",
+    "key": "R02",
+    "obligation": "must",
+    "text": "A component must be assessed for known vulnerabilities, licence and maintenance status before its first use in a critical system.",
+    "patterns": [
+      "PAT-023"
+    ],
+    "checks": []
+  },
+  {
+    "id": "VEND-01.R01",
+    "standard": "VEND-01",
+    "key": "R01",
+    "obligation": "must",
+    "text": "External service dependencies must be recorded in the vendor catalog with owner assigned; records must be complete.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-014",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-006.C01",
+      "PAT-011.C01",
+      "PAT-011.C11"
+    ]
+  },
+  {
+    "id": "VEND-01.R02",
+    "standard": "VEND-01",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Ownership must be discoverable and updated when vendor relationship or responsibility changes.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-014",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-006.C01",
+      "PAT-011.C01",
+      "PAT-011.C11"
+    ]
+  },
+  {
+    "id": "VEND-02.R01",
+    "standard": "VEND-02",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Supplier agreements must include information security requirements commensurate with risk; requirements must be documented.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-006.C04",
+      "PAT-011.C01",
+      "PAT-011.C04",
+      "PAT-011.C12"
+    ]
+  },
+  {
+    "id": "VEND-02.R02",
+    "standard": "VEND-02",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Security requirements must be reviewed when agreements are renewed or materially changed; review must be evidenced.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-006.C04",
+      "PAT-011.C01",
+      "PAT-011.C04",
+      "PAT-011.C12"
+    ]
+  },
+  {
+    "id": "VEND-03.R01",
+    "standard": "VEND-03",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Supplier services must be monitored per criticality; monitoring scope and cadence must be documented.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-014"
+    ],
+    "checks": [
+      "PAT-006.C06",
+      "PAT-011.C08",
+      "PAT-011.C09"
+    ]
+  },
+  {
+    "id": "VEND-03.R02",
+    "standard": "VEND-03",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Vendor-initiated changes must be assessed for impact before acceptance; assessment and approval must be recorded.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-014"
+    ],
+    "checks": [
+      "PAT-006.C06",
+      "PAT-011.C08",
+      "PAT-011.C09"
+    ]
+  },
+  {
+    "id": "VEND-04.R01",
+    "standard": "VEND-04",
+    "key": "R01",
+    "obligation": "should",
+    "text": "ICT supply chain risk assessment should be performed for critical vendors; findings should be documented.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-04.R02",
+    "standard": "VEND-04",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Risk assessments should be reviewed when vendor relationships or criticality change; review should be evidenced.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-05.R01",
+    "standard": "VEND-05",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Exit or offboarding plans must be documented for critical external dependencies; plans must be actionable.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-006.C02",
+      "PAT-011.C02",
+      "PAT-011.C03"
+    ]
+  },
+  {
+    "id": "VEND-05.R02",
+    "standard": "VEND-05",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Exit plans must be tested or reviewed on a defined cadence; test or review outcomes must be recorded.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-006.C02",
+      "PAT-011.C02",
+      "PAT-011.C03"
+    ]
+  },
+  {
+    "id": "VEND-06.R01",
+    "standard": "VEND-06",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Third-party component inventory should be maintained for critical systems; inventory should support vulnerability response.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-011.C11"
+    ]
+  },
+  {
+    "id": "VEND-06.R02",
+    "standard": "VEND-06",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Component inventories should be updated when dependencies change or vulnerabilities are disclosed; updates should be traceable.",
+    "patterns": [
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-011.C11"
+    ]
+  },
+  {
+    "id": "VEND-07.R01",
+    "standard": "VEND-07",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Supplier relationships should be inventoried and risk-tiered; tier should drive oversight requirements and be documented.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-006.C01",
+      "PAT-006.C06",
+      "PAT-011.C01",
+      "PAT-011.C11"
+    ]
+  },
+  {
+    "id": "VEND-07.R02",
+    "standard": "VEND-07",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Risk tiering should be reviewed on a defined cadence and updated when vendor criticality evolves; changes should be recorded.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-006.C01",
+      "PAT-006.C06",
+      "PAT-011.C01",
+      "PAT-011.C11"
+    ]
+  },
+  {
+    "id": "VEND-08.R01",
+    "standard": "VEND-08",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Service levels, support expectations, and escalation paths should be defined for critical vendor dependencies; terms should be documented.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-006.C02",
+      "PAT-011.C01"
+    ]
+  },
+  {
+    "id": "VEND-08.R02",
+    "standard": "VEND-08",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Service level performance should be monitored and reported to relationship owners; breaches should be escalated with remediation.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011",
+      "PAT-018"
+    ],
+    "checks": [
+      "PAT-006.C02",
+      "PAT-011.C01"
+    ]
+  },
+  {
+    "id": "VEND-09.R01",
+    "standard": "VEND-09",
+    "key": "R01",
+    "obligation": "must",
+    "text": "Data return and deletion expectations must be documented for vendors storing or processing regulated data; expectations must be verifiable.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-006.C03",
+      "PAT-006.C05",
+      "PAT-011.C04",
+      "PAT-011.C10",
+      "PAT-011.C12"
+    ]
+  },
+  {
+    "id": "VEND-09.R02",
+    "standard": "VEND-09",
+    "key": "R02",
+    "obligation": "must",
+    "text": "Data handling expectations must be verified during contract exit or renewal; verification must be evidenced.",
+    "patterns": [
+      "PAT-006",
+      "PAT-011"
+    ],
+    "checks": [
+      "PAT-006.C03",
+      "PAT-006.C05",
+      "PAT-011.C04",
+      "PAT-011.C10",
+      "PAT-011.C12"
+    ]
+  },
+  {
+    "id": "VEND-10.R01",
+    "standard": "VEND-10",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Continuity expectations (BCP/DR posture) should be documented for critical vendor services; expectations should be in agreements.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-10.R02",
+    "standard": "VEND-10",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Continuity should be validated periodically through vendor attestation or testing; validation should be evidenced.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-11.R01",
+    "standard": "VEND-11",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Key subprocessors and downstream dependencies should be disclosed for critical vendors; disclosure should be documented.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-11.R02",
+    "standard": "VEND-11",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Subprocessor changes should be communicated and assessed for impact; assessment and approval should be recorded.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-12.R01",
+    "standard": "VEND-12",
+    "key": "R01",
+    "obligation": "should",
+    "text": "Change notification expectations (material changes, outages, security events) should be defined for critical vendor services.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  },
+  {
+    "id": "VEND-12.R02",
+    "standard": "VEND-12",
+    "key": "R02",
+    "obligation": "should",
+    "text": "Notification expectations should be documented in the vendor agreement and communicated to relationship owners.",
+    "patterns": [
+      "PAT-006"
+    ],
+    "checks": [
+      "PAT-006.C02"
+    ]
+  }
+]

@@ -1,0 +1,291 @@
+[
+  {
+    "id": "PAT-005.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "DATA-01",
+      "DATA-04",
+      "DATA-08"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Required capture fields (minimum): Source system and dataset(s) extracted; Target store and dataset(s) produced; Pipeline ownership (owner, steward); Classification of source and target; Lineage reference (catalog entry or documentation); Quality expectations defined; Retention/disposal policy for target datasets; Document extraction frequency and expected data volume",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-005.C02",
+    "title": "The systems exist, and only the declared data elements are extracted",
+    "standards": [
+      "DATA-03",
+      "DATA-05"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Identify the source system, data elements to extract, target store, and business purpose",
+    "rules": [
+      "catalog_ref",
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C03",
+    "title": "Analytics never query the operational source",
+    "standards": [
+      "DATA-09",
+      "DATA-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Operational source is not directly queried by analytical consumers; Workload isolation: analytical extraction must not query production directly (use CDC, read replica, or export); direct extraction is acceptable with documented off-peak scheduling and monitoring of source impact",
+    "rules": [
+      "claim_schema",
+      "dbt_manifest",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-005.C04",
+    "title": "Classification carries from the source to every target",
+    "standards": [
+      "DATA-02",
+      "SEC-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Classification on target is at least as strict as source; Classification inheritance: data that is Confidential at the source is Confidential at the target unless explicitly declassified through masking/anonymization",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C05",
+    "title": "The stores that hold the data are encrypted at rest",
+    "standards": [
+      "PLAT-04"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Encryption at rest enabled on all target stores; Encryption at rest on all stores containing regulated data",
+    "rules": [
+      "consistency",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-005.C06",
+    "title": "Every target is built by code, with idempotent writes",
+    "standards": [
+      "OPS-05",
+      "DATA-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Transformations in version control (SQL/code, not manual); failed batches should be retried with idempotent writes",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C07",
+    "title": "A quality gate runs before every target is built",
+    "standards": [
+      "DATA-11"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Quality gate before promotion to the target; Define expectations: schema conformance, completeness (null rates), range/value checks, row count thresholds; Quality checks run automatically before data is promoted to the target",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C08",
+    "title": "The quality gate has run, and passed",
+    "standards": [
+      "DATA-11"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "build",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Quality gate exists and has been executed",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C09",
+    "title": "Lineage runs from the declared sources to every target",
+    "standards": [
+      "DATA-10",
+      "DATA-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Lineage is documented and discoverable; Lineage documented (source → target, including intermediate steps)",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C10",
+    "title": "Regulated targets, and the raw data, have a retention period",
+    "standards": [
+      "DATA-08"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Retention policy exists for regulated target datasets; Retain raw data only long enough for transformation and debugging",
+    "rules": [
+      "dbt_manifest",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-005.C11",
+    "title": "Access to each target is scoped to its intended consumers",
+    "standards": [
+      "DATA-07",
+      "SEC-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Maintain access controls aligned to the output classification; Access control: target store access must be scoped to the intended consumers; broader access requires classification review",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C12",
+    "title": "Regulated fields are masked",
+    "standards": [
+      "SEC-11",
+      "SEC-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Apply masking/tokenization for regulated fields if the target has broader access; Non-production data: if pipeline outputs are used in dev/test, regulated fields must be masked or synthetic (SEC-11)",
+    "rules": [
+      "dbt_manifest"
+    ]
+  },
+  {
+    "id": "PAT-005.C13",
+    "title": "Freshness and pipeline failures are monitored",
+    "standards": [
+      "OPS-02"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Freshness: alert when data hasn't been updated within expected SLA; Pipeline health: success/failure, duration, row counts",
+    "rules": [
+      "dbt_manifest",
+      "alerts_defined"
+    ]
+  },
+  {
+    "id": "PAT-005.C14",
+    "title": "No credentials in source",
+    "standards": [
+      "DATA-07"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Secrets management: pipeline credentials (database passwords, API tokens) must not be in source code; use secret store",
+    "rules": [
+      "no_secrets"
+    ]
+  },
+  {
+    "id": "PAT-005.C15",
+    "title": "Ownership agrees across the claim, the catalog and the models",
+    "standards": [
+      "DATA-01"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Assign pipeline ownership (who maintains it, who is the data steward for the output)",
+    "rules": [
+      "dbt_manifest",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-005.C16",
+    "title": "The catalog entry and the dashboard resolve",
+    "standards": [
+      "DATA-10",
+      "OPS-02"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Data catalog / lineage entry; Monitoring dashboard link",
+    "rules": [
+      "links_resolve"
+    ]
+  }
+]

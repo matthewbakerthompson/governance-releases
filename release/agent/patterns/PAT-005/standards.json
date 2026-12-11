@@ -1,0 +1,450 @@
+[
+  {
+    "id": "DATA-01",
+    "title": "Data ownership and stewardship must be defined",
+    "derived_principles": [
+      {
+        "id": "DEA-01",
+        "title": "Treat data as a shared enterprise asset"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "`data_owner_org_id` and `data_steward_org_id` must be populated in the data catalog for every data asset."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Owner and steward metadata must be discoverable and updated when responsibilities change."
+      }
+    ]
+  },
+  {
+    "id": "DATA-02",
+    "title": "Data must be classified and handled appropriately",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Classification must be recorded in the data catalog; handling controls must be documented per classification tier."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Classification and handling rules must be reviewed when regulatory or risk context changes."
+      }
+    ]
+  },
+  {
+    "id": "DATA-03",
+    "title": "Authoritative sources of data must be identified",
+    "derived_principles": [
+      {
+        "id": "DEA-01",
+        "title": "Treat data as a shared enterprise asset"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Authoritative sources must be recorded in the data catalog for key data elements."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Overrides by downstream systems must be documented with justification and approved by data owners."
+      }
+    ]
+  },
+  {
+    "id": "DATA-04",
+    "title": "Data movement must be intentional and documented",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data flows must be documented with source, destination, purpose, and frequency; ad hoc replication is prohibited."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Movement changes must be approved by data owners and reflected in lineage documentation."
+      }
+    ]
+  },
+  {
+    "id": "DATA-05",
+    "title": "Data duplication must be minimized and understood",
+    "derived_principles": [
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Duplication must be justified and documented; sync and reconciliation responsibilities must be assigned."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Duplicate instances must be inventoried with clear ownership and refresh cadence."
+      }
+    ]
+  },
+  {
+    "id": "DATA-07",
+    "title": "Data access must be controlled and appropriate",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Access controls must be role- or purpose-based and aligned to classification; grants must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Access must be reviewed on a defined cadence and revoked when no longer required; reviews must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "DATA-08",
+    "title": "Data retention and disposal must be managed",
+    "derived_principles": [
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Retention periods and disposal procedures must be documented and aligned with legal, regulatory, and business requirements."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Disposal must be executed per schedule; retention beyond defined periods requires documented justification."
+      }
+    ]
+  },
+  {
+    "id": "DATA-09",
+    "title": "Analytical and operational data uses must be delineated",
+    "derived_principles": [
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Operational and analytical use cases must be documented and separated where scale, performance, or risk requires."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Analytical workloads must have isolation controls to prevent adverse impact on operational systems; controls must be verified."
+      }
+    ]
+  },
+  {
+    "id": "DATA-10",
+    "title": "Data lineage and traceability must be supported where required",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Lineage must be documented for critical data assets and support audit, investigation, and impact analysis."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Lineage documentation must be maintained when data flows change and accessible to authorized stakeholders."
+      }
+    ]
+  },
+  {
+    "id": "DATA-11",
+    "title": "Data quality expectations should be defined for critical datasets",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Quality expectations (e.g., completeness, accuracy, timeliness) should be defined and monitored for critical datasets."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Breaches should be reported to data owners with assigned remediation owners and tracked to closure."
+      }
+    ]
+  },
+  {
+    "id": "OPS-02",
+    "title": "Critical systems must have monitoring alerting and log retention",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Monitoring and alerting must be configured for critical systems; log retention must support audit and incident response."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Alert thresholds and log retention periods must be documented and reviewed on a defined cadence."
+      }
+    ]
+  },
+  {
+    "id": "OPS-05",
+    "title": "Operational changes must be automated and traceable",
+    "derived_principles": [
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Deployments and configuration changes must be traceable (e.g., change ticket, pipeline run); automation is preferred for critical services."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Manual changes must be documented with justification and approver; records must be retained for audit."
+      }
+    ]
+  },
+  {
+    "id": "SEC-06",
+    "title": "Data leakage prevention controls must exist for regulated flows",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "DLP or egress controls must be implemented for regulated data flows; controls must be documented and appropriate to risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "DLP rules must be reviewed on a defined cadence to reflect classification or regulatory changes; review must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-11",
+    "title": "Regulated data should not be used in non-production without controls",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Use of regulated data in non-production should be justified and documented; masking, synthetic data, or equivalent controls should be applied."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Non-production environments should apply access controls equivalent to production; controls should be verified."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-04",
+    "title": "Sensitive data stores must use encryption at rest",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Encryption at rest must be enabled for data stores handling regulated or sensitive data; implementation must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Encryption must be verified during deployment and reviewed on a defined cadence; verification must be evidenced."
+      }
+    ]
+  }
+]

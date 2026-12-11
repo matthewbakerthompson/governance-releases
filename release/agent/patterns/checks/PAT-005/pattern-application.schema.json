@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-005/pattern-application.schema.json",
+  "title": "PAT-005 pattern_application claim",
+  "description": "The section 7 capture fields of PAT-005 as a schema. Each $defs entry is one check: complete (C01), isolation (C03).",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "classification": { "enum": ["Public", "Internal", "Confidential", "Restricted"] },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["pattern_id", "implementation_name", "change_reference", "implementation_owner_org_id", "purpose", "ownership", "pipeline", "source", "extraction", "target", "lineage", "observability"],
+          "properties": {
+            "pattern_id": { "const": "PAT-005" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "purpose": { "$ref": "#/$defs/filled" },
+            "ownership": {
+              "type": "object",
+              "required": ["owner", "steward"],
+              "properties": { "owner": { "$ref": "#/$defs/filled" }, "steward": { "$ref": "#/$defs/filled" } }
+            },
+            "pipeline": {
+              "type": "object",
+              "required": ["name", "repository"],
+              "properties": { "name": { "$ref": "#/$defs/filled" }, "repository": { "$ref": "#/$defs/filled" } }
+            },
+            "source": {
+              "type": "object",
+              "required": ["system", "classification", "datasets"],
+              "properties": {
+                "system": { "$ref": "#/$defs/filled" },
+                "classification": { "$ref": "#/$defs/classification" },
+                "datasets": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "elements"],
+                    "properties": {
+                      "name": { "$ref": "#/$defs/filled" },
+                      "elements": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } }
+                    }
+                  }
+                }
+              }
+            },
+            "extraction": {
+              "type": "object",
+              "required": ["method", "frequency", "expected_volume", "landing"],
+              "properties": {
+                "method": { "enum": ["cdc", "read_replica", "export", "direct"] },
+                "frequency": { "$ref": "#/$defs/filled" },
+                "expected_volume": { "$ref": "#/$defs/filled" },
+                "landing": {
+                  "type": "object",
+                  "required": ["store", "database", "schema", "encryption_at_rest", "raw_retention_days"],
+                  "properties": {
+                    "store": { "$ref": "#/$defs/filled" },
+                    "database": { "$ref": "#/$defs/filled" },
+                    "schema": { "$ref": "#/$defs/filled" },
+                    "encryption_at_rest": { "$ref": "#/$defs/filled" },
+                    "raw_retention_days": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              }
+            },
+            "target": {
+              "type": "object",
+              "required": ["store", "schema", "encryption_at_rest", "datasets"],
+              "properties": {
+                "store": { "$ref": "#/$defs/filled" },
+                "schema": { "$ref": "#/$defs/filled" },
+                "encryption_at_rest": { "$ref": "#/$defs/filled" },
+                "datasets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/dataset" } }
+              }
+            },
+            "lineage": {
+              "type": "object",
+              "required": ["catalog_entry"],
+              "properties": { "catalog_entry": { "$ref": "#/$defs/filled" } }
+            },
+            "observability": {
+              "type": "object",
+              "required": ["freshness_sla_hours", "dashboard_link"],
+              "properties": {
+                "freshness_sla_hours": { "type": "integer", "minimum": 1 },
+                "dashboard_link": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "required": ["name", "classification", "consumers", "expectations"],
+      "properties": {
+        "name": { "$ref": "#/$defs/filled" },
+        "classification": { "$ref": "#/$defs/classification" },
+        "declassification": {
+          "type": "object",
+          "required": ["method", "reference"],
+          "properties": {
+            "method": { "enum": ["masking", "anonymization", "aggregation"] },
+            "reference": { "$ref": "#/$defs/filled" }
+          }
+        },
+        "consumers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } },
+        "retention_days": { "type": "integer", "minimum": 1 },
+        "disposal": { "$ref": "#/$defs/filled" },
+        "expectations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "enum": ["unique", "not_null", "accepted_values", "values_between", "row_count_between"] },
+              "column": { "$ref": "#/$defs/filled" }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "classification": { "enum": ["Confidential", "Restricted"] } }, "required": ["classification"] },
+      "then": { "required": ["retention_days", "disposal"] }
+    },
+    "isolation": {
+      "description": "Extraction does not load the operational system: CDC, a read replica or an export; a direct read needs off-peak scheduling and monitoring of its impact on the source.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["extraction"],
+          "properties": {
+            "extraction": {
+              "type": "object",
+              "required": ["method"],
+              "properties": { "method": { "enum": ["cdc", "read_replica", "export", "direct"] } },
+              "if": { "properties": { "method": { "const": "direct" } }, "required": ["method"] },
+              "then": {
+                "required": ["off_peak_schedule", "source_impact_monitoring"],
+                "properties": {
+                  "off_peak_schedule": { "$ref": "#/$defs/filled" },
+                  "source_impact_monitoring": { "$ref": "#/$defs/filled" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "GOV-10",
+    "title": "Critical asset records must be reviewed on a defined cadence",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Critical asset records must be reviewed on a defined cadence; review completion must be evidenced."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Review outcomes must be documented; identified gaps must have assigned remediation owners and target dates."
+      }
+    ]
+  },
+  {
+    "id": "OPS-06",
+    "title": "Compliance verification should be continuous for critical assets",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Critical assets should be subject to continuous or frequent compliance checks for high-impact controls."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Compliance drift should be reported with assigned remediation owners and remediated within defined timelines."
+      }
+    ]
+  }
+]

@@ -1,0 +1,275 @@
+[
+  {
+    "id": "GOV-01",
+    "title": "Eligible changes must undergo standards evaluation",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Standards evaluation must be performed at intake for all eligible changes; the evaluation outcome and whether permitting is required must be recorded."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Evaluation outcomes must be traceable to the originating change request and retained for audit."
+      }
+    ]
+  },
+  {
+    "id": "GOV-02",
+    "title": "Permitting must be used when deviations are required",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Changes that fail gating standards must be routed to ARB permitting before proceeding."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Permitting decisions must be documented with rationale, conditions, and remediation timelines; records must be retained."
+      }
+    ]
+  },
+  {
+    "id": "GOV-03",
+    "title": "Waivers must be explicit approved and time-boxed",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Waivers must be explicitly approved by the designated role and include an expiry date; approval must be evidenced."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Expired waivers must trigger re-evaluation or remediation; status must be tracked in the exception register."
+      }
+    ]
+  },
+  {
+    "id": "GOV-04",
+    "title": "Governance evidence must be retained for auditability",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Governance and compliance evidence must be retained per defined retention periods for audit and learning."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Evidence must be indexed and retrievable within the required timeframe; retrieval capability must be verified periodically."
+      }
+    ]
+  },
+  {
+    "id": "GOV-05",
+    "title": "Standards and reference catalogs must be versioned and reviewed",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Standards and reference catalogs must be versioned; review cadence must be defined and followed."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "External references must be kept current; outdated references must be updated or deprecated with documented rationale."
+      }
+    ]
+  },
+  {
+    "id": "GOV-06",
+    "title": "Standards compliance should be measurable",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Compliance metrics should be defined per standard and tracked; results should be reportable."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Trends should be reviewed to improve patterns and reduce governance friction; findings should inform standards maintenance."
+      }
+    ]
+  },
+  {
+    "id": "GOV-07",
+    "title": "Eligible work should prefer approved patterns",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Approved patterns should be consulted for common solution types; pattern use or deviation should be recorded at intake."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Deviations from approved patterns should be justified and documented; justification should be retained for review."
+      }
+    ]
+  },
+  {
+    "id": "GOV-09",
+    "title": "Standards evaluation should be packaged by change type",
+    "derived_principles": [
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Evaluation checklists should be packaged by change type; each change type should have a defined evaluation scope."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Change type packaging should be reviewed on a defined cadence to reflect evolving risk and delivery patterns."
+      }
+    ]
+  },
+  {
+    "id": "GOV-11",
+    "title": "Exceptions must be recorded in a centralized register",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Exceptions and waivers must be recorded in the centralized register with expiry date and owner."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "The exception register must be reviewed on a defined cadence; expired or unresolved entries must be escalated for action."
+      }
+    ]
+  },
+  {
+    "id": "GOV-12",
+    "title": "Standards ownership and maintenance responsibilities must be explicit",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Each standard must have documented owner, approver, and reviewer roles; responsibilities must be discoverable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Ownership changes must be communicated and reflected in the standards catalog within a defined timeframe."
+      }
+    ]
+  }
+]

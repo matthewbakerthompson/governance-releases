@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-003/pattern-application.schema.json",
+  "title": "PAT-003 pattern_application claim",
+  "description": "The section 7 capture fields of PAT-003 as a schema, and the file contract. Each $defs entry is one check: complete (C01), sensitive (C03), file_contract (C04, validates contracts/file-contract.yaml), access (C05), keys (C06), failure_handling (C07), idempotency (C08), monitoring (C09), retention (C10), lifecycle (C13), lineage (C16).",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "regulated": {
+      "properties": { "interface_record": { "properties": { "data_classification": { "enum": ["Confidential", "Restricted"] } }, "required": ["data_classification"] } },
+      "required": ["interface_record"]
+    },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["pattern_id", "implementation_name", "change_reference", "implementation_owner_org_id", "systems", "interface_record"],
+          "properties": {
+            "pattern_id": { "const": "PAT-003" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "systems": {
+              "type": "object",
+              "required": ["producer_system_id", "consumer_system_id", "platform_service_dependencies"],
+              "properties": {
+                "producer_system_id": { "$ref": "#/$defs/filled" },
+                "consumer_system_id": { "$ref": "#/$defs/filled" },
+                "platform_service_dependencies": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } }
+              }
+            },
+            "interface_record": {
+              "type": "object",
+              "required": ["interface_id", "from_system", "to_system", "owner_org_id", "status", "protocol", "frequency", "direction", "data_classification", "contract_reference", "contract_version"],
+              "properties": {
+                "interface_id": { "$ref": "#/$defs/filled" },
+                "from_system": { "$ref": "#/$defs/filled" },
+                "to_system": { "$ref": "#/$defs/filled" },
+                "owner_org_id": { "$ref": "#/$defs/filled" },
+                "status": { "enum": ["Proposed", "Active", "Deprecated", "Retired"] },
+                "protocol": { "$ref": "#/$defs/filled" },
+                "frequency": { "$ref": "#/$defs/filled" },
+                "direction": { "$ref": "#/$defs/filled" },
+                "data_classification": { "enum": ["Public", "Internal", "Confidential", "Restricted"] },
+                "contract_reference": { "$ref": "#/$defs/filled" },
+                "contract_version": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sensitive": {
+      "description": "A regulated or sensitive feed declares its authentication, and encryption in transit and at rest, in landing and archive.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": { "$ref": "#/$defs/regulated" },
+          "then": {
+            "required": ["security"],
+            "properties": {
+              "interface_record": { "required": ["auth_method"], "properties": { "auth_method": { "$ref": "#/$defs/filled" } } },
+              "security": {
+                "type": "object",
+                "required": ["encryption_in_transit", "encryption_at_rest"],
+                "properties": {
+                  "encryption_in_transit": { "const": true },
+                  "encryption_at_rest": {
+                    "type": "object",
+                    "required": ["landing", "archive"],
+                    "properties": { "landing": { "const": true }, "archive": { "const": true } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "file_contract": {
+      "description": "The file contract: schema, encoding, naming with a stable file identifier, delivery semantics and a checksum mechanism, versioned.",
+      "type": "object",
+      "required": ["interface_id", "version", "classification", "format", "fields", "naming", "delivery", "checksum"],
+      "properties": {
+        "interface_id": { "$ref": "#/$defs/filled" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "classification": { "enum": ["Public", "Internal", "Confidential", "Restricted"] },
+        "format": {
+          "type": "object",
+          "required": ["type", "encoding", "compression"],
+          "properties": {
+            "type": { "$ref": "#/$defs/filled" },
+            "encoding": { "$ref": "#/$defs/filled" },
+            "compression": { "$ref": "#/$defs/filled" }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "type"],
+            "properties": { "name": { "$ref": "#/$defs/filled" }, "type": { "$ref": "#/$defs/filled" } }
+          }
+        },
+        "naming": {
+          "type": "object",
+          "required": ["pattern", "file_id"],
+          "properties": { "pattern": { "$ref": "#/$defs/filled" }, "file_id": { "$ref": "#/$defs/filled" } }
+        },
+        "delivery": {
+          "type": "object",
+          "required": ["mode", "watermark", "late_arrivals"],
+          "properties": {
+            "mode": { "enum": ["full", "delta"] },
+            "watermark": { "$ref": "#/$defs/filled" },
+            "late_arrivals": { "$ref": "#/$defs/filled" }
+          }
+        },
+        "checksum": {
+          "type": "object",
+          "required": ["mechanism", "algorithm"],
+          "properties": { "mechanism": { "$ref": "#/$defs/filled" }, "algorithm": { "$ref": "#/$defs/filled" } }
+        }
+      }
+    },
+    "access": {
+      "description": "The producer may only write and the consumer only read, each limited to a path or prefix.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["access"],
+          "properties": {
+            "access": {
+              "type": "array",
+              "allOf": [
+                { "contains": { "description": "a producer entry", "properties": { "role": { "const": "producer" } }, "required": ["role"] } },
+                { "contains": { "description": "a consumer entry", "properties": { "role": { "const": "consumer" } }, "required": ["role"] } }
+              ],
+              "items": {
+                "type": "object",
+                "required": ["identity", "role", "permissions", "prefix"],
+                "properties": {
+                  "identity": { "$ref": "#/$defs/filled" },
+                  "role": { "enum": ["producer", "consumer"] },
+                  "prefix": { "$ref": "#/$defs/filled" }
+                },
+                "allOf": [
+                  { "if": { "properties": { "role": { "const": "producer" } } }, "then": { "properties": { "permissions": { "const": ["write"] } } } },
+                  { "if": { "properties": { "role": { "const": "consumer" } } }, "then": { "properties": { "permissions": { "const": ["read"] } } } }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "keys": {
+      "description": "Credentials live in the approved secret store; a sensitive feed names its KMS key.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["security"],
+          "properties": {
+            "security": { "type": "object", "required": ["secrets_management_approach"], "properties": { "secrets_management_approach": { "$ref": "#/$defs/filled" } } }
+          },
+          "if": { "$ref": "#/$defs/regulated" },
+          "then": {
+            "properties": {
+              "security": { "required": ["kms_key_reference"], "properties": { "kms_key_reference": { "$ref": "#/$defs/filled" } } }
+            }
+          }
+        }
+      }
+    },
+    "failure_handling": {
+      "description": "Checksums are validated before processing, invalid files go to quarantine with an escalation path, and retries are bounded.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["reliability_controls"],
+          "properties": {
+            "reliability_controls": {
+              "type": "object",
+              "required": ["checksum_validation", "quarantine", "retry_policy"],
+              "properties": {
+                "checksum_validation": { "$ref": "#/$defs/filled" },
+                "quarantine": {
+                  "type": "object",
+                  "required": ["location", "escalation"],
+                  "properties": { "location": { "$ref": "#/$defs/filled" }, "escalation": { "$ref": "#/$defs/filled" } }
+                },
+                "retry_policy": {
+                  "type": "object",
+                  "required": ["max_attempts"],
+                  "properties": { "max_attempts": { "type": "integer", "minimum": 1 } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "idempotency": {
+      "description": "Processing is keyed on a stable file identifier, with its state recorded.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["reliability_controls"],
+          "properties": {
+            "reliability_controls": {
+              "type": "object",
+              "required": ["file_id", "idempotency_strategy"],
+              "properties": { "file_id": { "$ref": "#/$defs/filled" }, "idempotency_strategy": { "$ref": "#/$defs/filled" } }
+            }
+          }
+        }
+      }
+    },
+    "monitoring": {
+      "description": "A critical feed has a dashboard, an alert policy, a runbook and log retention.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["observability"],
+          "properties": {
+            "observability": {
+              "type": "object",
+              "required": ["dashboard_link", "alert_policy_link", "runbook_link", "log_retention"],
+              "properties": {
+                "dashboard_link": { "$ref": "#/$defs/filled" },
+                "alert_policy_link": { "$ref": "#/$defs/filled" },
+                "runbook_link": { "$ref": "#/$defs/filled" },
+                "log_retention": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "retention": {
+      "description": "A regulated feed names its retention and disposal policies.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": { "$ref": "#/$defs/regulated" },
+          "then": {
+            "required": ["data_assets"],
+            "properties": {
+              "data_assets": {
+                "type": "object",
+                "required": ["governance_policy_ids"],
+                "properties": { "governance_policy_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lineage": {
+      "description": "A critical feed names its lineage entry.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["data_assets"],
+          "properties": {
+            "data_assets": { "type": "object", "required": ["lineage_reference"], "properties": { "lineage_reference": { "$ref": "#/$defs/filled" } } }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "description": "A critical feed has a review cadence and a retirement procedure.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["lifecycle"],
+          "properties": {
+            "lifecycle": {
+              "type": "object",
+              "required": ["review_cadence", "retirement"],
+              "properties": { "review_cadence": { "$ref": "#/$defs/filled" }, "retirement": { "$ref": "#/$defs/filled" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

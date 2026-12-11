@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-004/pattern-application.schema.json",
+  "title": "PAT-004 pattern_application claim",
+  "description": "The section 7 capture fields of PAT-004 as a schema, plus the data classification that section 5 step 3 needs to decide on customer-managed keys. The complete definition is check C01. systems.hosting uses the systems.hosting enum from the data model.",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": [
+            "pattern_id",
+            "implementation_name",
+            "change_reference",
+            "implementation_owner_org_id",
+            "systems",
+            "iac",
+            "data",
+            "secrets"
+          ],
+          "properties": {
+            "pattern_id": { "const": "PAT-004" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "systems": {
+              "type": "object",
+              "required": ["system_id", "hosting", "provider", "platform_service_dependencies"],
+              "properties": {
+                "system_id": { "$ref": "#/$defs/filled" },
+                "hosting": { "enum": ["On-prem", "AWS", "Azure", "External"] },
+                "provider": { "$ref": "#/$defs/filled" },
+                "platform_service_dependencies": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "type", "iac_module"],
+                    "properties": {
+                      "name": { "$ref": "#/$defs/filled" },
+                      "type": { "$ref": "#/$defs/filled" },
+                      "iac_module": { "$ref": "#/$defs/filled" }
+                    }
+                  }
+                }
+              }
+            },
+            "iac": {
+              "type": "object",
+              "required": ["module_reference", "environments"],
+              "properties": {
+                "module_reference": { "$ref": "#/$defs/filled" },
+                "environments": {
+                  "type": "array",
+                  "minItems": 2,
+                  "uniqueItems": true,
+                  "items": { "$ref": "#/$defs/filled" },
+                  "contains": { "const": "prod" }
+                }
+              }
+            },
+            "data": {
+              "type": "object",
+              "required": ["data_classification"],
+              "properties": {
+                "data_classification": { "enum": ["Public", "Internal", "Confidential", "Restricted"] }
+              }
+            },
+            "secrets": {
+              "type": "object",
+              "required": ["secret_store", "secret_store_path"],
+              "properties": {
+                "secret_store": { "$ref": "#/$defs/filled" },
+                "secret_store_path": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

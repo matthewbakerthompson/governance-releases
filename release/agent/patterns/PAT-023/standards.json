@@ -1,0 +1,241 @@
+[
+  {
+    "id": "SEC-04",
+    "title": "Vulnerability monitoring and scanning should be performed",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Vulnerability scanning should be performed for systems and applications; remediation SLAs should be defined."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Scan results should be triaged and tracked through remediation; remediation status should be reportable."
+      }
+    ]
+  },
+  {
+    "id": "SEC-08",
+    "title": "Security testing should be performed for high-impact application changes",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Security testing appropriate to risk should be performed for high-impact application changes; scope should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Testing findings should be tracked and remediated before production release; remediation should be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-09",
+    "title": "Vulnerability remediation SLAs should be defined for critical tiers",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Vulnerability remediation SLAs should be defined for critical tiers; SLAs should be severity-based."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "SLA adherence should be reported; breaches should be escalated with assigned remediation owners and target dates."
+      }
+    ]
+  },
+  {
+    "id": "SEC-18",
+    "title": "Software artifacts must carry a bill of materials and verifiable build provenance",
+    "derived_principles": [
+      {
+        "id": "SRD-04",
+        "title": "Prefer built-in and proven security capabilities"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Every deployable artifact of a critical system must be built by an automated, version-controlled pipeline that produces signed provenance naming its source revision and build inputs."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Every such artifact must have a machine-readable software bill of materials, generated at build time and retained with the artifact."
+      }
+    ]
+  },
+  {
+    "id": "SEC-19",
+    "title": "Third-party software components must come from approved sources and be assessed before use",
+    "derived_principles": [
+      {
+        "id": "SRD-04",
+        "title": "Prefer built-in and proven security capabilities"
+      },
+      {
+        "id": "SRC-02",
+        "title": "Reuse before building new capabilities"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Third-party and open-source components must be resolved from approved, organization-controlled repositories or mirrors, not fetched directly from public sources at build time."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "A component must be assessed for known vulnerabilities, licence and maintenance status before its first use in a critical system."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-06",
+    "title": "Vulnerability monitoring and remediation expectations should exist",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Vulnerability scanning should be performed for platform components; remediation SLAs should be defined by severity."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Remediation should be tracked against SLAs; breaches should be reported and escalated to remediation owners."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-12",
+    "title": "Patch and vulnerability remediation expectations should be defined",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Patch and vulnerability remediation expectations should be defined for critical tiers; SLAs should be severity-based."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Patch compliance should be reported and tracked against SLAs; breaches should be escalated with remediation owners."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-13",
+    "title": "Technology components must run on supported versions with end of life tracked",
+    "derived_principles": [
+      {
+        "id": "SRD-04",
+        "title": "Prefer built-in and proven security capabilities"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Each technology component of a critical system (operating system, runtime, database, middleware, framework) must have its version and its vendor or community support end date recorded."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "A component must be upgraded or replaced before its support ends, or run past it only under a time-boxed waiver with compensating controls (GOV-03)."
+      }
+    ]
+  }
+]

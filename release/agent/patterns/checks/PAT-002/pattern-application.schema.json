@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-002/pattern-application.schema.json",
+  "title": "PAT-002 pattern_application claim",
+  "description": "The section 7 capture fields of PAT-002 as a schema. One interface record per relationship: producer to bus (Publish) and bus to each consumer (Subscribe). Each $defs entry is one check: complete (C01), sensitive_auth (C03), failure_handling (C08), idempotency (C09), logging (C11), lifecycle (C17).",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "sensitive": { "enum": ["Confidential", "Restricted"] },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["pattern_id", "implementation_name", "change_reference", "implementation_owner_org_id", "systems", "stream", "contract", "interfaces", "security"],
+          "properties": {
+            "pattern_id": { "const": "PAT-002" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "systems": {
+              "type": "object",
+              "required": ["producer_system_id", "event_bus_system_id", "platform_service_dependencies"],
+              "properties": {
+                "producer_system_id": { "$ref": "#/$defs/filled" },
+                "event_bus_system_id": { "$ref": "#/$defs/filled" },
+                "platform_service_dependencies": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } }
+              }
+            },
+            "stream": {
+              "type": "object",
+              "required": ["topic", "event_types", "data_classification", "retention", "replay"],
+              "properties": {
+                "topic": { "$ref": "#/$defs/filled" },
+                "event_types": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filled" } },
+                "data_classification": { "enum": ["Public", "Internal", "Confidential", "Restricted"] },
+                "retention": { "$ref": "#/$defs/filled" },
+                "replay": {
+                  "type": "object",
+                  "required": ["enabled", "procedure"],
+                  "properties": { "enabled": { "type": "boolean" }, "procedure": { "$ref": "#/$defs/filled" } }
+                }
+              }
+            },
+            "contract": {
+              "type": "object",
+              "required": ["reference", "version", "compatibility"],
+              "properties": {
+                "reference": { "$ref": "#/$defs/filled" },
+                "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+                "compatibility": { "enum": ["BACKWARD", "BACKWARD_TRANSITIVE", "FORWARD", "FORWARD_TRANSITIVE", "FULL", "FULL_TRANSITIVE"] }
+              }
+            },
+            "interfaces": {
+              "type": "array",
+              "minItems": 2,
+              "allOf": [
+                { "contains": { "description": "a Publish record (producer to bus)", "properties": { "direction": { "const": "Publish" } }, "required": ["direction"] } },
+                { "contains": { "description": "a Subscribe record (bus to a consumer)", "properties": { "direction": { "const": "Subscribe" } }, "required": ["direction"] } }
+              ],
+              "items": { "$ref": "#/$defs/interface" }
+            },
+            "security": {
+              "type": "object",
+              "required": ["encryption_in_transit", "authn_authz_model", "secrets_management_approach"],
+              "properties": {
+                "encryption_in_transit": { "type": "boolean" },
+                "authn_authz_model": { "$ref": "#/$defs/filled" },
+                "secrets_management_approach": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "required": ["interface_id", "from_system", "to_system", "owner_org_id", "status", "protocol", "frequency", "direction", "topic", "schema_version"],
+      "properties": {
+        "interface_id": { "$ref": "#/$defs/filled" },
+        "from_system": { "$ref": "#/$defs/filled" },
+        "to_system": { "$ref": "#/$defs/filled" },
+        "owner_org_id": { "$ref": "#/$defs/filled" },
+        "status": { "enum": ["Proposed", "Active", "Deprecated", "Retired"] },
+        "protocol": { "$ref": "#/$defs/filled" },
+        "frequency": { "$ref": "#/$defs/filled" },
+        "direction": { "enum": ["Publish", "Subscribe"] },
+        "topic": { "$ref": "#/$defs/filled" },
+        "schema_version": { "$ref": "#/$defs/filled" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "direction": { "const": "Publish" } }, "required": ["direction"] },
+          "then": {
+            "required": ["producer"],
+            "properties": {
+              "producer": {
+                "type": "object",
+                "required": ["component", "service_account"],
+                "properties": { "component": { "$ref": "#/$defs/filled" }, "service_account": { "$ref": "#/$defs/filled" } }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "direction": { "const": "Subscribe" } }, "required": ["direction"] },
+          "then": {
+            "required": ["consumer"],
+            "properties": {
+              "consumer": {
+                "type": "object",
+                "required": ["component", "service_account", "consumer_group"],
+                "properties": {
+                  "component": { "$ref": "#/$defs/filled" },
+                  "service_account": { "$ref": "#/$defs/filled" },
+                  "consumer_group": { "$ref": "#/$defs/filled" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sensitive_auth": {
+      "description": "Regulated or sensitive data: every interface declares its classification and authentication, and encryption in transit is declared.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "properties": {
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "if": { "properties": { "data_classification": { "$ref": "#/$defs/sensitive" } }, "required": ["data_classification"] },
+                "then": { "required": ["auth_method"], "properties": { "auth_method": { "$ref": "#/$defs/filled" } } }
+              }
+            }
+          },
+          "if": {
+            "properties": { "stream": { "properties": { "data_classification": { "$ref": "#/$defs/sensitive" } }, "required": ["data_classification"] } },
+            "required": ["stream"]
+          },
+          "then": {
+            "required": ["security", "interfaces"],
+            "properties": {
+              "security": {
+                "type": "object",
+                "required": ["encryption_in_transit"],
+                "properties": { "encryption_in_transit": { "const": true } }
+              },
+              "interfaces": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["data_classification", "auth_method"],
+                  "properties": { "data_classification": { "$ref": "#/$defs/sensitive" }, "auth_method": { "$ref": "#/$defs/filled" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "failure_handling": {
+      "description": "Every consumer has bounded retries with exponential backoff, a dead-letter topic and a poison-message strategy.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "properties": {
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "if": { "properties": { "direction": { "const": "Subscribe" } }, "required": ["direction"] },
+                "then": {
+                  "required": ["consumer"],
+                  "properties": {
+                    "consumer": {
+                      "type": "object",
+                      "required": ["retry_policy", "dead_letter_topic", "poison_message_handling"],
+                      "properties": {
+                        "retry_policy": {
+                          "type": "object",
+                          "required": ["max_attempts", "backoff"],
+                          "properties": {
+                            "max_attempts": { "type": "integer", "minimum": 1 },
+                            "backoff": { "const": "exponential" }
+                          }
+                        },
+                        "dead_letter_topic": { "$ref": "#/$defs/filled" },
+                        "poison_message_handling": { "$ref": "#/$defs/filled" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "idempotency": {
+      "description": "Where events can be redelivered (replay, or more than one attempt), every consumer names the key it deduplicates on and how.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": {
+            "properties": { "stream": { "properties": { "replay": { "properties": { "enabled": { "const": true } }, "required": ["enabled"] } }, "required": ["replay"] } },
+            "required": ["stream"]
+          },
+          "then": {
+            "properties": { "interfaces": { "type": "array", "items": { "$ref": "#/$defs/idempotent_consumer" } } }
+          },
+          "else": {
+            "properties": {
+              "interfaces": {
+                "type": "array",
+                "items": {
+                  "if": {
+                    "properties": { "consumer": { "properties": { "retry_policy": { "properties": { "max_attempts": { "exclusiveMinimum": 1 } }, "required": ["max_attempts"] } }, "required": ["retry_policy"] } },
+                    "required": ["consumer"]
+                  },
+                  "then": { "$ref": "#/$defs/idempotent_consumer" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "idempotent_consumer": {
+      "type": "object",
+      "if": { "properties": { "direction": { "const": "Subscribe" } }, "required": ["direction"] },
+      "then": {
+        "required": ["consumer"],
+        "properties": {
+          "consumer": {
+            "type": "object",
+            "required": ["idempotency_key", "idempotency_strategy"],
+            "properties": { "idempotency_key": { "$ref": "#/$defs/filled" }, "idempotency_strategy": { "$ref": "#/$defs/filled" } }
+          }
+        }
+      }
+    },
+    "logging": {
+      "description": "Event processing logs carry the interface ID, event type, correlation ID and outcome.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["observability"],
+          "properties": {
+            "observability": {
+              "type": "object",
+              "required": ["logs_include"],
+              "properties": {
+                "logs_include": {
+                  "type": "array",
+                  "allOf": [
+                    { "contains": { "const": "interface_id", "description": "interface_id" } },
+                    { "contains": { "const": "event_type", "description": "event_type" } },
+                    { "contains": { "const": "correlation_id", "description": "correlation_id" } },
+                    { "contains": { "const": "outcome", "description": "outcome" } }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "description": "A critical stream has a review cadence and a retirement procedure.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["lifecycle"],
+          "properties": {
+            "lifecycle": {
+              "type": "object",
+              "required": ["review_cadence", "retirement"],
+              "properties": {
+                "review_cadence": { "$ref": "#/$defs/filled" },
+                "retirement": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

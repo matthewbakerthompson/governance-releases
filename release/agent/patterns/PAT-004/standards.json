@@ -1,0 +1,376 @@
+[
+  {
+    "id": "PLAT-01",
+    "title": "Hosting model and provider must be declared for systems",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Hosting model and provider must be recorded in the systems catalog for each system."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Changes to hosting model or provider must be reflected in the catalog before or at deployment."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-02",
+    "title": "Platform dependencies must be explicit",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Critical platform service dependencies must be declared in the systems catalog; declarations must be complete."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Dependency changes must be communicated to dependent teams and reflected in the catalog before deployment."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-03",
+    "title": "Configuration management must be used for platform components",
+    "derived_principles": [
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Configuration must be managed via configuration management (IaC, config service); drift must be detectable and remediable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Configuration changes must be traceable and auditable; change history must be retained per retention policy."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-04",
+    "title": "Sensitive data stores must use encryption at rest",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Encryption at rest must be enabled for data stores handling regulated or sensitive data; implementation must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Encryption must be verified during deployment and reviewed on a defined cadence; verification must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-05",
+    "title": "Backup and restore must be implemented for critical tiers",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Backup and restore must be implemented for critical tiers; procedures must align with documented recovery expectations."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Restore procedures must be tested on a defined cadence; test results must evidence recovery capability."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-07",
+    "title": "Environment separation must be maintained for critical systems",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Logical separation between production and non-production must be implemented for critical systems; controls must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Separation controls must be verified during deployment and reviewed when environment topology changes."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-10",
+    "title": "Cryptographic key management must be defined for sensitive assets",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Key management practices (generation, storage, rotation, revocation) must be documented for sensitive assets."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Key lifecycle events must be logged and auditable; logs must be retained per retention policy."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-11",
+    "title": "Standard platform baselines should be used for critical services",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Critical services should use approved standard baselines (images, runtimes) where available; baseline source should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Deviations from standard baselines should be documented with justification and approved; deviations should be tracked."
+      }
+    ]
+  },
+  {
+    "id": "APP-04",
+    "title": "Configuration must be externalized from application code",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Configuration sources (environment, secrets manager, config service) must be documented and exclude hardcoded values."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Sensitive configuration must use approved secrets management; access and rotation must be auditable."
+      }
+    ]
+  },
+  {
+    "id": "APP-06",
+    "title": "Application dependencies must be explicit",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Platform and integration dependencies must be declared in the systems catalog and interface records."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Dependency changes must be communicated to affected teams and reflected in the catalog before deployment."
+      }
+    ]
+  },
+  {
+    "id": "SEC-03",
+    "title": "Secrets and credentials must be managed securely",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Secrets must not be embedded in code or config; approved secrets management must be used."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Credentials must be rotated per policy and protected in transit and at rest; access must be auditable."
+      }
+    ]
+  },
+  {
+    "id": "SEC-10",
+    "title": "Secrets must be centrally managed and rotated for critical systems",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Secrets for critical systems must be centrally managed; rotation must occur per defined schedule commensurate with risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Rotation schedules and access logs must be auditable; logs must be retained per retention policy."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-09",
+    "title": "Systems should support cost allocation through tagging and ownership metadata",
+    "derived_principles": [
+      {
+        "id": "BSA-02",
+        "title": "Prefer enterprise value over local optimization"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Cost allocation tags and ownership metadata should be applied consistently to systems; tagging schema should be defined."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Tagging compliance should be enforced for shared infrastructure; non-compliance should be remediated or justified."
+      }
+    ]
+  }
+]

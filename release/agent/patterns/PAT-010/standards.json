@@ -1,0 +1,148 @@
+[
+  {
+    "id": "SEC-03",
+    "title": "Secrets and credentials must be managed securely",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Secrets must not be embedded in code or config; approved secrets management must be used."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Credentials must be rotated per policy and protected in transit and at rest; access must be auditable."
+      }
+    ]
+  },
+  {
+    "id": "SEC-10",
+    "title": "Secrets must be centrally managed and rotated for critical systems",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Secrets for critical systems must be centrally managed; rotation must occur per defined schedule commensurate with risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Rotation schedules and access logs must be auditable; logs must be retained per retention policy."
+      }
+    ]
+  },
+  {
+    "id": "SEC-12",
+    "title": "Cryptographic key management should include lifecycle controls",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Key lifecycle controls (generation, storage, rotation, revocation, access) should be documented and followed for sensitive assets."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Key rotation and revocation events should be logged and auditable; logs should be retained per retention policy."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-04",
+    "title": "Sensitive data stores must use encryption at rest",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Encryption at rest must be enabled for data stores handling regulated or sensitive data; implementation must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Encryption must be verified during deployment and reviewed on a defined cadence; verification must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-10",
+    "title": "Cryptographic key management must be defined for sensitive assets",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Key management practices (generation, storage, rotation, revocation) must be documented for sensitive assets."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Key lifecycle events must be logged and auditable; logs must be retained per retention policy."
+      }
+    ]
+  }
+]

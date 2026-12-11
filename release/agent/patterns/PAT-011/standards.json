@@ -1,0 +1,399 @@
+[
+  {
+    "id": "VEND-01",
+    "title": "External services must be identified and owned",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "External service dependencies must be recorded in the vendor catalog with owner assigned; records must be complete."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Ownership must be discoverable and updated when vendor relationship or responsibility changes."
+      }
+    ]
+  },
+  {
+    "id": "VEND-02",
+    "title": "Supplier agreements must include security requirements",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Supplier agreements must include information security requirements commensurate with risk; requirements must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Security requirements must be reviewed when agreements are renewed or materially changed; review must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "VEND-03",
+    "title": "Supplier services must be monitored and change-managed",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Supplier services must be monitored per criticality; monitoring scope and cadence must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Vendor-initiated changes must be assessed for impact before acceptance; assessment and approval must be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-05",
+    "title": "Exit plans must exist for critical external dependencies",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Exit or offboarding plans must be documented for critical external dependencies; plans must be actionable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Exit plans must be tested or reviewed on a defined cadence; test or review outcomes must be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-06",
+    "title": "Third-party components should be tracked for critical systems",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Third-party component inventory should be maintained for critical systems; inventory should support vulnerability response."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Component inventories should be updated when dependencies change or vulnerabilities are disclosed; updates should be traceable."
+      }
+    ]
+  },
+  {
+    "id": "VEND-07",
+    "title": "Supplier relationships should be inventoried and risk-tiered",
+    "derived_principles": [
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Supplier relationships should be inventoried and risk-tiered; tier should drive oversight requirements and be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Risk tiering should be reviewed on a defined cadence and updated when vendor criticality evolves; changes should be recorded."
+      }
+    ]
+  },
+  {
+    "id": "VEND-08",
+    "title": "Supplier service levels and support expectations should be defined for critical dependencies",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Service levels, support expectations, and escalation paths should be defined for critical vendor dependencies; terms should be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Service level performance should be monitored and reported to relationship owners; breaches should be escalated with remediation."
+      }
+    ]
+  },
+  {
+    "id": "VEND-09",
+    "title": "Vendor data return and deletion expectations must be defined for regulated data",
+    "derived_principles": [
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data return and deletion expectations must be documented for vendors storing or processing regulated data; expectations must be verifiable."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Data handling expectations must be verified during contract exit or renewal; verification must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "INT-01",
+    "title": "Interfaces must be inventoried and owned",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Every interface must be recorded in the integration catalog with owner assigned; records must be complete."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Ownership must be discoverable and updated when integration responsibility changes."
+      }
+    ]
+  },
+  {
+    "id": "INT-03",
+    "title": "Sensitive interfaces must declare classification and authentication",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data classification and authentication method must be declared in the interface catalog for each interface."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Sensitive interfaces must use approved authentication and encryption; controls must be verified during review."
+      }
+    ]
+  },
+  {
+    "id": "INT-13",
+    "title": "External SaaS integrations must enforce trust boundary controls",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "External SaaS integrations must implement explicit trust boundary controls, including authenticated endpoints, callback/webhook validation, and protocol-appropriate transport protection."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Integration designs must document anti-spoofing/replay protections and secure failure behavior commensurate with data sensitivity and criticality."
+      }
+    ]
+  },
+  {
+    "id": "INT-14",
+    "title": "SaaS integrations must follow the enterprise control profile",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Integrations to third-party SaaS services must implement the enterprise SaaS integration control profile, including identity, trust-boundary, data protection, and operational resilience controls proportionate to risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "SaaS integration designs must document control selection, evidence references, and exceptions before production use; unmanaged or undocumented external integration paths are not permitted."
+      }
+    ]
+  },
+  {
+    "id": "SEC-14",
+    "title": "Third-party SaaS access must use enterprise federation",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Workforce access to third-party SaaS handling enterprise data must use enterprise federated identity through an approved IdP."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Local SaaS-native accounts must be disabled or tightly controlled as exception-only break-glass access; privileged paths must enforce MFA and periodic review."
+      }
+    ]
+  }
+]

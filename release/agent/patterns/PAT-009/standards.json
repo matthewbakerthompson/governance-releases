@@ -1,0 +1,294 @@
+[
+  {
+    "id": "APP-01",
+    "title": "Application ownership must be defined",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "`owner_org_id` must be populated in the systems catalog for every application."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Ownership metadata must be discoverable and kept current when teams or responsibilities change."
+      }
+    ]
+  },
+  {
+    "id": "APP-02",
+    "title": "Applications must have a defined purpose and scope",
+    "derived_principles": [
+      {
+        "id": "BSA-01",
+        "title": "Architecture decisions should support business outcomes"
+      },
+      {
+        "id": "SRC-02",
+        "title": "Reuse before building new capabilities"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Purpose and scope must be documented in `systems.description` and maintained when scope changes."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Purpose and scope boundaries must be clear enough that teams can determine what belongs inside the application and what does not."
+      }
+    ]
+  },
+  {
+    "id": "APP-03",
+    "title": "Application responsibilities must be clearly separated",
+    "derived_principles": [
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Responsibility boundaries must be documented in architecture descriptions for material changes."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Boundaries must be discoverable in the systems catalog to support change impact analysis."
+      }
+    ]
+  },
+  {
+    "id": "APP-04",
+    "title": "Configuration must be externalized from application code",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "SRO-04",
+        "title": "Prefer automation over manual intervention"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Configuration sources (environment, secrets manager, config service) must be documented and exclude hardcoded values."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Sensitive configuration must use approved secrets management; access and rotation must be auditable."
+      }
+    ]
+  },
+  {
+    "id": "APP-05",
+    "title": "Applications must be designed to support change",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Modular boundaries and interfaces must be documented for major changes to enable independent evolution."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Change impact narratives must be produced when changes affect multiple components or consumers."
+      }
+    ]
+  },
+  {
+    "id": "APP-06",
+    "title": "Application dependencies must be explicit",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Platform and integration dependencies must be declared in the systems catalog and interface records."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Dependency changes must be communicated to affected teams and reflected in the catalog before deployment."
+      }
+    ]
+  },
+  {
+    "id": "APP-07",
+    "title": "Applications must handle errors and failures predictably",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Error handling approach must be documented for critical systems and interfaces; failures must not leak sensitive data."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Circuit breakers, timeouts, or equivalent controls must be in place to prevent cascading failures across dependencies."
+      }
+    ]
+  },
+  {
+    "id": "APP-08",
+    "title": "Application logging must support operations and risk management",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Logging scope and retention must be documented and aligned with sensitivity and criticality."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Log artifacts must be available for monitoring, troubleshooting, and incident response within defined retention periods."
+      }
+    ]
+  },
+  {
+    "id": "APP-09",
+    "title": "Application lifecycle states must be managed",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Lifecycle status must be recorded in `systems.status`; `systems.last_reviewed` must be maintained."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Retirement and maintenance decisions must document operational, risk, and business impact assessments."
+      }
+    ]
+  },
+  {
+    "id": "APP-10",
+    "title": "Redundant application capabilities must be evaluated",
+    "derived_principles": [
+      {
+        "id": "BSA-02",
+        "title": "Prefer enterprise value over local optimization"
+      },
+      {
+        "id": "SRC-02",
+        "title": "Reuse before building new capabilities"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Overlap assessment evidence must be produced for new or major applications before build or procurement."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Reuse or consolidation decisions must be documented with rationale when overlap is identified."
+      }
+    ]
+  }
+]

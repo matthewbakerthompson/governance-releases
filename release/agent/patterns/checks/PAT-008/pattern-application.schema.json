@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-008/pattern-application.schema.json",
+  "title": "PAT-008 pattern_application claim",
+  "description": "The section 7 capture fields and section 8 template of PAT-008 as a schema. Each $defs entry is one check: complete (C01), health (C03), slos (C04), oncall (C05), telemetry (C06), incidents (C07), recovery (C08), rollback (C10). A restore drill's evidence is an attestation (C09), so recording a drill does not change the claim.",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "tier12": {
+      "properties": { "tiering": { "properties": { "service_tier": { "enum": ["Tier 1", "Tier 2"] } }, "required": ["service_tier"] } },
+      "required": ["tiering"]
+    },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["pattern_id", "implementation_name", "change_reference", "implementation_owner_org_id", "tiering", "slos", "observability", "alerting", "resilience"],
+          "properties": {
+            "pattern_id": { "const": "PAT-008" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "tiering": {
+              "type": "object",
+              "required": ["component", "service_tier", "business_owner", "technical_owner"],
+              "properties": {
+                "component": { "$ref": "#/$defs/filled" },
+                "service_tier": { "enum": ["Tier 1", "Tier 2", "Tier 3"] },
+                "business_owner": { "$ref": "#/$defs/filled" },
+                "technical_owner": { "$ref": "#/$defs/filled" }
+              }
+            },
+            "slos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slo" } },
+            "observability": {
+              "type": "object",
+              "required": ["service_dashboard_url", "synthetic_checks"],
+              "properties": {
+                "service_dashboard_url": { "$ref": "#/$defs/filled" },
+                "synthetic_checks": { "type": "array", "items": { "$ref": "#/$defs/filled" } }
+              }
+            },
+            "alerting": {
+              "type": "object",
+              "required": ["oncall_rotation_id", "alert_policies"],
+              "properties": {
+                "oncall_rotation_id": { "$ref": "#/$defs/filled" },
+                "alert_policies": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "runbook_url"],
+                    "properties": { "id": { "$ref": "#/$defs/filled" }, "runbook_url": { "$ref": "#/$defs/filled" } }
+                  }
+                }
+              }
+            },
+            "resilience": {
+              "type": "object",
+              "required": ["last_restore_drill"],
+              "properties": {
+                "last_restore_drill": {
+                  "type": "object",
+                  "required": ["date", "outcome"],
+                  "properties": {
+                    "date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+                    "outcome": { "enum": ["successful", "partial", "failed", "not yet run"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "slo": {
+      "type": "object",
+      "required": ["name", "sli_query_ref", "target", "window"],
+      "properties": {
+        "name": { "$ref": "#/$defs/filled" },
+        "sli_query_ref": { "$ref": "#/$defs/filled" },
+        "target": { "$ref": "#/$defs/filled" },
+        "window": { "$ref": "#/$defs/filled" }
+      }
+    },
+    "health": {
+      "description": "An orchestrated workload declares its liveness and readiness endpoints.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["health"],
+          "properties": {
+            "health": {
+              "type": "object",
+              "required": ["orchestrated"],
+              "properties": { "orchestrated": { "type": "boolean" } },
+              "if": { "properties": { "orchestrated": { "const": true } } },
+              "then": {
+                "required": ["liveness_path", "readiness_path"],
+                "properties": { "liveness_path": { "$ref": "#/$defs/filled" }, "readiness_path": { "$ref": "#/$defs/filled" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "slos": {
+      "description": "SLOs with their SLI, target and window, and what happens when the error budget is spent.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["slos", "error_budget_policy"],
+          "properties": {
+            "slos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slo" } },
+            "error_budget_policy": { "$ref": "#/$defs/filled" }
+          }
+        }
+      }
+    },
+    "oncall": {
+      "description": "Pages go to a named rotation, with a backup escalation.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["alerting"],
+          "properties": {
+            "alerting": {
+              "type": "object",
+              "required": ["oncall_rotation_id", "escalation_rotation_id"],
+              "properties": { "oncall_rotation_id": { "$ref": "#/$defs/filled" }, "escalation_rotation_id": { "$ref": "#/$defs/filled" } }
+            }
+          }
+        }
+      }
+    },
+    "telemetry": {
+      "description": "Structured JSON logs carrying trace and correlation IDs, shipped with a retention class; traces for Tier 1 and Tier 2.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["observability"],
+          "properties": {
+            "observability": {
+              "type": "object",
+              "required": ["metrics_platform", "logs_platform", "log_format", "log_fields", "log_retention_class"],
+              "properties": {
+                "metrics_platform": { "$ref": "#/$defs/filled" },
+                "logs_platform": { "$ref": "#/$defs/filled" },
+                "log_format": { "const": "json" },
+                "log_fields": {
+                  "type": "array",
+                  "allOf": [
+                    { "contains": { "const": "trace_id", "description": "trace_id" } },
+                    { "contains": { "const": "correlation_id", "description": "correlation_id" } }
+                  ]
+                },
+                "log_retention_class": { "$ref": "#/$defs/filled" }
+              }
+            }
+          },
+          "if": { "$ref": "#/$defs/tier12" },
+          "then": {
+            "properties": {
+              "observability": { "required": ["traces_platform"], "properties": { "traces_platform": { "$ref": "#/$defs/filled" } } }
+            }
+          }
+        }
+      }
+    },
+    "incidents": {
+      "description": "An incident tool, a command channel and a severity rubric.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["incidents"],
+          "properties": {
+            "incidents": {
+              "type": "object",
+              "required": ["im_tool_project", "command_channel", "severity_rubric"],
+              "properties": {
+                "im_tool_project": { "$ref": "#/$defs/filled" },
+                "command_channel": { "$ref": "#/$defs/filled" },
+                "severity_rubric": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "recovery": {
+      "description": "RTO and RPO are stated, with the schedule of restore tests or failover drills.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["resilience"],
+          "properties": {
+            "resilience": {
+              "type": "object",
+              "required": ["rto_hours", "rpo_hours", "restore_drill_schedule"],
+              "properties": {
+                "rto_hours": { "type": "number", "exclusiveMinimum": 0 },
+                "rpo_hours": { "type": "number", "minimum": 0 },
+                "restore_drill_schedule": { "$ref": "#/$defs/filled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rollback": {
+      "description": "A rollback mechanism and the feature-flag kill switches.",
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["resilience"],
+          "properties": {
+            "resilience": {
+              "type": "object",
+              "required": ["rollback_mechanism", "kill_switches"],
+              "properties": {
+                "rollback_mechanism": { "enum": ["blue/green", "canary", "flag", "other"] },
+                "kill_switches": { "type": "array", "items": { "$ref": "#/$defs/filled" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

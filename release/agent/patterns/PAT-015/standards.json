@@ -1,0 +1,764 @@
+[
+  {
+    "id": "INT-01",
+    "title": "Interfaces must be inventoried and owned",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Every interface must be recorded in the integration catalog with owner assigned; records must be complete."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Ownership must be discoverable and updated when integration responsibility changes."
+      }
+    ]
+  },
+  {
+    "id": "INT-02",
+    "title": "Interfaces must declare protocol frequency and direction",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Protocol, frequency, and direction must be recorded in the interface catalog for each interface."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Interface metadata must be updated when integration patterns change; changes must be communicated to consumers."
+      }
+    ]
+  },
+  {
+    "id": "INT-03",
+    "title": "Sensitive interfaces must declare classification and authentication",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data classification and authentication method must be declared in the interface catalog for each interface."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Sensitive interfaces must use approved authentication and encryption; controls must be verified during review."
+      }
+    ]
+  },
+  {
+    "id": "INT-04",
+    "title": "Interfaces must protect data in transit",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Encryption must be applied in transit commensurate with payload classification; controls must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Encryption standards and key management must align with data classification; compliance must be verifiable."
+      }
+    ]
+  },
+  {
+    "id": "INT-05",
+    "title": "Interfaces must be designed for safe failure modes",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Failure behavior must be documented for critical interfaces; failures must not leak sensitive data or cascade."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Safe failure controls (timeouts, circuit breakers) must be implemented and tested for high-impact integrations."
+      }
+    ]
+  },
+  {
+    "id": "INT-06",
+    "title": "Integrations must be observable",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Logging and monitoring must be in place for all integrations; coverage must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "High-impact integrations must have alerting configured; alert thresholds must be defined and reviewed."
+      }
+    ]
+  },
+  {
+    "id": "INT-07",
+    "title": "Interface changes must be versioned and communicated",
+    "derived_principles": [
+      {
+        "id": "BSA-03",
+        "title": "Make trade-offs explicit"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Interface changes must be versioned; change notifications must be communicated to consumers before deployment."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Breaking changes require a documented migration plan and deprecation window; consumers must be identified and notified."
+      }
+    ]
+  },
+  {
+    "id": "INT-08",
+    "title": "Interfaces must have an explicit contract appropriate to protocol",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Contract (schema or format) must be documented and discoverable; format must be appropriate to the protocol."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Contracts must be versioned and published to a catalog accessible to producing and consuming teams."
+      }
+    ]
+  },
+  {
+    "id": "INT-10",
+    "title": "Critical interfaces should define throughput and protection expectations",
+    "derived_principles": [
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Throughput and latency expectations should be documented for critical interfaces; protective controls (throttling, quotas) should be implemented where risk warrants."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Rate limits and circuit-breaker thresholds should be documented, configured, and monitored; breaches should be alerted."
+      }
+    ]
+  },
+  {
+    "id": "INT-11",
+    "title": "Interfaces should support safe retry and idempotency where appropriate",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "Retry and idempotency behavior should be documented where repeated requests are possible; behavior should be testable."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Consuming systems should have access to retry and idempotency specifications; contract should specify expectations."
+      }
+    ]
+  },
+  {
+    "id": "APP-03",
+    "title": "Application responsibilities must be clearly separated",
+    "derived_principles": [
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      },
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Responsibility boundaries must be documented in architecture descriptions for material changes."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Boundaries must be discoverable in the systems catalog to support change impact analysis."
+      }
+    ]
+  },
+  {
+    "id": "APP-06",
+    "title": "Application dependencies must be explicit",
+    "derived_principles": [
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Platform and integration dependencies must be declared in the systems catalog and interface records."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Dependency changes must be communicated to affected teams and reflected in the catalog before deployment."
+      }
+    ]
+  },
+  {
+    "id": "APP-07",
+    "title": "Applications must handle errors and failures predictably",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Error handling approach must be documented for critical systems and interfaces; failures must not leak sensitive data."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Circuit breakers, timeouts, or equivalent controls must be in place to prevent cascading failures across dependencies."
+      }
+    ]
+  },
+  {
+    "id": "DATA-01",
+    "title": "Data ownership and stewardship must be defined",
+    "derived_principles": [
+      {
+        "id": "DEA-01",
+        "title": "Treat data as a shared enterprise asset"
+      },
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "`data_owner_org_id` and `data_steward_org_id` must be populated in the data catalog for every data asset."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Owner and steward metadata must be discoverable and updated when responsibilities change."
+      }
+    ]
+  },
+  {
+    "id": "DATA-03",
+    "title": "Authoritative sources of data must be identified",
+    "derived_principles": [
+      {
+        "id": "DEA-01",
+        "title": "Treat data as a shared enterprise asset"
+      },
+      {
+        "id": "SRC-03",
+        "title": "Favor consistent approaches across the enterprise"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Authoritative sources must be recorded in the data catalog for key data elements."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Overrides by downstream systems must be documented with justification and approved by data owners."
+      }
+    ]
+  },
+  {
+    "id": "DATA-04",
+    "title": "Data movement must be intentional and documented",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Data flows must be documented with source, destination, purpose, and frequency; ad hoc replication is prohibited."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Movement changes must be approved by data owners and reflected in lineage documentation."
+      }
+    ]
+  },
+  {
+    "id": "DATA-05",
+    "title": "Data duplication must be minimized and understood",
+    "derived_principles": [
+      {
+        "id": "SRC-01",
+        "title": "Prefer simplicity over unnecessary complexity"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Duplication must be justified and documented; sync and reconciliation responsibilities must be assigned."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Duplicate instances must be inventoried with clear ownership and refresh cadence."
+      }
+    ]
+  },
+  {
+    "id": "DATA-10",
+    "title": "Data lineage and traceability must be supported where required",
+    "derived_principles": [
+      {
+        "id": "DEA-02",
+        "title": "Ensure data is understandable, discoverable, and traceable"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Lineage must be documented for critical data assets and support audit, investigation, and impact analysis."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Lineage documentation must be maintained when data flows change and accessible to authorized stakeholders."
+      }
+    ]
+  },
+  {
+    "id": "OPS-01",
+    "title": "Critical systems must have service tiering and operational ownership",
+    "derived_principles": [
+      {
+        "id": "BSA-04",
+        "title": "Align architecture to how the organization operates"
+      },
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Service tier must be recorded in the systems catalog for critical systems; tier drives operational expectations."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Operational ownership must be documented and discoverable; ownership must be updated when responsibilities change."
+      }
+    ]
+  },
+  {
+    "id": "OPS-02",
+    "title": "Critical systems must have monitoring alerting and log retention",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      },
+      {
+        "id": "SRD-03",
+        "title": "Make risk explicit and understandable"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Monitoring and alerting must be configured for critical systems; log retention must support audit and incident response."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Alert thresholds and log retention periods must be documented and reviewed on a defined cadence."
+      }
+    ]
+  },
+  {
+    "id": "OPS-04",
+    "title": "Critical systems must meet recovery expectations",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "SRO-01",
+        "title": "Design for sustainable scale"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Recovery objectives (RTO/RPO) must be documented for critical systems; procedures must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Recovery procedures must be tested on a defined cadence; test results must evidence meeting objectives."
+      }
+    ]
+  },
+  {
+    "id": "OPS-07",
+    "title": "Critical systems should define SLOs and escalation expectations",
+    "derived_principles": [
+      {
+        "id": "SRO-03",
+        "title": "Make operability a first-class concern"
+      }
+    ],
+    "evidence_types": [
+      "Attestation",
+      "Link"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "should",
+        "text": "SLOs and availability expectations should be documented for critical systems; escalation paths should be defined."
+      },
+      {
+        "key": "R02",
+        "obligation": "should",
+        "text": "Escalation procedures should be tested for high-impact failure scenarios; test outcomes should be recorded."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-04",
+    "title": "Sensitive data stores must use encryption at rest",
+    "derived_principles": [
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Encryption at rest must be enabled for data stores handling regulated or sensitive data; implementation must be documented."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Encryption must be verified during deployment and reviewed on a defined cadence; verification must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "PLAT-05",
+    "title": "Backup and restore must be implemented for critical tiers",
+    "derived_principles": [
+      {
+        "id": "SRO-02",
+        "title": "Expect failure and design for recovery"
+      },
+      {
+        "id": "DEA-04",
+        "title": "Design for responsible data use over time"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Backup and restore must be implemented for critical tiers; procedures must align with documented recovery expectations."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Restore procedures must be tested on a defined cadence; test results must evidence recovery capability."
+      }
+    ]
+  },
+  {
+    "id": "SEC-01",
+    "title": "Identity and authentication must be defined for access paths",
+    "derived_principles": [
+      {
+        "id": "SRD-02",
+        "title": "Design with least privilege and clear access boundaries"
+      },
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      }
+    ],
+    "evidence_types": [
+      "ReferenceId"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "Authentication mechanism must be documented for each access path; mechanism must be appropriate to risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "Authentication methods must be reviewed when access paths or risk profiles change; review must be evidenced."
+      }
+    ]
+  },
+  {
+    "id": "SEC-06",
+    "title": "Data leakage prevention controls must exist for regulated flows",
+    "derived_principles": [
+      {
+        "id": "SRD-01",
+        "title": "Address security and risk early"
+      },
+      {
+        "id": "DEA-03",
+        "title": "Align data design with sensitivity and risk"
+      }
+    ],
+    "evidence_types": [
+      "Link",
+      "Attestation"
+    ],
+    "requirements": [
+      {
+        "key": "R01",
+        "obligation": "must",
+        "text": "DLP or egress controls must be implemented for regulated data flows; controls must be documented and appropriate to risk."
+      },
+      {
+        "key": "R02",
+        "obligation": "must",
+        "text": "DLP rules must be reviewed on a defined cadence to reflect classification or regulatory changes; review must be evidenced."
+      }
+    ]
+  }
+]

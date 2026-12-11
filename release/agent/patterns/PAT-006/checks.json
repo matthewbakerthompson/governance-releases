@@ -1,0 +1,113 @@
+[
+  {
+    "id": "PAT-006.C01",
+    "title": "Vendor record is complete, with an owner and a risk tier",
+    "standards": [
+      "VEND-01",
+      "VEND-07"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Presence: vendor record populated with ownership and tier; Set initial risk tier based on data sensitivity and business criticality",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-006.C02",
+    "title": "Critical vendors have a full risk assessment, an SLA, an exit plan and quarterly reviews",
+    "standards": [
+      "VEND-04",
+      "VEND-05",
+      "VEND-08",
+      "VEND-10",
+      "VEND-11",
+      "VEND-12",
+      "SEC-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "operate"
+    ],
+    "applies_when": "vendor.risk_tier == 'Critical'",
+    "source_rule": "If Critical tier: require full risk assessment, SLA, exit plan, quarterly review cadence; For critical dependencies: document how to extract data, migrate to alternative, and wind down",
+    "rules": [
+      "claim_schema",
+      "markdown_sections",
+      "markdown_checklist",
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-006.C03",
+    "title": "Regulated data has a DPA and data return and deletion terms",
+    "standards": [
+      "VEND-09"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "operate"
+    ],
+    "applies_when": "data.processes_regulated_data == true",
+    "source_rule": "If vendor processes regulated data: require DPA and data return/deletion terms",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-006.C04",
+    "title": "Security terms are attested as executed",
+    "standards": [
+      "VEND-02"
+    ],
+    "level": "attestation",
+    "checkpoints": [
+      "operate"
+    ],
+    "applies_when": "vendor.risk_tier in ['Critical', 'Standard']",
+    "source_rule": "Contractual security terms for Standard and Critical tiers",
+    "rules": [
+      "attested"
+    ]
+  },
+  {
+    "id": "PAT-006.C05",
+    "title": "The DPA is attested as executed",
+    "standards": [
+      "VEND-09"
+    ],
+    "level": "attestation",
+    "checkpoints": [
+      "operate"
+    ],
+    "applies_when": "data.processes_regulated_data == true",
+    "source_rule": "If vendor processes regulated data: require DPA and data return/deletion terms",
+    "rules": [
+      "attested"
+    ]
+  },
+  {
+    "id": "PAT-006.C06",
+    "title": "Reviews are current for the tier",
+    "standards": [
+      "VEND-03",
+      "VEND-07"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "operate"
+    ],
+    "applies_when": null,
+    "source_rule": "Review dates must be current (not stale beyond cadence); Review cadence: Critical quarterly, Standard annually, Low biennially",
+    "rules": [
+      "fresh_date"
+    ]
+  }
+]

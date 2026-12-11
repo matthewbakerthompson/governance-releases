@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecturemethod.io/patterns/PAT-001/pattern-application.schema.json",
+  "title": "PAT-001 pattern_application claim",
+  "description": "Section 8 of PAT-001 as a schema. Each $defs entry is one check: complete (C01), sensitive_auth (C03), retry_idempotency (C05).",
+  "$defs": {
+    "filled": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^<.*>$" }
+    },
+    "complete": {
+      "type": "object",
+      "required": ["pattern_application"],
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": [
+            "pattern_id",
+            "implementation_name",
+            "change_reference",
+            "implementation_owner_org_id",
+            "systems",
+            "interface_record",
+            "reliability_controls",
+            "observability",
+            "security"
+          ],
+          "properties": {
+            "pattern_id": { "const": "PAT-001" },
+            "implementation_name": { "$ref": "#/$defs/filled" },
+            "change_reference": { "$ref": "#/$defs/filled" },
+            "implementation_owner_org_id": { "$ref": "#/$defs/filled" },
+            "interface_record": {
+              "type": "object",
+              "required": [
+                "interface_id",
+                "from_system",
+                "to_system",
+                "owner_org_id",
+                "status",
+                "protocol",
+                "frequency",
+                "direction",
+                "contract_reference",
+                "contract_version"
+              ],
+              "properties": {
+                "interface_id": { "$ref": "#/$defs/filled", "pattern": "^[A-Za-z0-9._-]+$" },
+                "from_system": { "$ref": "#/$defs/filled" },
+                "to_system": { "$ref": "#/$defs/filled" },
+                "owner_org_id": { "$ref": "#/$defs/filled" },
+                "status": { "enum": ["Proposed", "Active", "Deprecated", "Retired"] },
+                "protocol": { "enum": ["REST", "GraphQL", "gRPC", "SOAP", "Other"] },
+                "frequency": { "enum": ["Synchronous", "Near real-time", "Scheduled", "On demand"] },
+                "direction": { "enum": ["Request-response", "Command", "Query", "Bidirectional"] },
+                "data_classification": { "enum": ["Public", "Internal", "Confidential", "Restricted"] },
+                "contract_reference": { "$ref": "#/$defs/filled" },
+                "contract_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sensitive_auth": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "if": {
+            "properties": {
+              "interface_record": {
+                "properties": { "data_classification": { "enum": ["Confidential", "Restricted"] } },
+                "required": ["data_classification"]
+              }
+            }
+          },
+          "then": {
+            "required": ["interface_record", "security"],
+            "properties": {
+              "interface_record": {
+                "required": ["auth_method"],
+                "properties": {
+                  "auth_method": { "enum": ["OAuth2", "mTLS", "Other Approved Method"] }
+                }
+              },
+              "security": {
+                "required": ["encryption_in_transit"],
+                "properties": { "encryption_in_transit": { "const": true } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "retry_idempotency": {
+      "type": "object",
+      "properties": {
+        "pattern_application": {
+          "type": "object",
+          "required": ["reliability_controls"],
+          "properties": {
+            "reliability_controls": {
+              "type": "object",
+              "required": ["timeout_policy", "retry_policy"],
+              "properties": {
+                "timeout_policy": { "$ref": "#/$defs/filled" },
+                "retry_policy": { "enum": ["none", "bounded"] }
+              },
+              "if": { "properties": { "retry_policy": { "const": "bounded" } } },
+              "then": {
+                "required": ["idempotency_strategy"],
+                "properties": { "idempotency_strategy": { "$ref": "#/$defs/filled" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

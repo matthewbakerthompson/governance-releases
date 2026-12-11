@@ -1,0 +1,308 @@
+[
+  {
+    "id": "PAT-002.C01",
+    "title": "Claim is complete",
+    "standards": [
+      "INT-01",
+      "INT-02"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Presence: required interface fields are populated for producer→bus and bus→consumer relationships per modeling convention; Define retention and replay expectations (where supported by platform).",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-002.C02",
+    "title": "The systems and the event bus exist in the catalog",
+    "standards": [
+      "INT-01",
+      "APP-06"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Cross-entity: referenced systems exist; event bus exists as a platform service/system record",
+    "rules": [
+      "catalog_ref"
+    ]
+  },
+  {
+    "id": "PAT-002.C03",
+    "title": "Sensitive streams declare authentication and encryption in transit",
+    "standards": [
+      "INT-03",
+      "INT-04",
+      "SEC-01"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "If classification indicates regulated/sensitive, require auth_method + encryption-in-transit evidence",
+    "rules": [
+      "claim_schema"
+    ]
+  },
+  {
+    "id": "PAT-002.C04",
+    "title": "The contract is versioned and every event has a schema",
+    "standards": [
+      "INT-07",
+      "INT-08"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Versioned schema/contract reference is discoverable; Create/update an event schema (e.g., Avro/JSON schema/Protobuf).",
+    "rules": [
+      "asyncapi"
+    ]
+  },
+  {
+    "id": "PAT-002.C05",
+    "title": "Broker connections use TLS",
+    "standards": [
+      "INT-04"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "TLS (or equivalent) for broker connections; Enforce encryption in transit (TLS).",
+    "rules": [
+      "asyncapi"
+    ]
+  },
+  {
+    "id": "PAT-002.C06",
+    "title": "Publish and subscribe are authenticated, with least privilege",
+    "standards": [
+      "SEC-01",
+      "INT-03"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Authentication method declared and implemented (publish + subscribe); Implement least-privilege publish/subscribe permissions.",
+    "rules": [
+      "asyncapi",
+      "tf_policy",
+      "tf_stream_access"
+    ]
+  },
+  {
+    "id": "PAT-002.C07",
+    "title": "Contract changes stay compatible, or are planned breaks",
+    "standards": [
+      "INT-07",
+      "INT-08"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr"
+    ],
+    "applies_when": null,
+    "source_rule": "Adopt compatibility rules (e.g., backward compatible by default; breaking changes require migration plan + deprecation window).",
+    "rules": [
+      "asyncapi",
+      "tf_policy"
+    ]
+  },
+  {
+    "id": "PAT-002.C08",
+    "title": "Critical streams have bounded retries and a dead-letter topic per consumer",
+    "standards": [
+      "INT-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Bounded retries and a defined poison-message strategy for critical streams; Use bounded retries (attempt caps + exponential backoff); Define poison message handling and DLQ behavior.",
+    "rules": [
+      "claim_schema",
+      "tf_stream_access"
+    ]
+  },
+  {
+    "id": "PAT-002.C09",
+    "title": "Consumers deduplicate on a key every event carries",
+    "standards": [
+      "INT-11",
+      "INT-05"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "If retries/replay are enabled, require idempotency evidence for consumer processing; Ensure consumer processing is idempotent where replay/retry is possible.",
+    "rules": [
+      "claim_schema",
+      "asyncapi"
+    ]
+  },
+  {
+    "id": "PAT-002.C10",
+    "title": "Critical streams alert on lag, dead letters, errors and throughput",
+    "standards": [
+      "INT-06",
+      "INT-10"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "If stream is critical, require observability evidence (dashboards/alerts) and a failure handling strategy (retry/DLQ); Implement dashboards/alerts for critical streams (lag, DLQ depth, error rates, throughput).",
+    "rules": [
+      "alerts_defined"
+    ]
+  },
+  {
+    "id": "PAT-002.C11",
+    "title": "Events carry a correlation ID, and processing logs the stream's identifiers",
+    "standards": [
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Log/trace event processing with: interface_id, event_type, correlation_id, outcome classification.",
+    "rules": [
+      "claim_schema",
+      "asyncapi"
+    ]
+  },
+  {
+    "id": "PAT-002.C12",
+    "title": "No credentials in source",
+    "standards": [
+      "SEC-01"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Secrets management: no secrets in code; use approved secret store",
+    "rules": [
+      "no_secrets"
+    ]
+  },
+  {
+    "id": "PAT-002.C13",
+    "title": "Metadata agrees with the contract and the code",
+    "standards": [
+      "INT-01",
+      "INT-07"
+    ],
+    "level": "reference",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Reference topic/stream name + schema version in the interface description (or dedicated fields if present)",
+    "rules": [
+      "asyncapi",
+      "consistency"
+    ]
+  },
+  {
+    "id": "PAT-002.C14",
+    "title": "Critical streams have a runbook for replay, dead letters and recovery",
+    "standards": [
+      "INT-05",
+      "INT-06"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Runbooks: replay/backfill procedures; DLQ triage; consumer recovery steps",
+    "rules": [
+      "markdown_sections"
+    ]
+  },
+  {
+    "id": "PAT-002.C15",
+    "title": "Dashboard, alert policy and runbook links resolve",
+    "standards": [
+      "INT-06"
+    ],
+    "level": "runtime",
+    "checkpoints": [
+      "prod",
+      "operate"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Dashboard/alert policy link(s); Runbook link(s) for critical streams",
+    "rules": [
+      "links_resolve"
+    ]
+  },
+  {
+    "id": "PAT-002.C16",
+    "title": "Events carry only declared fields, and the contract states their classification",
+    "standards": [
+      "INT-09"
+    ],
+    "level": "artifact",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": null,
+    "source_rule": "Data classification: minimize payload to required fields; avoid sensitive data unless justified; document classification",
+    "rules": [
+      "asyncapi"
+    ]
+  },
+  {
+    "id": "PAT-002.C17",
+    "title": "Critical streams have a review cadence and a retirement procedure",
+    "standards": [
+      "INT-12"
+    ],
+    "level": "declaration",
+    "checkpoints": [
+      "pr",
+      "build"
+    ],
+    "applies_when": "context.service_tier in ['Tier 1', 'Tier 2']",
+    "source_rule": "Define review cadence for critical streams; Retire unused topics/consumers intentionally; update interface lifecycle status.",
+    "rules": [
+      "claim_schema"
+    ]
+  }
+]
