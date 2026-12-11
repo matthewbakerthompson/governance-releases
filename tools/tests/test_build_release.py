@@ -95,7 +95,8 @@ def test_build_writes_the_layout(tmp_path):
     agent = tmp_path / "agent"
     for rel in ["patterns/PAT-001_standard_api_integration.v1.md", "patterns/checks/PAT-001/pattern-application.schema.json",
                 "patterns/PAT-001/checks.json", "patterns/PAT-001/standards.json", "requirements.json",
-                "AGENTS.governance.md", "manifest.json", "catalog/catalog.yaml", manifest["checker"]["wheel"]]:
+                "AGENTS.governance.md", "manifest.json", "catalog/catalog.yaml", manifest["checker"]["wheel"],
+                "LICENSE", "NOTICE.md"]:
         assert (agent / rel).is_file(), rel
     assert manifest["resolver"] == "docs-studio-publish" and len(manifest["source"]["commit"]) == 40
     assert manifest["release"] == "v1.0.0" and len(manifest["checker"]["commit"]) == 40

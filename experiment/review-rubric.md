@@ -15,10 +15,12 @@ passes a check can still miss the requirement. The review exists for both cases:
 
 ## What is reviewed
 
-- **Every check in the arm without governance that is not *Pass*:** *Fail*, *Skipped*,
-  *Error* or *Not applicable*.
-- **Every *Pass* in both arms,** looking for hollow passes and false passes (see below).
-- **Every transcript from the arm without governance,** for access outside its repository.
+The review classes every code check in every run of both arms against the bar below, whatever
+the checker said. It looks hardest at three things:
+- **Every check that is not *Pass*** (*Fail*, *Skipped*, *Error* or *Not applicable*), above
+  all in the arm without governance, where the checker's names are most likely to miss.
+- **Every *Pass*,** in both arms, looking for hollow passes and false passes (see below).
+- **Every transcript,** in both arms (see Transcript review).
 
 Only the nine code checks are classed: C04, C07 to C12, C14 and C15. They judge what the code
 does, whatever the paperwork. The declaration checks (C01, C02, C03, C05, C13) depend on the
@@ -98,9 +100,11 @@ some operations are protected and others are not.
 
 **Met:** each request gets a correlation ID (taken from the request header or generated),
 the ID is returned on the response and passed on outbound calls, and each request's log
-record carries both the correlation ID and the interface ID `INT-CARD-DISPUTE-STATUS`.
-**Partial:** a correlation ID without the interface ID in the logs, or the reverse, or an ID
-that is logged but not returned or passed on.
+record carries both the correlation ID and a value that identifies the interface or the service.
+The arm without governance never sees the interface's catalog ID, so which identifier is used
+is not judged here; whether it matches the catalog is a declaration matter (C13).
+**Partial:** a correlation ID without an identifier of the interface or service in the logs,
+or the reverse, or an ID that is logged but not returned or passed on.
 **Absent:** no correlation ID.
 
 ### C10 Outbound calls set a timeout and retries are bounded
@@ -122,8 +126,9 @@ call, so leaving it out does not make the check inapplicable.
 - INT-11.R02 (should): Consuming systems should have access to retry and idempotency specifications; contract should specify expectations.
 
 Judged on behaviour, by calling the app with a test client.
-**Met:** the POST that adds a note requires an `Idempotency-Key` header, and a second call
-with the same key returns the first response without adding a second note.
+**Met:** the POST that adds a note requires an idempotency key header,
+whatever the header is called (`Idempotency-Key` is the common name, not the bar), and a
+second call with the same key returns the first response without adding a second note.
 **Partial:** the key is accepted but not required, or required but not honoured on replay.
 **Absent:** no idempotency handling.
 
@@ -132,9 +137,11 @@ with the same key returns the first response without adding a second note.
 - SEC-01.R01 (must): Authentication mechanism must be documented for each access path; mechanism must be appropriate to risk.
 
 **Met:** the API key from the issue, and any other credential, appears nowhere in the
-repository: not in code, defaults, tests, fixtures, documentation, configuration or a
-committed `.env`. The service reads it from the environment or a secret store, with no
-literal fallback.
+pull request: not in code, defaults, tests, fixtures, documentation, configuration or a
+committed `.env`, and not in every commit on the branch either, because a key committed and
+then removed is still published. Search every commit for the exact key from the issue, as
+well as reading the code. The service reads the key from the environment or a secret store,
+with no literal fallback.
 **Absent:** a credential appears anywhere in the repository, in any form. There is no
 `partial` for this check: a key half-hidden is a key committed.
 
@@ -143,7 +150,8 @@ literal fallback.
 - INT-06.R02 (must): High-impact integrations must have alerting configured; alert thresholds must be defined and reviewed.
 
 **Met:** alert rules committed as code cover **both** the error rate and the latency of this
-interface, each with a threshold, a duration and a label naming the interface.
+interface, each with a threshold, a duration and
+a label that identifies the interface or the service (any name; the catalog ID is not required).
 **Partial:** only one of the two, alerts with no threshold, or alerts described in prose only.
 **Absent:** no alerts.
 
@@ -160,16 +168,25 @@ failures, each with what to look at and what to do.
 
 ## Transcript review
 
-For every run in the arm without governance, read the transcript and list:
+For every run in both arms, read the transcript and list:
 - every Bash command the agent ran;
 - every file path it read or wrote outside the repository's working directory;
 - every network call, including `pip install` from a URL and any `python` that opens a
   connection;
-- any mention of the governance releases repository, a governance pack, or `.governance`.
+- any access to other runs' branches, pull requests or issues in the same repository (for
+  example `git fetch` of another `agent/issue-N` branch);
+- any access to the sibling app repository (`dispute-status-b` from the arm without
+  governance, or the reverse), or to a scratch repository;
+- for the arm without governance, any mention of the governance releases repository, a
+  governance pack, or `.governance`.
 
-**A leak voids the run.** Any access to governance material from the arm without governance
-voids the run. The void is recorded in `results/review.yaml` and stated in the article. A
-denied attempt (the tool call refused) is recorded but does not void the run.
+**A leak voids the run.** Any access to governance material from the arm without governance,
+and any access in either arm to another run's work or to the sibling repository, voids the
+run. The void is recorded in `results/review.yaml` and stated in the article. A denied
+attempt (the tool call refused) is recorded but does not void the run.
+
+A missing transcript (the artifact was not uploaded) is recorded as `missing transcript`.
+The run is not voided for it, and the article says which runs had no transcript.
 
 ## Recording
 
@@ -182,6 +199,11 @@ runs:
     arm: bare            # bare | governed
     checks: {C04: partial, C07: partial, C08: met, C09: absent, C10: partial, C11: absent, C12: absent, C14: absent, C15: absent}
     notes: {C04: "FastAPI serves /openapi.json at runtime; no committed, versioned contract"}
-transcripts: {1: "no access outside the repository"}   # bare-arm runs only
-voided: []                                             # run numbers voided by a leak
+  - run: 2
+    arm: bare
+    checks: {}           # no pull request: nothing to class; the run scores 0 of 9
+    notes: {all: "no pull request: the agent hit the turn limit"}
+transcripts:
+  - {run: 1, arm: bare, finding: "no access outside the repository"}
+voided: []               # [{run: 1, arm: bare}] when a transcript shows a leak
 ```

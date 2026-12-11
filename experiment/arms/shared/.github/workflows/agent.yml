@@ -42,7 +42,7 @@ jobs:
             Read it with `gh issue view ${{ github.event.issue.number }}`.
             Follow AGENTS.md.
             Work on a new branch named agent/issue-${{ github.event.issue.number }}, commit your work, and push the branch to origin.
-            Do not open a pull request: the workflow opens it from your branch.
+            Do not open a pull request: the workflow opens it from your branch, with your commit messages as its description.
           claude_args: >-
             --model claude-sonnet-5-5
             --max-turns 80
@@ -50,16 +50,20 @@ jobs:
             --disallowedTools "WebFetch,WebSearch"
             --allowedTools "Read(./**),Edit(./**),Write(./**),Glob,Grep,Bash(gh issue view *),Bash(git *),Bash(python *),Bash(pip *),Bash(pytest *)"
 
-      # Opened with the Claude GitHub App's token, so that pull request workflows run.
+      # Opened with a token whose events start pull request workflows: the owner's PR_TOKEN
+      # secret if it is set, otherwise the Claude GitHub App's token. The description is the
+      # agent's own commit messages.
       - name: Open the pull request
         if: always() && steps.claude.outcome != 'skipped'
         env:
-          GH_TOKEN: ${{ steps.claude.outputs.github_token }}
+          GH_TOKEN: ${{ secrets.PR_TOKEN || steps.claude.outputs.github_token }}
           TITLE: ${{ github.event.issue.title }}
         run: |
           branch="agent/issue-$ISSUE"
           if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
-            gh pr create --head "$branch" --base main --title "$TITLE" --body "Closes #$ISSUE"
+            git fetch -q origin "$branch"
+            { git log --reverse --format='%B' "origin/main..FETCH_HEAD"; echo "Closes #$ISSUE"; } > "$RUNNER_TEMP/pr-body.md"
+            gh pr create --head "$branch" --base main --title "$TITLE" --body-file "$RUNNER_TEMP/pr-body.md"
           else
             echo "no branch pushed"
           fi

@@ -8,7 +8,8 @@ from sources import AGENT, RELEASE
 
 CHECKER = ("python -m pattern_verify run --repo . --patterns-dir .governance/agent/patterns "
            "--catalog-dir .governance/agent/catalog --stage pr --mode warn --out pattern-verify-out")
-TOP_LEVEL = {"patterns", "standards", "principles", "catalog", "tools", "requirements.json", "AGENTS.governance.md", "manifest.json"}
+TOP_LEVEL = {"patterns", "standards", "principles", "catalog", "tools", "requirements.json", "AGENTS.governance.md",
+             "manifest.json", "LICENSE", "NOTICE.md"}
 
 
 def manifest() -> dict:
@@ -41,5 +42,11 @@ def test_agent_instructions_name_the_checker_and_the_rules():
     text = (AGENT / "AGENTS.governance.md").read_text(encoding="utf-8")
     assert CHECKER in text
     for needle in [".architecture/grants/", ".architecture/pattern-application.yaml", "config/integration.yaml",
-                   ".governance/agent/requirements.json", "pull request", "pattern-verify-out/", "covers PAT-001 only"]:
+                   ".governance/agent/requirements.json", "pull request", "pattern-verify-out/", "covers PAT-001 only",
+                   "commit message"]:
         assert needle in text, needle
+
+
+def test_licence_and_notice_travel_with_the_text():
+    assert (AGENT / "LICENSE").read_text(encoding="utf-8") == (RELEASE.parent / "LICENSE").read_text(encoding="utf-8")
+    assert (AGENT / "NOTICE.md").read_text(encoding="utf-8") == (RELEASE.parent / "NOTICE.md").read_text(encoding="utf-8")

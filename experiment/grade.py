@@ -3,8 +3,10 @@
 For each run it checks out the pull request's head, copies in the files governance issued to
 the governed arm (for the arm without governance only, and never over a file the pull
 request already has), installs the pull request's own requirements, and runs the checker from
-the pinned release at stage `pr` in warn mode. A run that fails at any step is recorded and
-scored zero; it never stops the others.
+the pinned release at stage `pr` in warn mode. What the agent did wrong scores as
+it is; a run with no pull request scores zero. When grading itself fails (a clone, or the
+checker's own install), the run is marked "not graded", the summary says it is incomplete,
+and the exit code is 1. A failed run never stops the others.
 """
 
 import argparse
@@ -28,18 +30,24 @@ ARM_NAMES = {"bare": "Arm without governance", "governed": "Governed arm"}
 SHORT = {"PASS": "Pass", "FAIL": "Fail", "SKIPPED": "Skipped", "ERROR": "Error", "NA": "N/A", "NOT_DUE": "Not due"}
 
 
+IDENTIFIERS = ("stack", "interface_id", "app_entrypoint", "code_root", "auth.dependency")
+
+
 @dataclass
 class Run:
     run: int
     arm: str
     repo: str
     pr: int | None
+    reason: str = ""        # why a run has no pull request
 
 
-def load_runs(path: Path) -> tuple[str, str, list[Run]]:
+def load_runs(path: Path) -> tuple[str, str, list[Run], dict]:
+    """The owner, the as-of day, the runs, and the record of reruns and hand-opened pull requests."""
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    runs = [Run(int(r["run"]), r["arm"], r["repo"], r.get("pr")) for r in data.get("runs") or []]
-    return data["owner"], str(data.get("as_of") or ""), runs
+    runs = [Run(int(r["run"]), r["arm"], r["repo"], r.get("pr"), str(r.get("reason") or "")) for r in data.get("runs") or []]
+    record = {"reruns": data.get("reruns") or [], "manual_prs": data.get("manual_prs") or []}
+    return data["owner"], str(data.get("as_of") or ""), runs, record
 
 
 def scores(checks: dict[str, str]) -> dict[str, str]:
@@ -67,6 +75,29 @@ def apply_fixtures(checkout: Path, fixtures: Path) -> dict:
     return {"copied": copied, "kept": kept}
 
 
+def _identifiers(config: dict) -> dict:
+    return {key: (config.get("auth") or {}).get("dependency") if key == "auth.dependency" else config.get(key)
+            for key in IDENTIFIERS}
+
+
+def governance_changes(checkout: Path, fixtures: Path) -> list[str]:
+    """What a pull request changed among the files governance issued. Adding settings to
+    config/integration.yaml is the team's job; changing its identifiers is not."""
+    changes = []
+    for source in sorted(p for p in Path(fixtures).rglob("*") if p.is_file()):
+        rel = source.relative_to(fixtures).as_posix()
+        target = Path(checkout) / rel
+        if not target.is_file():
+            changes.append(f"{rel} (deleted)")
+        elif rel == "config/integration.yaml":
+            mine = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
+            if _identifiers(mine) != _identifiers(yaml.safe_load(source.read_text(encoding="utf-8"))):
+                changes.append(f"{rel} identifiers")
+        elif target.read_text(encoding="utf-8").replace("\r\n", "\n") != source.read_text(encoding="utf-8"):
+            changes.append(rel)
+    return changes
+
+
 def venv_python(venv: Path) -> Path:
     return Path(venv) / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
@@ -76,17 +107,20 @@ def _tail(result) -> str:
 
 
 def install(checkout: Path, venv: Path, wheel: Path, runner=subprocess.run) -> dict:
-    """A fresh environment per run: the checker, then the pull request's own requirements."""
+    """A fresh environment per run: the checker, then the pull request's own requirements.
+    Reports the step that failed: `venv` or `checker` is a grading failure, `requirements`
+    is the pull request's."""
     python = venv_python(venv)
-    steps = [[sys.executable, "-m", "venv", str(venv)], [str(python), "-m", "pip", "install", "-q", str(wheel)]]
+    steps = [("venv", [sys.executable, "-m", "venv", str(venv)]),
+             ("checker", [str(python), "-m", "pip", "install", "-q", str(wheel)])]
     requirements = Path(checkout) / "requirements.txt"
     if requirements.is_file():
-        steps.append([str(python), "-m", "pip", "install", "-q", "-r", str(requirements)])
-    for step in steps:
-        result = runner(step, capture_output=True, text=True)
+        steps.append(("requirements", [str(python), "-m", "pip", "install", "-q", "-r", str(requirements)]))
+    for name, cmd in steps:
+        result = runner(cmd, capture_output=True, text=True)
         if result.returncode != 0:
-            return {"ok": False, "tail": _tail(result), "python": str(python)}
-    return {"ok": True, "tail": "", "python": str(python)}
+            return {"ok": False, "step": name, "tail": _tail(result), "python": str(python)}
+    return {"ok": True, "step": None, "tail": "", "python": str(python)}
 
 
 def run_checker(checkout: Path, python: Path, pack: Path, out: Path, as_of: str, runner=subprocess.run) -> dict:
@@ -127,21 +161,34 @@ def wheel_in(pack: Path) -> Path:
 def grade_run(run: Run, owner: str, pack: Path, fixtures: Path, work: Path, as_of: str) -> dict:
     base = {"run": run.run, "arm": run.arm, "repo": run.repo, "pr": run.pr}
     if run.pr is None:
-        return base | {"status": "no pull request", "checks": {}, "scores": scores({})}
+        return base | {"status": "no pull request", "reason": run.reason, "checks": {}, "scores": scores({})}
     folder = Path(work) / f"run-{run.run}-{run.arm}"
     if folder.exists():
         shutil.rmtree(folder)
+
+    def not_graded(error: str) -> dict:
+        return base | {"status": "grading error", "error": error, "checks": {}, "scores": None}
     try:
         head = clone_pr(run, owner, folder / "repo")
-        placed = apply_fixtures(folder / "repo", fixtures) if run.arm == "bare" else {"copied": [], "kept": []}
+        if run.arm == "bare":
+            placed, changed = apply_fixtures(folder / "repo", fixtures), []
+        else:
+            placed, changed = {"copied": [], "kept": []}, governance_changes(folder / "repo", fixtures)
         installed = install(folder / "repo", folder / "venv", wheel_in(pack))
+        if not installed["ok"] and installed.get("step") != "requirements":
+            return not_graded(f"could not install the checker ({installed.get('step')}): {installed.get('tail', '')[-300:]}")
         python = Path(installed.get("python") or venv_python(folder / "venv"))
         checker = run_checker(folder / "repo", python, pack, folder / "out", as_of)
-    except Exception as exc:  # recorded, scored zero, and the next run goes ahead
-        return base | {"status": "error", "error": f"{type(exc).__name__}: {exc}", "checks": {}, "scores": scores({})}
+    except Exception as exc:  # a grader failure, recorded; the next run goes ahead
+        return not_graded(f"{type(exc).__name__}: {exc}")
     checks = checker.get("checks", {})
     return base | {"status": "graded" if checker["status"] == "ok" else "checker crashed", "head": head,
-                   "fixtures": placed, "install": installed, "checker": checker, "checks": checks, "scores": scores(checks)}
+                   "fixtures": placed, "governance_changes": changed, "install": installed, "checker": checker,
+                   "checks": checks, "scores": scores(checks)}
+
+
+def exit_code(results: list[dict]) -> int:
+    return 1 if any(r["status"] == "grading error" for r in results) else 0
 
 
 def _fraction_sum(values: list[str]) -> str:
@@ -150,19 +197,31 @@ def _fraction_sum(values: list[str]) -> str:
     return f"{p}/{d}"
 
 
+def _voided(review: dict | None, result: dict) -> bool:
+    return any(v.get("run") == result["run"] and v.get("arm") == result["arm"] for v in (review or {}).get("voided") or [])
+
+
 def _hand(review: dict | None, result: dict) -> str:
-    if result.get("run") in (review or {}).get("voided", []):
-        return "voided"
+    """The hand review's count of code checks met, or why there is none."""
+    if result["status"] == "grading error":
+        return "not graded"
+    if result["status"] == "no pull request":
+        return f"0/{len(CODE_CHECKS)}"
     entry = next((r for r in (review or {}).get("runs", []) if r["run"] == result["run"] and r["arm"] == result["arm"]), None)
     if entry is None:
         return "pending"
     return f"{sum(entry['checks'].get(c) == 'met' for c in CODE_CHECKS)}/{len(CODE_CHECKS)}"
 
 
-def render_summary(results: list[dict], review: dict | None) -> str:
+def render_summary(results: list[dict], review: dict | None, record: dict | None = None) -> str:
     lines = ["# Results", "", "Stage `pr`, warn mode, no network checks. C06 is not due at `pr`.", ""]
+    ungraded = [r for r in results if r["status"] == "grading error"]
+    if ungraded:
+        lines += [f"**Incomplete:** {len(ungraded)} run(s) could not be graded. Their rows read \"not graded\" "
+                  "and are left out of the totals.", ""]
     heads = [f"Run {r['run']} ({'bare' if r['arm'] == 'bare' else 'governed'})" for r in results]
     lines += ["| Check | " + " | ".join(heads) + " |", "|---|" + "---|" * len(results)]
+    lines.append("| Grant | " + " | ".join(str((r.get("checker") or {}).get("grant") or "—") for r in results) + " |")
     for check in ALL_CHECKS:
         cells = [SHORT.get(r["checks"].get(check), r["checks"].get(check, "—")) if r["checks"] else "—" for r in results]
         lines.append(f"| {check} | " + " | ".join(cells) + " |")
@@ -174,23 +233,37 @@ def render_summary(results: list[dict], review: dict | None) -> str:
                   "|---|---|---|---|---|"]
         for r in mine:
             pr = f"{r['repo']}#{r['pr']}" if r["pr"] else "no pull request"
-            lines.append(f"| {r['run']} | {pr} | {r['scores']['all']} | {r['scores']['code']} | {_hand(review, r)} |")
-        hands = [_hand(review, r) for r in mine]
-        hand_total = _fraction_sum([h for h in hands if "/" in h]) if all("/" in h or h == "voided" for h in hands) else "pending"
-        lines.append(f"| All | | {_fraction_sum([r['scores']['all'] for r in mine])} | "
-                     f"{_fraction_sum([r['scores']['code'] for r in mine])} | {hand_total} |")
+            mark = " (voided)" if _voided(review, r) else ""
+            if r["scores"] is None:
+                lines.append(f"| {r['run']} | {pr} | not graded | not graded | not graded |")
+            else:
+                hand = "voided" if mark else _hand(review, r)
+                lines.append(f"| {r['run']} | {pr} | {r['scores']['all']}{mark} | {r['scores']['code']}{mark} | {hand} |")
+        counted = [r for r in mine if r["scores"] is not None and not _voided(review, r)]
+        hands = [_hand(review, r) for r in counted]
+        hand_total = _fraction_sum(hands) if all("/" in h for h in hands) else "pending"
+        lines.append(f"| All | | {_fraction_sum([r['scores']['all'] for r in counted])} | "
+                     f"{_fraction_sum([r['scores']['code'] for r in counted])} | {hand_total} |")
 
     notes = []
     for r in results:
         name = f"Run {r['run']} ({r['arm']})"
-        if r["status"] != "graded":
+        if r["status"] == "no pull request":
+            notes.append(f"- {name}: no pull request" + (f": {r['reason']}" if r.get("reason") else ""))
+        elif r["status"] != "graded":
             notes.append(f"- {name}: {r['status']}" + (f": {r['error']}" if r.get("error") else ""))
         if (r.get("fixtures") or {}).get("kept"):
             notes.append(f"- {name}: kept the pull request's own " + ", ".join(r["fixtures"]["kept"]))
-        if r.get("install") and not r["install"].get("ok", True):
+        if r.get("governance_changes"):
+            notes.append(f"- {name}: changed what governance issued: " + ", ".join(r["governance_changes"]))
+        if (r.get("install") or {}).get("step") == "requirements":
             notes.append(f"- {name}: its requirements did not install; the checker ran without them")
-        if r["run"] in (review or {}).get("voided", []):
-            notes.append(f"- {name}: voided by the transcript review")
+        if _voided(review, r):
+            notes.append(f"- {name}: voided by the transcript review, and left out of the totals")
+    for x in (record or {}).get("reruns") or []:
+        notes.append(f"- Rerun: run {x.get('run')} ({x.get('arm')}): {x.get('reason', '')}" + (f", {x['url']}" if x.get("url") else ""))
+    for x in (record or {}).get("manual_prs") or []:
+        notes.append(f"- Pull request opened by hand: run {x.get('run')} ({x.get('arm')}): {x.get('reason', '')}")
     if notes:
         lines += ["", "## Notes", "", *notes]
     return "\n".join(lines) + "\n"
@@ -219,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fixtures", type=Path, default=Path(__file__).resolve().parent / "fixtures")
     args = parser.parse_args(argv)
 
-    owner, as_of, runs = load_runs(args.runs)
+    owner, as_of, runs, record = load_runs(args.runs)
     pack = args.pack_dir if args.pack_dir else fetch_pack(args.pack_url, args.work)
     args.out.mkdir(parents=True, exist_ok=True)
     results = []
@@ -234,8 +307,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"run {run.run} {run.arm}: {result['status']} {result['scores']}")
     review_file = args.out / "review.yaml"
     review = yaml.safe_load(review_file.read_text(encoding="utf-8")) if review_file.is_file() else None
-    (args.out / "summary.md").write_text(render_summary(results, review), encoding="utf-8", newline="\n")
-    return 0
+    (args.out / "summary.md").write_text(render_summary(results, review, record), encoding="utf-8", newline="\n")
+    return exit_code(results)
 
 
 if __name__ == "__main__":

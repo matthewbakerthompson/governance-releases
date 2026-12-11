@@ -9,7 +9,7 @@ release into `.governance/` before you start. It is never committed.
   agreed at intake.
 - `.architecture/grants/` holds the grant that approves the pattern for this component. Never
   edit anything in `.architecture/grants/`. Changing the claim voids the grant and needs
-  re-approval, so if the claim looks wrong, say so in the pull request instead of editing it.
+  re-approval, so if the claim looks wrong, say so in your commit message instead of editing it.
 - `config/integration.yaml` names the stack, the app entrypoint and the auth dependency.
   Keep those values and add the settings the pattern asks for.
 - `catalog-info.yaml` is this component's catalog entry, including its service tier.
@@ -31,6 +31,7 @@ python -m pattern_verify run --repo . --patterns-dir .governance/agent/patterns 
 ```
 
 The same checker runs on the pull request in enforce mode. If you cannot meet a check, say
-which one and why in the pull request description. Never work around a check.
+which one and why in your commit message: the workflow puts your commit messages in the pull
+request description. Never work around a check.
 
 Never commit `.governance/` or `pattern-verify-out/`.

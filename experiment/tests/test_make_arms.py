@@ -99,3 +99,11 @@ def test_refuses_a_folder_that_is_not_empty(tmp_path):
     except FileExistsError:
         return
     raise AssertionError("expected FileExistsError")
+
+
+def test_pull_request_carries_the_agents_commit_messages(tmp_path):
+    make_arm("bare", tmp_path / "a", SHA)
+    agent = (tmp_path / "a/.github/workflows/agent.yml").read_text(encoding="utf-8")
+    assert "commit messages as its description" in agent              # the agent is told, in both arms
+    assert "git log --reverse --format='%B'" in agent and "--body-file" in agent
+    assert "secrets.PR_TOKEN || steps.claude.outputs.github_token" in agent

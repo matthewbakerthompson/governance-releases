@@ -23,6 +23,7 @@ import yaml
 KINDS = ("pattern", "standard", "principle")
 CATALOG_ENTITIES = (("Group", "card-servicing"), ("System", "payment-processing-platform"), ("System", "mobile-banking-app"))
 TEMPLATES = Path(__file__).resolve().parent / "templates"
+REPO = Path(__file__).resolve().parent.parent      # LICENSE and NOTICE.md travel with the governance text
 REQUIREMENT_RE = re.compile(r"^- (R\d{2}) \((must|should|may)\): (.+?)\s*$")
 FRONTMATTER_RE = re.compile(r"^---\n.*?\n---\n", re.S)
 
@@ -222,6 +223,8 @@ def build(agm: Path, am: Path, dsp: Path, out: Path, date: str, release: str = "
     ])
 
     shutil.copyfile(TEMPLATES / "AGENTS.governance.md", agent / "AGENTS.governance.md")
+    for name in ("LICENSE", "NOTICE.md"):
+        shutil.copyfile(REPO / name, agent / name)
     _write(agent / "catalog" / "catalog.yaml", _catalog(am))
     wheel = build_wheel(am, agent / "tools")
 

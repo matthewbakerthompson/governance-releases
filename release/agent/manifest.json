@@ -7,7 +7,7 @@
   },
   "checker": {
     "source": "ArchitectureMethod tools/pattern_verify",
-    "commit": "2fcd4b08c575699b86dc8a2cd0e027b8a27864c1",
+    "commit": "7071e690d5edb0d1cf40b20af64a838244406bf1",
     "version": "0.1.0",
     "wheel": "tools/pattern_verify-0.1.0-py3-none-any.whl",
     "sha256": "c95eb9662a1bcbc3f10863345dd4f38eb3791151c541cf51665c5f56b197e780"
@@ -1276,8 +1276,10 @@
     }
   ],
   "files": {
-    "AGENTS.governance.md": "9a94f75f09338b3beb267d30b95db7d98bfab158682aba4df2c2f46ca68d08c9",
+    "AGENTS.governance.md": "68b1f5108eb2595ff8d6d4f30b1f85ed0540fe296141fec482dad53bcba2a9ae",
     "catalog/catalog.yaml": "834863ca93752a099547144dfdb1d6e8fc14596e02828523362f27f71d03af07",
+    "LICENSE": "c67c07647f6d08437886c755915080ba9a104cb92ad6801923f966b9a42ba40b",
+    "NOTICE.md": "2e2d7b3e85581e606c88b81ef278906dffe1cfb37c2e6c44a493ca4924c28337",
     "patterns/checks/PAT-001/pattern-application.schema.json": "e07ea0a8453a537233053bcac32a7988bdbf976da73c457cda1d289c5c79fba6",
     "patterns/checks/PAT-002/pattern-application.schema.json": "76db603d5779762a441b7c23270a8eeeca51ca8eacd3b529b8b803786bc433eb",
     "patterns/checks/PAT-003/pattern-application.schema.json": "a8d84fd44a94299724435e63da42399e24ce60224a4c367388067c331b71b1b2",
