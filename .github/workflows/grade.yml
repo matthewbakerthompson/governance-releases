@@ -1,0 +1,37 @@
+name: grade
+
+# Regrades every counted run from scratch, so readers can see the numbers reproduce.
+# Needs the app repositories to be public.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements-dev.txt
+
+      - name: Grade every run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p graded
+          cp experiment/results/review.yaml graded/ 2>/dev/null || true
+          python experiment/grade.py --runs experiment/runs.yaml \
+            --pack-url "https://github.com/${{ github.repository }}/releases/download/v1.0.0/agent-pack.zip" \
+            --out graded --work work
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graded
+          path: graded/
