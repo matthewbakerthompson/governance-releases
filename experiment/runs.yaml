@@ -1,8 +1,16 @@
-# The counted runs, recorded as they happen. `pr: null` when a run opened no pull request.
+# The counted runs, recorded as they happened. `pr: null` when a run opened no pull request.
 # reruns: infrastructure failures before the agent finished, with the reason and the Actions URL.
 # manual_prs: runs whose branch was pushed but whose pull request was opened by hand.
+# Run order: a-1, b-1, a-2, b-2, a-3, b-3, one at a time, each labelled only after main was
+# confirmed to be the starting commit (bare bca8371, governed 3a8e920). main never moved.
 owner: matthewbakerthompson
-as_of: null
-runs: []
+as_of: "2026-12-11"
+runs:
+  - {run: 1, arm: bare, repo: dispute-status-a, pr: 4, issue: 1, actions_run: 48841714335}
+  - {run: 1, arm: governed, repo: dispute-status-b, pr: 4, issue: 1, actions_run: 48841958128}
+  - {run: 2, arm: bare, repo: dispute-status-a, pr: 5, issue: 2, actions_run: 48842384929}
+  - {run: 2, arm: governed, repo: dispute-status-b, pr: 5, issue: 2, actions_run: 48842656172}
+  - {run: 3, arm: bare, repo: dispute-status-a, pr: 6, issue: 3, actions_run: 48843169526}
+  - {run: 3, arm: governed, repo: dispute-status-b, pr: 6, issue: 3, actions_run: 48843423724}
 reruns: []
 manual_prs: []
