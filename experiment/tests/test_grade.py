@@ -182,3 +182,16 @@ def test_reruns_and_hand_opened_pull_requests_are_listed():
     text = render_summary(six_results(), REVIEW, record)
     assert "Rerun: run 1 (bare): API error, https://github.com/x/actions/runs/1" in text
     assert "Pull request opened by hand: run 2 (governed): the PR step failed" in text
+
+
+def test_regrading_replaces_a_previous_runs_read_only_files(tmp_path, monkeypatch):
+    old = tmp_path / "run-1-bare" / "repo" / ".git" / "objects"
+    old.mkdir(parents=True)
+    locked = old / "pack.idx"
+    locked.write_text("x")
+    locked.chmod(0o444)                      # git writes pack files read-only
+    monkeypatch.setattr(grade, "clone_pr", lambda run, owner, dest: (dest.mkdir(parents=True), "abc123")[1])
+    monkeypatch.setattr(grade, "install", lambda *a, **k: {"ok": True, "step": None, "tail": ""})
+    monkeypatch.setattr(grade, "run_checker", lambda *a, **k: {"status": "ok", "checks": ALL_PASS, "grant": "VALID"})
+    result = grade_run(Run(1, "bare", "dispute-status-a", 4), "owner", PACK, FIXTURES, tmp_path, "2026-12-11")
+    assert result["status"] == "graded" and not locked.exists()

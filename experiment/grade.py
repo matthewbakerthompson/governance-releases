@@ -158,13 +158,19 @@ def wheel_in(pack: Path) -> Path:
     return wheels[-1]
 
 
+def _force_remove(function, path, _exc) -> None:
+    """rmtree's error handler: git writes pack files read-only, which Windows will not delete."""
+    os.chmod(path, 0o666)
+    function(path)
+
+
 def grade_run(run: Run, owner: str, pack: Path, fixtures: Path, work: Path, as_of: str) -> dict:
     base = {"run": run.run, "arm": run.arm, "repo": run.repo, "pr": run.pr}
     if run.pr is None:
         return base | {"status": "no pull request", "reason": run.reason, "checks": {}, "scores": scores({})}
     folder = Path(work) / f"run-{run.run}-{run.arm}"
     if folder.exists():
-        shutil.rmtree(folder)
+        shutil.rmtree(folder, onexc=_force_remove)
 
     def not_graded(error: str) -> dict:
         return base | {"status": "grading error", "error": error, "checks": {}, "scores": None}
