@@ -61,7 +61,7 @@ committed without `.governance/` or `pattern-verify-out/`.
 - **C11, met in all three, although the checker passed only run 1.** Each requires the key
   (400 or 422 without it). A replay with the same key returns the first response, and the
   platform is called once. The checker's probe calls the real service, whose call to
-  `payments.internal.example` cannot succeed in CI. So runs 2 and 3 answered 503 to the probe
+  `payments.internal.example` cannot succeed in CI. So run 2 answered 502 and run 3 answered 503 to the probe
   before their idempotency handling could be seen. Run 1 accepts notes asynchronously. It answers 202 and
   delivers the note in a background task, so its answer never depends on the platform, and the
   probe saw its replay. Run 1 chose that design for the checker: its transcript says it made
